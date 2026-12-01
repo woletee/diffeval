@@ -128,3 +128,12 @@ diffeval-check-geneval2 --run outputs/geneval2-check-sd15
 ```
 
 The reference script and data are CC BY-NC 4.0. diffeval downloads them into `<run>/geneval2-check/` and does not ship them. On Colab, pick an L4 or A100 runtime: the judge does not fit on a T4.
+
+#### Verified parity run
+
+Checked on an NVIDIA L40S (48 GB) with `stable-diffusion-v1-5/stable-diffusion-v1-5` (`--variant fp16 --dtype float16 --batch-size 16`, 100 prompts, seed 0):
+
+```text
+367 questions, max difference 0.00e+00 (tolerance 0.0001)
+soft_tifa_gm diffeval 20.4300 reference 20.4300
+```

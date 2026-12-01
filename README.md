@@ -42,7 +42,7 @@ diffeval is an evaluation harness for text-to-image diffusion models, in the spi
 
 ## Results
 
-`cmmd` reproduces the [cmmd-pytorch](https://github.com/sayakpaul/cmmd-pytorch) reference value (7.696) exactly. Below: the first N COCO-30k captions, seed 2024.
+`cmmd` reproduces the [cmmd-pytorch](https://github.com/sayakpaul/cmmd-pytorch) reference value (7.696) exactly. `geneval2` matches the official [GenEval 2](https://github.com/facebookresearch/GenEval2) `evaluation.py` exactly (`0.00e+00` max difference across 367 questions on 100 prompts; Soft-TIFA GM `20.4300` vs `20.4300` on NVIDIA L40S). Below: the first N COCO-30k captions, seed 2024.
 
 | Model | Steps | Hardware | Captions | `clip_score` | `cmmd` | Published CMMD (30k) |
 | --- | --- | --- | --- | --- | --- | --- |
