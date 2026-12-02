@@ -10,14 +10,17 @@
 
 A fixed prompt and seed suite, scored the same way on every model.
 
-**Website: [diffeval.vercel.app](https://diffeval.vercel.app)**
+**Website: [diffeval.vercel.app](https://diffeval.vercel.app)** · **Leaderboard: [Hugging Face Space](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)**
 
+[![Leaderboard](https://img.shields.io/badge/🤗%20Leaderboard-Liyew%2Fdiffeval--leaderboard-000000?style=flat&colorA=000000&colorB=000000)](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)
 [![Website](https://img.shields.io/badge/website-diffeval.vercel.app-000000?style=flat&colorA=000000&colorB=000000)](https://diffeval.vercel.app)
 [![CI](https://img.shields.io/github/actions/workflow/status/woletee/diffeval/ci.yml?style=flat&label=CI&colorA=000000&colorB=000000)](https://github.com/woletee/diffeval/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-000000?style=flat&colorA=000000&colorB=000000)](https://github.com/woletee/diffeval/blob/main/pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-000000?style=flat&colorA=000000&colorB=000000)](https://github.com/woletee/diffeval/blob/main/LICENSE)
 
 <p>
+  <a href="https://huggingface.co/spaces/Liyew/diffeval-leaderboard">Leaderboard</a>
+  ·
   <a href="https://diffeval.vercel.app">Website</a>
   ·
   <a href="#quickstart">Quickstart</a>
