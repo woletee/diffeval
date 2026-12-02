@@ -56,6 +56,15 @@ diffeval is an evaluation harness for text-to-image diffusion models, in the spi
 | PixArt-α (XL-2-1024-MS) | 20 | 1024 | **5.96** | 45.23 | 69.61 | 45.30 | 23.22 | 19.75 | 1.16 |
 | SD 1.5 | 50 | 512 | **5.17** | 38.13 | 58.47 | 35.66 | 20.66 | 14.87 | 2.97 |
 
+### Image-to-Image: MagicBrush-100 (seed 0, 512×512, NVIDIA L40S, fp16)
+
+| Model | Steps | `clip_i` (↑) | `ssim` (↑) | `psnr` dB (↑) | `clip_score` (↑) |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| InstructPix2Pix | 20 | **0.8628** | **0.6277** | **17.00** | 0.6292 |
+| SD 1.5 (img2img) | 30 | 0.8000 | 0.4534 | 16.09 | 0.6367 |
+| SDXL-Turbo (img2img) | 2 | 0.7528 | 0.4607 | 15.28 | **0.6594** |
+| SDXL-Base 1.0 (img2img) | 30 | 0.6691 | 0.4473 | 15.47 | 0.5828 |
+
 ### COCO-30k captions (seed 2024, NVIDIA L40S, fp16)
 
 | Model | Steps | Size | Captions | `clip_score` (↑) | `cmmd` (↓) | Published CMMD (30k) |
@@ -114,6 +123,9 @@ Each run writes `outputs/<timestamp>-<suite>-<backend>/` with the images, `resul
 | `fid` | ↓ | clean-fid, Inception-v3 |
 | `kid` | ↓ | clean-fid, polynomial kernel |
 | `geneval2` | ↑ | [GenEval 2](https://github.com/facebookresearch/GenEval2) Soft-TIFA with a Qwen3-VL-8B judge |
+| `clip_i` | ↑ | CLIP ViT-B/32 paired image-to-image cosine similarity |
+| `ssim` | ↑ | Wang et al. (2004) paired Structural Similarity Index |
+| `psnr` | ↑ | Paired Peak Signal-to-Noise Ratio (dB) |
 | `geneval` | ↑ | placeholder, always `skipped` |
 
 `cmmd`, `fid` and `kid` need reference images. For GenEval 2, build the prompt suite with `diffeval-geneval2 --out DIR` (the data is CC BY-NC 4.0 and downloaded, not shipped). Exact formulas are in [docs/DESIGN.md](docs/DESIGN.md).
