@@ -22,7 +22,7 @@ class FolderBackend:
         return load_batch(self.root, requests)
 
     def describe(self) -> dict:
-        return {"name": "folder", "pipeline": str(self.root), "device": "cpu", "attention_backend": "none"}
+        return {"name": "folder", "pipeline": str(self.root), "device": "cpu", "attention_backend": "none", "batch_size": 1}
 
     @staticmethod
     def from_config(config: dict):
