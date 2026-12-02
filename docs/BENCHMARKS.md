@@ -137,3 +137,23 @@ Checked on an NVIDIA L40S (48 GB) with `stable-diffusion-v1-5/stable-diffusion-v
 367 questions, max difference 0.00e+00 (tolerance 0.0001)
 soft_tifa_gm diffeval 20.4300 reference 20.4300
 ```
+
+### GenEval 2 results (all 800 prompts)
+
+All four runs used the full 800-prompt GenEval 2 suite (seed 0, `float16`, NVIDIA L40S) scored by Qwen3-VL-8B (`soft_tifa_gm`).
+
+| Model | Steps | Size | Guidance | Soft-TIFA GM (↑) | Soft-TIFA AM | Object | Attribute | Count | Position | Verb |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `stabilityai/sdxl-turbo` | 1 | 512 | 0 | **10.47** | 50.79 | 77.53 | 51.03 | 26.43 | 27.38 | 4.66 |
+| `stabilityai/stable-diffusion-xl-base-1.0` | 30 | 1024 | default | **9.21** | 50.13 | 77.63 | 47.03 | 27.18 | 23.60 | 4.16 |
+| `PixArt-alpha/PixArt-XL-2-1024-MS` | 20 | 1024 | default | **5.96** | 45.23 | 69.61 | 45.30 | 23.22 | 19.75 | 1.16 |
+| `stable-diffusion-v1-5/stable-diffusion-v1-5` | 50 | 512 | default | **5.17** | 38.13 | 58.47 | 35.66 | 20.66 | 14.87 | 2.97 |
+
+#### Score by atom count (Soft-TIFA GM)
+
+| Model | 3 atoms | 4 | 5 | 6 | 7 | 8 | 9 | 10 atoms |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `stabilityai/sdxl-turbo` | 31.99 | 21.10 | 7.69 | 6.70 | 6.43 | 5.10 | 3.25 | 1.46 |
+| `stabilityai/stable-diffusion-xl-base-1.0` | 31.44 | 16.93 | 8.20 | 8.36 | 3.66 | 2.56 | 1.97 | 0.54 |
+| `PixArt-alpha/PixArt-XL-2-1024-MS` | 23.52 | 11.44 | 5.39 | 2.45 | 1.15 | 1.59 | 1.66 | 0.44 |
+| `stable-diffusion-v1-5/stable-diffusion-v1-5` | 20.75 | 11.06 | 4.79 | 2.56 | 0.35 | 0.69 | 0.79 | 0.35 |
