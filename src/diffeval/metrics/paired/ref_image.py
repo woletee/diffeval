@@ -17,5 +17,6 @@ def paired_images(sample, context):
     ref_path = Path(raw) if raw else (Path(context.reference_dir) / f"{sample.prompt_id}.png" if context.reference_dir else None)
     if ref_path is None or not ref_path.is_file():
         return None
-    gen = sample.image.convert("RGB") if sample.image is not None else Image.open(sample.path).convert("RGB")
+    gen_path = context.generated_dir / Path(sample.path).name if sample.path else context.generated_dir / f"{sample.prompt_id}.png"
+    gen = sample.image.convert("RGB") if sample.image is not None else Image.open(gen_path).convert("RGB")
     return gen, _load_rgb(ref_path, gen.size)
