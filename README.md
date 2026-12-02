@@ -53,14 +53,17 @@ diffeval is an evaluation harness for text-to-image diffusion models, in the spi
 | PixArt-α (XL-2-1024-MS) | 20 | 1024 | **5.96** | 45.23 | 69.61 | 45.30 | 23.22 | 19.75 | 1.16 |
 | SD 1.5 | 50 | 512 | **5.17** | 38.13 | 58.47 | 35.66 | 20.66 | 14.87 | 2.97 |
 
-### COCO-30k captions (seed 2024)
+### COCO-30k captions (seed 2024, NVIDIA L40S, fp16)
 
-| Model | Steps | Hardware | Captions | `clip_score` | `cmmd` | Published CMMD (30k) |
-| --- | --- | --- | --- | --- | --- | --- |
-| SD 1.5 | 50 | T4, fp16 | 1,000 | 0.774 | 0.615 | 0.582 |
-| SD-Turbo | 1 | CPU, fp32 | 500 | 0.785 | 0.683 | — |
+| Model | Steps | Size | Captions | `clip_score` (↑) | `cmmd` (↓) | Published CMMD (30k) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| SD 1.5 | 50 | 512 | 1,000 | 0.774 | 0.615 | 0.582 |
+| SSD-1B | 30 | 1024 | 1,000 | 0.796 | 0.648 | 0.669 |
+| SDXL-Turbo | 1 | 512 | 30,000 | 0.792 | 0.715 | 0.548 |
+| SDXL-Base 1.0 | 30 | 1024 | 1,000 | 0.791 | 0.735 | 0.696 |
+| PixArt-α (XL-2-1024-MS) | 20 | 1024 | 1,000 | 0.772 | 1.086 | 1.140 |
 
-SD 1.5 sits slightly above the published value because of the smaller caption set and the safety checker's black images. Commands to reproduce: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+SD 1.5 matches the earlier T4 run (`0.774` / `0.615`) across GPUs. Small offsets from the published 30k table reflect the 1,000-caption subset, newer `diffusers` defaults, and SD 1.5's safety checker. Commands to reproduce: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Install
 

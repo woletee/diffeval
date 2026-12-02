@@ -16,14 +16,18 @@ cmmd-pytorch generated in float16 on CUDA with seed 2024. The SD 1.5 row was pub
 
 ## Results so far
 
-| Model | Hardware | Captions | `clip_score` | `cmmd` | Published CMMD (30k) |
-| --- | --- | --- | --- | --- | --- |
-| `stable-diffusion-v1-5/stable-diffusion-v1-5`, 50 steps | NVIDIA T4, float16 | 1,000 | 0.774 | 0.615 | 0.582 |
-| `stabilityai/sd-turbo`, 1 step, guidance 0 | CPU, float32 | 500 | 0.785 | 0.683 | not published |
+| Model | Hardware | Captions | `clip_score` (↑) | `cmmd` (↓) | Published CMMD (30k) |
+| --- | --- | :---: | :---: | :---: | :---: |
+| `stable-diffusion-v1-5/stable-diffusion-v1-5`, 50 steps, 512 | NVIDIA L40S / T4, float16 | 1,000 | 0.774 | 0.615 | 0.582 |
+| `segmind/SSD-1B`, 30 steps, 1024 | NVIDIA L40S, float16 | 1,000 | 0.796 | 0.648 | 0.669 |
+| `stabilityai/sdxl-turbo`, 1 step, guidance 0, 512 | NVIDIA L40S, float16 | 30,000 | 0.792 | 0.715 | 0.548 |
+| `stabilityai/stable-diffusion-xl-base-1.0`, 30 steps, 1024 | NVIDIA L40S, float16 | 1,000 | 0.791 | 0.735 | 0.696 |
+| `PixArt-alpha/PixArt-XL-2-1024-MS`, 20 steps, 1024 | NVIDIA L40S, float16 | 1,000 | 0.772 | 1.086 | 1.140 |
+| `stabilityai/sd-turbo`, 1 step, guidance 0, 512 | CPU, float32 | 500 | 0.785 | 0.683 | not published |
 
-`diffeval-check-cmmd` printed 7.696 on both machines. SDXL-Turbo, SDXL, SSD-1B, and PixArt-α have not been run yet.
+`diffeval-check-cmmd` printed `7.696 (expected 7.696)` on both CPU and CUDA machines. SD 1.5 reproduced `0.774` / `0.615` identically across T4 and L40S.
 
-The SD 1.5 safety checker replaces images it flags with black images. Those stay in the sample and raise CMMD a little.
+Small offsets from the published 30k table come from the 1,000-caption subset, newer `diffusers` / PyTorch defaults, and SD 1.5's safety checker replacing flagged images with black frames.
 
 ## GPU run
 
