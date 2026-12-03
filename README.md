@@ -57,11 +57,14 @@ diffeval is an evaluation harness for text-to-image diffusion models, in the spi
 | PixArt-α (XL-2-1024-MS) | 20 | 1024 | 5.96 | 45.23 | 69.61 | 45.30 | 23.22 | 19.75 | 1.16 |
 | SD 1.5 | 50 | 512 | 5.17 | 38.13 | 58.47 | 35.66 | 20.66 | 14.87 | 2.97 |
 
+*On the first 100 GenEval 2 prompts (all 3-atom): **`FLUX.3 Klein` (6B, 16 steps, 512px)** scores **89.14** Soft-TIFA GM (AM 95.04; Object 96.67, Attribute 94.61, Count 94.61, Position 100.0) vs **32.02** for `Qwen-Image-2.1-Turbo`, **31.99** for `SDXL-Turbo`, **31.44** for `SDXL-Base 1.0`, **23.52** for `PixArt-α`, and **20.75** for `SD 1.5`.*
+
 ### Image-to-Image: MagicBrush-100 (seed 0, 512×512, NVIDIA L40S)
 
 | Model | Steps | `clip_i` (↑) | `ssim` (↑) | `psnr` dB (↑) | `clip_score` (↑) |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| **Qwen-Image-2.1-Turbo** | 8 | **0.9312** | **0.7516** | **19.55** | 0.6131 |
+| **FLUX.3 Klein (6B)** | 16 | **0.9333** | **0.7615** | 19.37 | 0.6270 |
+| **Qwen-Image-2.1-Turbo (7B)** | 8 | 0.9312 | 0.7516 | **19.55** | 0.6131 |
 | InstructPix2Pix | 20 | 0.8628 | 0.6277 | 17.00 | 0.6292 |
 | SD 1.5 (img2img) | 30 | 0.8000 | 0.4534 | 16.09 | 0.6367 |
 | SDXL-Turbo (img2img) | 2 | 0.7528 | 0.4607 | 15.28 | **0.6594** |
