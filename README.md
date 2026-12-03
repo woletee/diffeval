@@ -47,20 +47,22 @@ diffeval is an evaluation harness for text-to-image diffusion models, in the spi
 
 `cmmd` reproduces the [cmmd-pytorch](https://github.com/sayakpaul/cmmd-pytorch) reference value (7.696) exactly. `geneval2` matches the official [GenEval 2](https://github.com/facebookresearch/GenEval2) `evaluation.py` exactly (`0.00e+00` max difference across 367 questions on 100 prompts; Soft-TIFA GM `20.4300` vs `20.4300` on NVIDIA L40S).
 
-### GenEval 2 (all 800 prompts, seed 0, NVIDIA L40S, fp16)
+### GenEval 2 (all 800 prompts, seed 0, NVIDIA L40S)
 
 | Model | Steps | Size | `geneval2` (GM ↑) | AM | Object | Attribute | Count | Position | Verb |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| SDXL-Turbo | 1 | 512 | **10.47** | 50.79 | 77.53 | 51.03 | 26.43 | 27.38 | 4.66 |
-| SDXL-Base 1.0 | 30 | 1024 | **9.21** | 50.13 | 77.63 | 47.03 | 27.18 | 23.60 | 4.16 |
-| PixArt-α (XL-2-1024-MS) | 20 | 1024 | **5.96** | 45.23 | 69.61 | 45.30 | 23.22 | 19.75 | 1.16 |
-| SD 1.5 | 50 | 512 | **5.17** | 38.13 | 58.47 | 35.66 | 20.66 | 14.87 | 2.97 |
+| **Qwen-Image-2.1-Turbo** | 8 | 512 | **12.26** | **58.17** | 75.56 | **54.22** | **48.00** | **39.65** | **18.13** |
+| SDXL-Turbo | 1 | 512 | 10.47 | 50.79 | 77.53 | 51.03 | 26.43 | 27.38 | 4.66 |
+| SDXL-Base 1.0 | 30 | 1024 | 9.21 | 50.13 | **77.63** | 47.03 | 27.18 | 23.60 | 4.16 |
+| PixArt-α (XL-2-1024-MS) | 20 | 1024 | 5.96 | 45.23 | 69.61 | 45.30 | 23.22 | 19.75 | 1.16 |
+| SD 1.5 | 50 | 512 | 5.17 | 38.13 | 58.47 | 35.66 | 20.66 | 14.87 | 2.97 |
 
-### Image-to-Image: MagicBrush-100 (seed 0, 512×512, NVIDIA L40S, fp16)
+### Image-to-Image: MagicBrush-100 (seed 0, 512×512, NVIDIA L40S)
 
 | Model | Steps | `clip_i` (↑) | `ssim` (↑) | `psnr` dB (↑) | `clip_score` (↑) |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| InstructPix2Pix | 20 | **0.8628** | **0.6277** | **17.00** | 0.6292 |
+| **Qwen-Image-2.1-Turbo** | 8 | **0.9312** | **0.7516** | **19.55** | 0.6131 |
+| InstructPix2Pix | 20 | 0.8628 | 0.6277 | 17.00 | 0.6292 |
 | SD 1.5 (img2img) | 30 | 0.8000 | 0.4534 | 16.09 | 0.6367 |
 | SDXL-Turbo (img2img) | 2 | 0.7528 | 0.4607 | 15.28 | **0.6594** |
 | SDXL-Base 1.0 (img2img) | 30 | 0.6691 | 0.4473 | 15.47 | 0.5828 |
