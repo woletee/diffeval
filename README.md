@@ -10,8 +10,9 @@
 
 A fixed prompt and seed suite, scored the same way on every model.
 
-**Website: [diffeval.vercel.app](https://diffeval.vercel.app)** · **Leaderboard: [Hugging Face Space](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)**
+**Studio: [diffeval-studio.vercel.app](https://diffeval-studio.vercel.app)** · **Website: [diffeval.vercel.app](https://diffeval.vercel.app)** · **Leaderboard: [Hugging Face Space](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)**
 
+[![Studio](https://img.shields.io/badge/Studio-diffeval--studio.vercel.app-6366f1?style=flat&colorA=000000&colorB=6366f1)](https://diffeval-studio.vercel.app)
 [![Leaderboard](https://img.shields.io/badge/🤗%20Leaderboard-Liyew%2Fdiffeval--leaderboard-000000?style=flat&colorA=000000&colorB=000000)](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)
 [![Website](https://img.shields.io/badge/website-diffeval.vercel.app-000000?style=flat&colorA=000000&colorB=000000)](https://diffeval.vercel.app)
 [![CI](https://img.shields.io/github/actions/workflow/status/woletee/diffeval/ci.yml?style=flat&label=CI&colorA=000000&colorB=000000)](https://github.com/woletee/diffeval/actions/workflows/ci.yml)
