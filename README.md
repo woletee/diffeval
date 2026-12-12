@@ -107,17 +107,44 @@ Python 3.10+.
 ## Quickstart
 
 ```bash
-# CPU smoke test, no downloads
+# Launch the local Studio Web Control Panel (parallel grid, Blind A/B Arena, PNG card export)
+diffeval ui
+
+# Compare big cloud models + local models in parallel from one prompt suite
+diffeval compare --suite core --models openai:gpt-image-1,google:imagen-4.0-generate-001,bfl:flux-pro-1.1 --metrics vlm_judge,clip_score --card
+
+# CPU smoke test, no downloads or API keys
 diffeval run --backend dummy --suite core
 
-# a real model
+# Single big-model API run (BYO API key, zero markup)
+diffeval run --backend openai --pipeline gpt-image-1 --suite core --metrics vlm_judge
+
+# Local Diffusers or local ComfyUI workflow
 diffeval run --pipeline stabilityai/sd-turbo --suite core --steps 1 --guidance 0
+diffeval run --backend comfyui --pipeline sdxl.safetensors --suite core
 
 # list suites, metrics and backends
 diffeval list tasks
 diffeval list metrics
 diffeval list backends
 ```
+
+## Backends (BYO API Keys, Zero Markup)
+
+| Backend | Models / Runtime | Env Var(s) |
+| --- | --- | --- |
+| `openai` | GPT Image (`gpt-image-1`, `gpt-image-1.5`), DALL-E 3 | `OPENAI_API_KEY` |
+| `google` | Imagen 4 / 3 (`:predict`), Gemini Image (`:generateContent`) | `GEMINI_API_KEY` / `GOOGLE_API_KEY` |
+| `bfl` | Black Forest Labs FLUX (`flux-pro-1.1`, `flux-pro-1.1-ultra`, `flux-kontext-pro`) | `BFL_API_KEY` |
+| `ideogram` | Ideogram `V_3`, `V_2`, `V_2_TURBO` | `IDEOGRAM_API_KEY` |
+| `recraft` | Recraft `recraftv3`, `recraftv2` | `RECRAFT_API_KEY` |
+| `fal` | fal.ai hosted endpoints (`fal-ai/flux-pro/v1.1`, etc.) | `FAL_KEY` |
+| `replicate` | Replicate models & version hashes (`black-forest-labs/flux-1.1-pro`) | `REPLICATE_API_TOKEN` |
+| `comfyui` | Local ComfyUI workflow server (`--workflow` JSON or built-in txt2img) | `COMFYUI_URL` (default `http://127.0.0.1:8188`) |
+| `diffusers` / `img2img` | Local Hugging Face Diffusers text-to-image & image-to-image pipelines | Local GPU/CPU |
+| `folder` / `dummy` | Pre-generated image folders and CPU smoke test | Local |
+
+Every run tracks per-image **latency** and **estimated USD cost** (`--cost-per-image` override supported) inside `results.json` under `telemetry`.
 
 Each run writes `outputs/<timestamp>-<suite>-<backend>/` with the images, `results.json`, `report.md` and `report.html`. Add `--strict` to exit 2 unless every metric is `ok`. See `diffeval run --help` for all options.
 
@@ -128,6 +155,7 @@ Each run writes `outputs/<timestamp>-<suite>-<backend>/` with the images, `resul
 
 | Metric | Better | What it is |
 | --- | :---: | --- |
+| `vlm_judge` | ↑ | Configurable VLM-as-a-Judge rubric (`prompt_adherence`, `text_rendering`, `style_brand` + custom criteria/brand brief via OpenAI, Gemini, Anthropic, or OpenAI-compatible Vision API) |
 | `clip_score` | ↑ | CLIP ViT-B/32 prompt–image similarity (Hessel et al. 2021) |
 | `cmmd` | ↓ | CLIP-embedding MMD (Jayasumana et al. 2024); matches cmmd-pytorch |
 | `fid` | ↓ | clean-fid, Inception-v3 |

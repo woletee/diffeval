@@ -14,3 +14,5 @@ class Sample:
     path: str | None
     negative_prompt: str | None = None
     meta: dict | None = None
+    latency_s: float | None = None
+    cost_usd: float | None = None

@@ -9,3 +9,4 @@ import diffeval.metrics.geneval2.metric
 import diffeval.metrics.kid.metric
 import diffeval.metrics.psnr.metric
 import diffeval.metrics.ssim.metric
+import diffeval.metrics.vlm_judge.metric

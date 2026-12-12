@@ -16,8 +16,9 @@ class RunOptions:
     metrics: tuple[str, ...] | None = None
     width: int | None = None
     height: int | None = None
+    on_event: object | None = None
 
 
 def chosen(options) -> dict:
     suite = options.suite
-    return {"seeds": options.seeds or suite.seeds, "metrics": options.metrics or suite.metrics, "width": options.width or suite.width, "height": options.height or suite.height}
+    return {"seeds": options.seeds or suite.seeds, "metrics": options.metrics or suite.metrics, "width": options.width or suite.width, "height": options.height or suite.height, "on_event": getattr(options, "on_event", None)}

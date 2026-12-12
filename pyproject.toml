@@ -48,7 +48,7 @@ diffeval-table = "diffeval.bench.table_cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-diffeval = ["report/templates/*.html", "tasks/suites/*.yaml", "tasks/suites/references/core/*.png"]
+diffeval = ["report/templates/*.html", "tasks/suites/*.yaml", "tasks/suites/references/core/*.png", "ui/static/*.html", "ui/static/*.css", "ui/static/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

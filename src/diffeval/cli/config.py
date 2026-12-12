@@ -1,5 +1,10 @@
 """Backend name and config dict from CLI args."""
 
+_KEYS = (
+    "pipeline", "dtype", "steps", "guidance", "device", "attention", "variant", "batch_size",
+    "api_key", "base_url", "concurrency", "cost_per_image", "workflow", "quality", "aspect_ratio", "style", "timeout",
+)
+
 
 def backend_name(args) -> str:
     if args.backend:
@@ -10,5 +15,5 @@ def backend_name(args) -> str:
 
 
 def backend_config(args) -> dict:
-    raw = {"pipeline": args.pipeline, "dtype": args.dtype, "steps": args.steps, "guidance": args.guidance, "device": args.device, "attention": getattr(args, "attention", None), "variant": getattr(args, "variant", None), "batch_size": getattr(args, "batch_size", None)}
+    raw = {key: getattr(args, key, None) for key in _KEYS}
     return {key: value for key, value in raw.items() if value is not None}

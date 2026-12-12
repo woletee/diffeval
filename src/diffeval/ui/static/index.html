@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>diffeval studio — Local Control Panel for Image &amp; Multimodal Models</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">de</div>
+      <div>
+        <div class="brand-title">diffeval studio</div>
+        <div class="brand-sub">BYO Keys · Zero Markup</div>
+      </div>
+    </div>
+    <div class="sidebar-actions">
+      <button id="btn-new-run" class="btn btn-primary btn-full">+ New Parallel Run</button>
+      <button id="btn-keys" class="btn btn-ghost btn-full">
+        <span>API Keys &amp; VLM Judge</span>
+        <span id="keys-badge" class="pill pill-muted">0 set</span>
+      </button>
+    </div>
+    <div class="sidebar-section-label">
+      <span>Sessions</span>
+      <button id="btn-refresh-sessions" class="icon-btn" title="Refresh sessions">↻</button>
+    </div>
+    <div id="session-list" class="session-list"></div>
+    <div class="sidebar-footer">
+      <span id="version-label">diffeval</span>
+      <span class="dot">·</span>
+      <span>127.0.0.1 local</span>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 id="workspace-title">New Parallel Run</h1>
+        <span id="workspace-meta" class="meta-text">Launch 1 prompt suite across cloud big models &amp; local LoRAs simultaneously</span>
+      </div>
+      <nav class="tabs" id="view-tabs">
+        <button class="tab active" data-view="composer">Composer</button>
+        <button class="tab" data-view="grid">Grid &amp; Scores</button>
+        <button class="tab" data-view="arena">Blind Arena</button>
+        <button class="tab" data-view="card">Export Card</button>
+      </nav>
+    </header>
+
+    <!-- COMPOSER VIEW -->
+    <section id="view-composer" class="view active">
+      <div class="composer-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>1. Model Fleet</h2>
+              <p class="panel-sub">Select big cloud models + local ComfyUI / Diffusers checkpoints &amp; LoRAs</p>
+            </div>
+            <div class="seg" id="fleet-filter">
+              <button class="seg-btn active" data-filter="all">All</button>
+              <button class="seg-btn" data-filter="cloud">Cloud APIs</button>
+              <button class="seg-btn" data-filter="local">Local / LoRA</button>
+            </div>
+          </div>
+          <div id="preset-grid" class="preset-grid"></div>
+
+          <details class="custom-target-box">
+            <summary>+ Add Custom Model / LoRA / ComfyUI Workflow</summary>
+            <div class="form-row">
+              <label>Backend
+                <select id="ct-backend"></select>
+              </label>
+              <label>Label
+                <input id="ct-label" placeholder="e.g. FLUX Dev + Brand LoRA">
+              </label>
+              <label>Model / Checkpoint / Pipeline
+                <input id="ct-pipeline" placeholder="e.g. black-forest-labs/FLUX.1-dev">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>LoRA Path / ID (optional)
+                <input id="ct-lora" placeholder="path/to/lora.safetensors">
+              </label>
+              <label>LoRA Scale
+                <input id="ct-lora-scale" type="number" step="0.1" value="1.0">
+              </label>
+              <label>Steps
+                <input id="ct-steps" type="number" placeholder="default">
+              </label>
+              <label>Guidance
+                <input id="ct-guidance" type="number" step="0.5" placeholder="default">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>ComfyUI Workflow JSON (optional)
+                <input id="ct-workflow" placeholder="workflows/my_flow.json">
+              </label>
+              <label>Cost / Image USD (optional)
+                <input id="ct-cost" type="number" step="0.001" placeholder="auto">
+              </label>
+              <div class="form-align-end">
+                <button id="btn-add-custom" class="btn btn-secondary">Add to Fleet</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="selected-fleet-bar">
+            <span class="label-sm">Selected (<span id="selected-count">0</span>):</span>
+            <div id="selected-chips" class="chip-row"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>2. Prompt Suite &amp; Brand Brief</h2>
+              <p class="panel-sub">Type once, score honestly across every selected model</p>
+            </div>
+            <div class="suite-loader">
+              <select id="suite-select"></select>
+              <button id="btn-load-suite" class="btn btn-ghost btn-sm">Load Suite</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="grow">Run Name
+              <input id="run-name" value="brand-eval" placeholder="e.g. product-launch-v2">
+            </label>
+            <label>Seeds (CSV)
+              <input id="run-seeds" value="0" placeholder="0,1">
+            </label>
+            <label>Resolution
+              <select id="run-res">
+                <option value="512x512" selected>512 × 512 (Fast)</option>
+                <option value="1024x1024">1024 × 1024 (Square)</option>
+                <option value="1344x768">1344 × 768 (16:9)</option>
+                <option value="768x1344">768 × 1344 (9:16)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field-block">Prompts (one per line, optional <code>id | prompt</code>)
+            <textarea id="run-prompts" rows="6" placeholder="hero_shoe | Studio product photo of a matte obsidian running shoe on wet basalt, subtle neon rim lighting&#10;poster_text | Minimalist Swiss typographic poster reading 'DIFFEVAL 2026' in bold black Helvetica on cream paper"></textarea>
+          </label>
+
+          <div class="form-row">
+            <label class="grow">Brand / Style Brief (passed to VLM Judge)
+              <input id="run-brief" placeholder="e.g. Clean editorial luxury aesthetic, crisp legibility, zero artifacts">
+            </label>
+            <label class="grow">VLM Rubric Criteria (CSV)
+              <input id="run-rubric" value="prompt_adherence, text_rendering, style_brand">
+            </label>
+          </div>
+
+          <div class="field-block">
+            <span class="label-sm">Metrics</span>
+            <div id="metric-pills" class="chip-row"></div>
+          </div>
+
+          <div class="launch-bar">
+            <div class="cost-summary">
+              <div><strong id="est-images">0</strong> images total</div>
+              <div class="meta-text">Est. API spend: <strong id="est-cost">$0.000</strong> (BYO keys, $0 markup)</div>
+            </div>
+            <button id="btn-launch" class="btn btn-primary btn-lg">Launch Parallel Run ⌘↵</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID & SCORECARD VIEW -->
+    <section id="view-grid" class="view">
+      <div id="grid-empty" class="empty-state">
+        <h2>No session selected</h2>
+        <p>Launch a parallel run from the Composer or pick a past session from the sidebar.</p>
+      </div>
+      <div id="grid-content" class="hidden">
+        <div class="status-strip" id="live-status-strip"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Honest Scorecard</h2>
+            <div class="head-controls">
+              <button id="btn-go-arena" class="btn btn-secondary btn-sm">Open Blind Arena</button>
+              <button id="btn-go-card" class="btn btn-primary btn-sm">Export Comparison Card</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="scorecard-table" class="score-table"></table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Side-by-Side Image Grid</h2>
+            <div class="head-controls">
+              <div id="seed-tabs" class="seg"></div>
+              <div class="seg" id="zoom-controls">
+                <button class="seg-btn" data-size="190">S</button>
+                <button class="seg-btn active" data-size="270">M</button>
+                <button class="seg-btn" data-size="380">L</button>
+              </div>
+            </div>
+          </div>
+          <div id="image-matrix" class="matrix-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLIND A/B ARENA VIEW -->
+    <section id="view-arena" class="view">
+      <div id="arena-empty" class="empty-state">
+        <h2>Need at least 2 completed models for Blind A/B Arena</h2>
+        <p>Run 2 or more models on the same suite to vote blindly and compute local Elo rankings.</p>
+      </div>
+      <div id="arena-content" class="hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Local Blind A/B Arena</h2>
+              <p class="panel-sub">Model names stay hidden until you vote · Shortcuts: <kbd>1</kbd>/<kbd>←</kbd> Left · <kbd>2</kbd>/<kbd>→</kbd> Right · <kbd>T</kbd> Tie · <kbd>B</kbd> Both Bad · <kbd>S</kbd> Skip</p>
+            </div>
+            <label class="toggle-inline">
+              <input type="checkbox" id="arena-reveal" checked>
+              <span>Reveal after vote</span>
+            </label>
+          </div>
+          <div id="arena-prompt-box" class="arena-prompt"></div>
+          <div class="arena-stage">
+            <div class="arena-card" id="arena-left-card">
+              <div class="arena-card-head"><span class="badge">Model A</span><span id="arena-left-reveal" class="reveal-tag"></span></div>
+              <img id="arena-left-img" alt="Model A">
+            </div>
+            <div class="arena-card" id="arena-right-card">
+              <div class="arena-card-head"><span class="badge">Model B</span><span id="arena-right-reveal" class="reveal-tag"></span></div>
+              <img id="arena-right-img" alt="Model B">
+            </div>
+          </div>
+          <div class="arena-controls">
+            <button class="btn btn-primary" data-vote="left">← Left [A] Wins (1)</button>
+            <button class="btn btn-secondary" data-vote="tie">Tie (T)</button>
+            <button class="btn btn-secondary" data-vote="both_bad">Both Bad (B)</button>
+            <button class="btn btn-primary" data-vote="right">Right [B] Wins → (2)</button>
+            <button class="btn btn-ghost" id="btn-arena-skip">Skip (S)</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Blind Arena Elo Leaderboard</h2>
+            <span id="arena-vote-count" class="meta-text">0 votes</span>
+          </div>
+          <div class="table-wrap">
+            <table id="arena-table" class="score-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHAREABLE CARD STUDIO VIEW -->
+    <section id="view-card" class="view">
+      <div id="card-empty" class="empty-state">
+        <h2>Select a completed session to build a shareable comparison card</h2>
+      </div>
+      <div id="card-content" class="hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Shareable Comparison Card Studio</h2>
+              <p class="panel-sub">Export crisp comparison grids &amp; scorecards for X, Reddit, Slack, or docs</p>
+            </div>
+            <div class="head-controls">
+              <button id="btn-copy-md" class="btn btn-secondary btn-sm">Copy Markdown Table</button>
+              <button id="btn-dl-canvas" class="btn btn-primary btn-sm">Download PNG Card</button>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <label>Prompt
+              <select id="card-prompt"></select>
+            </label>
+            <label>Seed
+              <select id="card-seed"></select>
+            </label>
+            <label>Theme
+              <select id="card-theme">
+                <option value="dark" selected>Dark Studio</option>
+                <option value="light">Clean Light</option>
+              </select>
+            </label>
+            <label class="toggle-inline"><input type="checkbox" id="card-show-scores" checked><span>Scores</span></label>
+            <label class="toggle-inline"><input type="checkbox" id="card-show-meta" checked><span>Latency &amp; Cost</span></label>
+            <label class="toggle-inline"><input type="checkbox" id="card-show-elo" checked><span>Arena Elo</span></label>
+          </div>
+          <div class="card-preview-wrap">
+            <canvas id="card-canvas"></canvas>
+          </div>
+          <details class="md-preview-box">
+            <summary>Markdown Scorecard Preview</summary>
+            <pre id="card-md-preview"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- BYO API KEYS MODAL -->
+<div id="keys-modal" class="modal hidden">
+  <div class="modal-backdrop" data-close-modal="keys-modal"></div>
+  <div class="modal-dialog">
+    <div class="modal-head">
+      <div>
+        <h2>BYO API Keys &amp; VLM Judge Settings</h2>
+        <p class="panel-sub">Keys stay local on 127.0.0.1 and call providers directly — zero proxy, zero markup.</p>
+      </div>
+      <button class="icon-btn" data-close-modal="keys-modal">✕</button>
+    </div>
+    <div id="keys-form" class="keys-grid"></div>
+    <div class="modal-foot">
+      <label class="toggle-inline">
+        <input type="checkbox" id="keys-persist">
+        <span>Save locally to <code>~/.diffeval/keys.json</code></span>
+      </label>
+      <div class="head-controls">
+        <button class="btn btn-ghost" data-close-modal="keys-modal">Cancel</button>
+        <button id="btn-save-keys" class="btn btn-primary">Save Keys</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE LIGHTBOX MODAL -->
+<div id="lightbox" class="modal hidden">
+  <div class="modal-backdrop" data-close-modal="lightbox"></div>
+  <div class="lightbox-dialog">
+    <div class="lightbox-top">
+      <div id="lb-title" class="lb-title"></div>
+      <button class="icon-btn" data-close-modal="lightbox">✕</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lb-img" alt="Preview">
+      <div id="lb-details" class="lb-details"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
