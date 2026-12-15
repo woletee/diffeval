@@ -4,26 +4,26 @@
       { id: "openai-gpt-image-1", label: "GPT Image 1", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1", env: ["OPENAI_API_KEY"], cost: 0.04 },
       { id: "openai-gpt-image-1-5", label: "GPT Image 1.5", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1.5", env: ["OPENAI_API_KEY"], cost: 0.042 },
       { id: "google-imagen-4", label: "Imagen 4", provider: "Google", backend: "google", pipeline: "imagen-4.0-generate-001", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.04 },
-      { id: "google-gemini-image", label: "Gemini 2.5 Flash Image", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image-preview", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
-      { id: "bfl-flux-1-1-pro", label: "FLUX 1.1 Pro", provider: "Black Forest Labs", backend: "bfl", pipeline: "flux-pro-1.1", env: ["BFL_API_KEY"], cost: 0.04 },
-      { id: "bfl-flux-ultra", label: "FLUX 1.1 Pro Ultra", provider: "Black Forest Labs", backend: "bfl", pipeline: "flux-pro-1.1-ultra", env: ["BFL_API_KEY"], cost: 0.06 },
+      { id: "google-gemini-image", label: "Gemini 2.5 Image", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image-preview", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
+      { id: "bfl-flux-1-1-pro", label: "FLUX 1.1 Pro", provider: "BFL", backend: "bfl", pipeline: "flux-pro-1.1", env: ["BFL_API_KEY"], cost: 0.04 },
+      { id: "bfl-flux-ultra", label: "FLUX Ultra", provider: "BFL", backend: "bfl", pipeline: "flux-pro-1.1-ultra", env: ["BFL_API_KEY"], cost: 0.06 },
       { id: "ideogram-v3", label: "Ideogram v3", provider: "Ideogram", backend: "ideogram", pipeline: "V_3", env: ["IDEOGRAM_API_KEY"], cost: 0.06 },
       { id: "recraft-v3", label: "Recraft v3", provider: "Recraft", backend: "recraft", pipeline: "recraftv3", env: ["RECRAFT_API_KEY"], cost: 0.04 },
-      { id: "fal-flux-pro", label: "fal.ai FLUX Pro", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/flux-pro/v1.1", env: ["FAL_KEY"], cost: 0.04 },
-      { id: "replicate-flux-pro", label: "Replicate FLUX 1.1 Pro", provider: "Replicate", backend: "replicate", pipeline: "black-forest-labs/flux-1.1-pro", env: ["REPLICATE_API_TOKEN"], cost: 0.04 },
-      { id: "demo-a", label: "Zero-Key Demo A", provider: "Instant Browser", backend: "demo", pipeline: "studio-a", env: [], cost: 0.0 },
-      { id: "demo-b", label: "Zero-Key Demo B", provider: "Instant Browser", backend: "demo", pipeline: "studio-b", env: [], cost: 0.0 },
+      { id: "fal-flux-pro", label: "fal FLUX Pro", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/flux-pro/v1.1", env: ["FAL_KEY"], cost: 0.04 },
+      { id: "replicate-flux-pro", label: "Replicate FLUX", provider: "Replicate", backend: "replicate", pipeline: "black-forest-labs/flux-1.1-pro", env: ["REPLICATE_API_TOKEN"], cost: 0.04 },
+      { id: "demo-a", label: "Preview A", provider: "No key", backend: "demo", pipeline: "swiss-a", env: [], cost: 0.0 },
+      { id: "demo-b", label: "Preview B", provider: "No key", backend: "demo", pipeline: "swiss-b", env: [], cost: 0.0 },
     ],
     edit: [
-      { id: "bfl-kontext-pro", label: "FLUX Kontext Pro", provider: "Black Forest Labs", backend: "bfl", pipeline: "flux-kontext-pro", env: ["BFL_API_KEY"], cost: 0.04 },
-      { id: "bfl-kontext-max", label: "FLUX Kontext Max", provider: "Black Forest Labs", backend: "bfl", pipeline: "flux-kontext-max", env: ["BFL_API_KEY"], cost: 0.08 },
-      { id: "openai-gpt-edit", label: "GPT Image 1 Edit", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1", env: ["OPENAI_API_KEY"], cost: 0.042 },
-      { id: "google-gemini-edit", label: "Gemini 2.5 Flash Edit", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image-preview", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
-      { id: "fal-kontext", label: "fal.ai FLUX Kontext", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/flux-pro/kontext", env: ["FAL_KEY"], cost: 0.04 },
-      { id: "fal-qwen-edit", label: "fal.ai Qwen-Image-Edit", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/qwen-image-edit", env: ["FAL_KEY"], cost: 0.03 },
-      { id: "replicate-kontext", label: "Replicate Kontext Pro", provider: "Replicate", backend: "replicate", pipeline: "black-forest-labs/flux-kontext-pro", env: ["REPLICATE_API_TOKEN"], cost: 0.04 },
-      { id: "demo-edit-a", label: "Zero-Key Edit A", provider: "Instant Browser", backend: "demo", pipeline: "edit-warm", env: [], cost: 0.0 },
-      { id: "demo-edit-b", label: "Zero-Key Edit B", provider: "Instant Browser", backend: "demo", pipeline: "edit-cyber", env: [], cost: 0.0 },
+      { id: "bfl-kontext-pro", label: "FLUX Kontext Pro", provider: "BFL", backend: "bfl", pipeline: "flux-kontext-pro", env: ["BFL_API_KEY"], cost: 0.04 },
+      { id: "bfl-kontext-max", label: "FLUX Kontext Max", provider: "BFL", backend: "bfl", pipeline: "flux-kontext-max", env: ["BFL_API_KEY"], cost: 0.08 },
+      { id: "openai-gpt-edit", label: "GPT Image Edit", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1", env: ["OPENAI_API_KEY"], cost: 0.042 },
+      { id: "google-gemini-edit", label: "Gemini 2.5 Edit", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image-preview", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
+      { id: "fal-kontext", label: "fal Kontext", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/flux-pro/kontext", env: ["FAL_KEY"], cost: 0.04 },
+      { id: "fal-qwen-edit", label: "Qwen-Image-Edit", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/qwen-image-edit", env: ["FAL_KEY"], cost: 0.03 },
+      { id: "replicate-kontext", label: "Replicate Kontext", provider: "Replicate", backend: "replicate", pipeline: "black-forest-labs/flux-kontext-pro", env: ["REPLICATE_API_TOKEN"], cost: 0.04 },
+      { id: "demo-edit-a", label: "Edit Preview A", provider: "No key", backend: "demo", pipeline: "edit-warm", env: [], cost: 0.0 },
+      { id: "demo-edit-b", label: "Edit Preview B", provider: "No key", backend: "demo", pipeline: "edit-mono", env: [], cost: 0.0 },
     ],
     video: [
       { id: "google-veo-2", label: "Google Veo 2", provider: "Google", backend: "google", pipeline: "veo-2.0-generate-001", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.35 },
@@ -31,55 +31,67 @@
       { id: "fal-kling-21", label: "Kling v2.1 Master", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/kling-video/v2.1/master/text-to-video", env: ["FAL_KEY"], cost: 0.35 },
       { id: "fal-wan-21", label: "Wan 2.1 T2V", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/wan/v2.1/1.3b/text-to-video", env: ["FAL_KEY"], cost: 0.20 },
       { id: "fal-ltx-video", label: "LTX-Video", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/ltx-video", env: ["FAL_KEY"], cost: 0.12 },
-      { id: "replicate-ltx", label: "Replicate LTX-Video", provider: "Replicate", backend: "replicate", pipeline: "lightricks/ltx-video", env: ["REPLICATE_API_TOKEN"], cost: 0.15 },
-      { id: "demo-vid-a", label: "Zero-Key Video A", provider: "Instant Browser", backend: "demo", pipeline: "vid-orbit", env: [], cost: 0.0 },
-      { id: "demo-vid-b", label: "Zero-Key Video B", provider: "Instant Browser", backend: "demo", pipeline: "vid-wave", env: [], cost: 0.0 },
+      { id: "replicate-ltx", label: "Replicate LTX", provider: "Replicate", backend: "replicate", pipeline: "lightricks/ltx-video", env: ["REPLICATE_API_TOKEN"], cost: 0.15 },
+      { id: "demo-vid-a", label: "Video Preview A", provider: "No key", backend: "demo", pipeline: "vid-orbit", env: [], cost: 0.0 },
+      { id: "demo-vid-b", label: "Video Preview B", provider: "No key", backend: "demo", pipeline: "vid-grid", env: [], cost: 0.0 },
     ],
   };
 
   const SUITES_BY_MODE = {
     t2i: [
-      { name: "typography", prompts: [
-        { id: "swiss_poster", prompt: "Minimalist Swiss typographic exhibition poster reading 'DIFFEVAL STUDIO 2026' in bold black Helvetica on warm archival cream paper with a single vermilion geometric circle" },
-        { id: "neon_ramen", prompt: "Rainy Tokyo alleyway at night with a glowing red and cyan neon sign clearly reading 'OPEN 24H RAMEN' above a wooden doorway, wet asphalt reflections, 35mm film" },
-        { id: "book_cover", prompt: "Hardcover art book cover design titled 'LIGHT & LATENTS' with subtitle 'A FIELD GUIDE TO VISUAL AI' in gold foil serif lettering embossed on deep navy linen cloth" },
+      { name: "typography", label: "Pack: Typography", prompts: [
+        { id: "swiss_poster", prompt: "Minimalist Swiss typographic exhibition poster reading 'DIFFEVAL 2026' in bold black grotesk on warm archival cream paper with a single vermilion circle" },
+        { id: "neon_ramen", prompt: "Rainy Tokyo alleyway at night with a glowing neon sign clearly reading 'OPEN 24H RAMEN' above a wooden doorway, wet asphalt reflections, 35mm film" },
       ]},
-      { name: "ecommerce", prompts: [
-        { id: "running_shoe", prompt: "Commercial studio product photo of a matte obsidian knit running shoe resting on wet dark basalt stone, subtle electric cyan rim light, 85mm lens" },
-        { id: "glass_perfume", prompt: "Luxury minimalist amber glass perfume bottle with a brushed brass cap standing on travertine marble, crisp caustic light refraction" },
-        { id: "espresso_cup", prompt: "Overhead flat-lay product photography of a speckled stoneware espresso cup with rich crema beside roasted coffee beans on oatmeal linen" },
+      { name: "ecommerce", label: "Pack: E-commerce", prompts: [
+        { id: "running_shoe", prompt: "Commercial studio product photo of a matte obsidian knit running shoe on wet basalt stone, crisp directional rim light, 85mm lens" },
+        { id: "glass_perfume", prompt: "Luxury minimalist amber glass perfume bottle with a brushed brass cap standing on travertine marble, natural caustic light refraction" },
       ]},
-      { name: "ui_design", prompts: [
-        { id: "saas_hero", prompt: "Sleek dark-mode developer tool hero visual showing translucent layered glass cards floating over an obsidian grid with indigo and cyan volumetric light accents" },
-        { id: "app_icon", prompt: "Tactile macOS-style squircle app icon of a minimalist obsidian and titanium optical lens with iridescent sapphire reflection, pure dark backdrop" },
+      { name: "ui_design", label: "Pack: UI & Icons", prompts: [
+        { id: "app_icon", prompt: "Tactile macOS squircle app icon of a minimalist obsidian and titanium optical lens on a pure dark studio background" },
+        { id: "isometric_cloud", prompt: "Clean isometric 3D technical illustration of a modular distributed compute cluster on matte dark slate, crisp architectural lighting" },
       ]},
-      { name: "brand_logos", prompts: [
-        { id: "geometric_monogram", prompt: "Minimalist monochrome geometric monogram logo combining the letters D and E inside a clean rounded square, crisp black vector lines on pure white" },
-        { id: "wordmark_clean", prompt: "Ultra-clean minimalist wordmark logo reading 'ORBITAL' in wide-tracked geometric sans-serif typography with a small orbital ring above the I, black on white" },
+      { name: "brand_logos", label: "Pack: Brand Logos", prompts: [
+        { id: "monogram", prompt: "Minimalist monochrome geometric monogram logo combining D and E inside a rounded square, crisp black vector on pure white" },
+        { id: "wordmark", prompt: "Ultra-clean minimalist wordmark logo reading 'ORBITAL' in wide-tracked geometric sans-serif typography, black on pure white" },
       ]},
-      { name: "photorealism", prompts: [
-        { id: "potter_hands", prompt: "Close-up natural-light documentary photograph of an artisan potter's clay-covered hands shaping a stoneware bowl on a spinning wheel, shallow depth of field, 50mm" },
-        { id: "brutalist_water", prompt: "Architectural photograph of a serene brutalist concrete pavilion reflected in a still infinity pool surrounded by misty pine trees at dawn, tilt-shift lens" },
+      { name: "photorealism", label: "Pack: Photorealism", prompts: [
+        { id: "potter_hands", prompt: "Close-up natural-light documentary photo of an artisan potter's clay-covered hands shaping a stoneware bowl on a spinning wheel, 50mm" },
+        { id: "brutalist_water", prompt: "Architectural photo of a serene brutalist concrete pavilion reflected in a still infinity pool surrounded by misty pines at dawn" },
       ]},
-      { name: "core", prompts: [
+      { name: "core", label: "Pack: Core (smoke)", prompts: [
         { id: "red_cube", prompt: "a red cube" },
         { id: "blue_sphere", prompt: "a blue sphere" },
-        { id: "green_triangle", prompt: "a green triangle" },
-        { id: "yellow_star", prompt: "a yellow star" },
       ]},
     ],
     edit: [
-      { name: "studio-edits", prompts: [
+      { name: "studio-edits", label: "Pack: Studio Edits", prompts: [
         { id: "golden_hour", prompt: "Transform the lighting into warm golden-hour sunset with long dramatic shadows while preserving exact subject geometry" },
-        { id: "cyber_neon", prompt: "Restyle the environment into rainy midnight Tokyo with reflective wet surfaces and subtle cyan and magenta neon rim lighting" },
-        { id: "minimal_ad", prompt: "Place the subject on a clean travertine marble pedestal with minimalist luxury studio lighting and soft shadows" },
+        { id: "minimal_ad", prompt: "Place the subject on a travertine marble plinth with crisp minimalist luxury studio lighting" },
       ]},
     ],
     video: [
-      { name: "video_physics", prompts: [
+      { name: "video_physics", label: "Pack: Video Physics", prompts: [
         { id: "espresso_pour", prompt: "Slow-motion macro shot of hot golden espresso pouring smoothly into a clear glass cup with swirling crema ripples, morning sunbeams, 24fps" },
-        { id: "ocean_cliff", prompt: "Sweeping aerial drone shot gliding over dramatic dark volcanic sea cliffs as white ocean waves crash below under moody golden-hour clouds" },
+        { id: "ocean_cliff", prompt: "Sweeping aerial drone shot gliding over dark volcanic sea cliffs as white ocean waves crash below under overcast dawn light" },
       ]},
+    ],
+  };
+
+  const QUICK_EXAMPLES = {
+    t2i: [
+      { label: "Swiss typography poster", text: "swiss_poster | Minimalist Swiss typographic exhibition poster reading 'DIFFEVAL 2026' in bold black grotesk on warm archival cream paper" },
+      { label: "Obsidian running shoe", text: "running_shoe | Commercial studio product photo of a matte obsidian knit running shoe on wet dark basalt stone, 85mm editorial lighting" },
+      { label: "Titanium lens app icon", text: "app_icon | Tactile macOS squircle app icon of a minimalist obsidian and brushed titanium camera lens on pure dark studio backdrop" },
+      { label: "Artisan potter hands", text: "potter_hands | Close-up documentary photo of an artisan potter's clay-covered hands shaping a stoneware bowl on a spinning wheel, 50mm" },
+    ],
+    edit: [
+      { label: "Golden hour lighting", text: "golden_hour | Transform lighting into warm golden-hour sunset with crisp directional shadows while keeping exact subject geometry" },
+      { label: "Travertine studio plinth", text: "marble_plinth | Place the subject on a minimalist travertine marble plinth in an architectural daylight studio" },
+    ],
+    video: [
+      { label: "Slow-mo espresso pour", text: "espresso_pour | Slow-motion macro shot of hot espresso pouring smoothly into a clear glass cup with swirling crema ripples, 24fps" },
+      { label: "Volcanic cliff drone", text: "ocean_cliff | Sweeping aerial drone shot gliding over dark volcanic sea cliffs as white waves crash below at dawn" },
     ],
   };
 
@@ -101,7 +113,7 @@
     editSourceDataUrl: null,
     activeSessionId: null,
     activeSeed: 0,
-    tileSize: 270,
+    tileSize: 280,
     arenaPair: null,
     vidPlaying: false,
     vidSpeed: 1,
@@ -120,7 +132,7 @@
     el.textContent = msg;
     el.classList.remove("hidden");
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.add("hidden"), 3200);
+    toast._t = setTimeout(() => el.classList.add("hidden"), 2800);
   }
 
   function activeSession() {
@@ -130,7 +142,7 @@
 
   function setView(name) {
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${name}`));
-    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+    document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
     if (name === "arena") loadArenaNext();
     if (name === "card") renderCardStudio();
   }
@@ -151,43 +163,33 @@
     const count = KEY_FIELDS.filter((k) => (k.endsWith("_KEY") || k.endsWith("_TOKEN")) && S.keys[k]?.trim()).length;
     const b = $("keys-badge");
     b.textContent = `${count} set`;
-    b.className = `pill ${count > 0 ? "pill-ok" : "pill-muted"}`;
+    b.className = `rail-meta ${count > 0 ? "ok" : ""}`;
   }
 
   function makeSampleSourceImage() {
     const c = document.createElement("canvas");
     c.width = 512; c.height = 512;
     const ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, 0, 512, 512);
-    g.addColorStop(0, "#1e293b"); g.addColorStop(1, "#0f172a");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
-    ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.ellipse(256, 395, 165, 34, 0, 0, Math.PI * 2); ctx.fill();
-    const cup = ctx.createLinearGradient(165, 150, 345, 390);
-    cup.addColorStop(0, "#e2e8f0"); cup.addColorStop(1, "#94a3b8");
-    ctx.fillStyle = cup; ctx.beginPath(); ctx.roundRect(166, 155, 180, 225, 24); ctx.fill();
-    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 18; ctx.beginPath(); ctx.arc(350, 265, 42, -Math.PI / 2, Math.PI / 2); ctx.stroke();
-    ctx.fillStyle = "#451a03"; ctx.beginPath(); ctx.ellipse(256, 166, 78, 18, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#0f172a"; ctx.font = "700 20px ui-monospace, monospace"; ctx.fillText("DIFFEVAL", 204, 276);
+    ctx.fillStyle = "#121215"; ctx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = "#1c1c21"; ctx.fillRect(0, 340, 512, 172);
+    ctx.strokeStyle = "#27272a"; ctx.beginPath(); ctx.moveTo(0, 340); ctx.lineTo(512, 340); ctx.stroke();
+    const g = ctx.createLinearGradient(176, 130, 336, 360);
+    g.addColorStop(0, "#e4e4e7"); g.addColorStop(1, "#71717a");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(176, 146, 160, 212, 18); ctx.fill();
+    ctx.strokeStyle = "#a1a1aa"; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(338, 252, 36, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+    ctx.fillStyle = "#18181b"; ctx.font = "600 16px 'JetBrains Mono', monospace"; ctx.fillText("DIFFEVAL", 214, 260);
     return c.toDataURL("image/png");
   }
 
   function setEditSource(dataUrl) {
     S.editSourceDataUrl = dataUrl;
     $("edit-source-img").src = dataUrl;
-    $("edit-source-img").classList.remove("hidden");
-    $("edit-source-empty").classList.add("hidden");
   }
 
   function setMode(mode) {
     S.mode = mode;
     $("mode-switch").querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
     $("edit-source-box").classList.toggle("hidden", mode !== "edit");
-    const hints = {
-      t2i: "Generate side-by-side images across GPT Image, Imagen 4, FLUX, Ideogram & Recraft",
-      edit: "Upload 1 source image → run side-by-side edits across Kontext, GPT Image Edit, Gemini Edit & fal.ai",
-      video: "Generate clips across Veo, Kling, Wan & LTX with synchronized multi-model playback & Blind Arena",
-    };
-    $("mode-hint").textContent = hints[mode];
     $("est-unit").textContent = mode === "video" ? "clips" : mode === "edit" ? "edits" : "images";
     $("run-rubric").value = mode === "video"
       ? "prompt_adherence, motion_physics, visual_consistency"
@@ -196,11 +198,26 @@
         : "prompt_adherence, text_rendering, style_brand";
     if (mode === "edit" && !S.editSourceDataUrl) setEditSource(makeSampleSourceImage());
     const suites = SUITES_BY_MODE[mode];
-    $("suite-select").innerHTML = suites.map((s) => `<option value="${esc(s.name)}">${esc(s.name)} (${s.prompts.length} prompts)</option>`).join("");
+    $("suite-select").innerHTML = suites.map((s) => `<option value="${esc(s.name)}">${esc(s.label)}</option>`).join("");
     loadSuiteIntoComposer(suites[0].name);
     const presets = PRESETS_BY_MODE[mode];
-    S.selectedTargets = presets.filter((p) => p.backend === "demo").map((p) => ({ ...p, config: { pipeline: p.pipeline } }));
+    const configured = presets.filter((p) => p.env.length > 0 && hasKey(p.env) === "ok");
+    S.selectedTargets = (configured.length ? configured.slice(0, 3) : presets.filter((p) => p.backend === "demo"))
+      .map((p) => ({ ...p, config: { pipeline: p.pipeline } }));
     renderFleet();
+    renderQuickPrompts();
+  }
+
+  function renderQuickPrompts() {
+    const items = QUICK_EXAMPLES[S.mode] || [];
+    $("quick-prompts").innerHTML = items.map((q, i) => `<button class="qp-btn" data-qp="${i}">${esc(q.label)}</button>`).join("");
+    $("quick-prompts").querySelectorAll("[data-qp]").forEach((b) => {
+      b.onclick = () => {
+        $("run-prompts").value = items[Number(b.dataset.qp)].text;
+        updateCostEstimate();
+        $("run-prompts").focus();
+      };
+    });
   }
 
   function renderFleet() {
@@ -208,15 +225,16 @@
     const selIds = new Set(S.selectedTargets.map((t) => t.id));
     $("preset-grid").innerHTML = presets.map((p) => {
       const kState = hasKey(p.env);
-      const kTitle = kState === "local" ? "Instant browser demo (no key needed)" : kState === "ok" ? `Key set (${p.env.join("/")})` : `Add ${p.env.join(" or ")} in API Keys`;
-      const costStr = p.cost > 0 ? `~$${p.cost.toFixed(2)}` : "free demo";
-      return `<div class="preset-card ${selIds.has(p.id) ? "selected" : ""}" data-preset="${esc(p.id)}">
-        <div class="preset-top"><span class="preset-name">${esc(p.label)}</span><span class="key-dot ${kState}" title="${esc(kTitle)}"></span></div>
-        <div class="preset-prov">${esc(p.provider)} · <code>${esc(p.backend)}</code></div>
-        <div class="preset-foot"><span>${esc(p.pipeline.slice(0, 22))}</span><span>${costStr}</span></div>
+      const costStr = p.cost > 0 ? `$${p.cost.toFixed(2)}` : "free";
+      return `<div class="fleet-item ${selIds.has(p.id) ? "selected" : ""}" data-preset="${esc(p.id)}" title="${esc(p.pipeline)}">
+        <div class="fleet-item-left">
+          <div class="fleet-name">${esc(p.label)}</div>
+          <div class="fleet-sub">${esc(p.provider)} · ${costStr}</div>
+        </div>
+        <span class="dot ${kState}"></span>
       </div>`;
     }).join("");
-    $("preset-grid").querySelectorAll(".preset-card").forEach((el) => (el.onclick = () => togglePreset(el.dataset.preset)));
+    $("preset-grid").querySelectorAll(".fleet-item").forEach((el) => (el.onclick = () => togglePreset(el.dataset.preset)));
     renderSelectedChips();
     updateCostEstimate();
   }
@@ -232,10 +250,12 @@
   }
 
   function renderSelectedChips() {
-    $("selected-count").textContent = S.selectedTargets.length;
-    $("selected-chips").innerHTML = S.selectedTargets.map((t, i) => `<span class="chip active" data-rm="${i}">${esc(t.label)} <span class="chip-x">×</span></span>`).join("")
-      || `<span class="meta-text">Click models above to build your parallel fleet</span>`;
-    $("selected-chips").querySelectorAll("[data-rm]").forEach((el) => (el.onclick = () => { S.selectedTargets.splice(Number(el.dataset.rm), 1); renderFleet(); }));
+    $("selected-chips").innerHTML = S.selectedTargets.map((t, i) =>
+      `<span class="mchip" data-rm="${i}"><span class="dot ${hasKey(t.env)}"></span>${esc(t.label)} <span class="mchip-x">×</span></span>`
+    ).join("");
+    $("selected-chips").querySelectorAll("[data-rm]").forEach((el) => {
+      el.onclick = () => { S.selectedTargets.splice(Number(el.dataset.rm), 1); renderFleet(); };
+    });
   }
 
   function parsePromptsInput() {
@@ -262,27 +282,31 @@
     updateCostEstimate();
   }
 
-  // ---- INSTANT BROWSER DEMOS (IMAGE, EDIT, SYNCED VIDEO) ----
+  // ---- TASTEFUL MONOCHROME / SWISS BROWSER PREVIEWS (WHEN NO API KEYS SET) ----
   function renderDemoImage(prompt, seed, variant) {
     const c = document.createElement("canvas");
     c.width = 512; c.height = 512;
     const ctx = c.getContext("2d");
-    let h = 2166136261;
-    const str = `${prompt}|${seed}|${variant}`;
-    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    const hue1 = Math.abs(h) % 360, hue2 = (hue1 + (variant.endsWith("b") ? 135 : 55)) % 360;
-    const grad = ctx.createLinearGradient(0, 0, 512, 512);
-    grad.addColorStop(0, `hsl(${hue1}, 58%, 18%)`); grad.addColorStop(1, `hsl(${hue2}, 62%, 11%)`);
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 6; i++) {
-      ctx.fillStyle = `hsla(${(hue2 + i * 28) % 360}, 82%, 62%, 0.28)`;
-      ctx.beginPath(); ctx.arc(((Math.abs(h >> (i * 3)) % 340) + 86), ((Math.abs(h >> (i * 4 + 1)) % 320) + 96), 42 + (Math.abs(h + i * 71) % 95), 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2; ctx.strokeRect(24, 24, 464, 464);
-    ctx.fillStyle = "#f8fafc"; ctx.font = "700 22px -apple-system, sans-serif"; ctx.fillText(variant.toUpperCase(), 42, 72);
-    ctx.fillStyle = "#cbd5e1"; ctx.font = "500 14px ui-monospace, monospace";
-    ctx.fillText(prompt.slice(0, 44), 42, 456);
-    return c.toDataURL("image/jpeg", 0.86);
+    const isB = variant.endsWith("b");
+    ctx.fillStyle = isB ? "#121215" : "#f4f2ec";
+    ctx.fillRect(0, 0, 512, 512);
+    // Crisp architectural Swiss grid
+    ctx.strokeStyle = isB ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)";
+    ctx.lineWidth = 1;
+    for (let x = 64; x < 512; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 512); ctx.stroke(); }
+    for (let y = 64; y < 512; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke(); }
+    // Editorial geometric focal composition
+    ctx.fillStyle = isB ? "#fafafa" : "#111113";
+    ctx.beginPath();
+    if (isB) { ctx.roundRect(128, 128, 256, 256, 20); ctx.fill(); ctx.fillStyle = "#121215"; ctx.beginPath(); ctx.arc(256, 256, 68, 0, Math.PI * 2); ctx.fill(); }
+    else { ctx.arc(286, 214, 92, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(198, 276, 42, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = isB ? "#a1a1aa" : "#52525b";
+    ctx.font = "500 11px 'JetBrains Mono', monospace";
+    ctx.fillText(`PREVIEW (${variant.toUpperCase()}) · ADD API KEYS FOR LIVE MODELS`, 32, 42);
+    ctx.fillStyle = isB ? "#fafafa" : "#111113";
+    ctx.font = "600 15px Inter, sans-serif";
+    ctx.fillText(prompt.slice(0, 48), 32, 468);
+    return c.toDataURL("image/jpeg", 0.9);
   }
 
   async function renderDemoEdit(sourceUrl, prompt, variant) {
@@ -290,17 +314,13 @@
     const c = document.createElement("canvas");
     c.width = 512; c.height = 512;
     const ctx = c.getContext("2d");
-    ctx.filter = variant === "edit-warm" ? "contrast(1.12) saturate(1.35) sepia(0.28)" : "contrast(1.22) saturate(1.5) hue-rotate(175deg)";
+    ctx.filter = variant === "edit-warm" ? "contrast(1.08) sepia(0.24) brightness(1.04)" : "grayscale(1) contrast(1.22)";
     ctx.drawImage(im, 0, 0, 512, 512);
     ctx.filter = "none";
-    const ov = ctx.createLinearGradient(0, 0, 512, 512);
-    ov.addColorStop(0, variant === "edit-warm" ? "rgba(245,158,11,0.20)" : "rgba(34,211,238,0.22)");
-    ov.addColorStop(1, variant === "edit-warm" ? "rgba(239,68,68,0.12)" : "rgba(168,85,247,0.24)");
-    ctx.fillStyle = ov; ctx.fillRect(0, 0, 512, 512);
-    ctx.fillStyle = "rgba(10,12,16,0.72)"; ctx.fillRect(16, 456, 480, 40);
-    ctx.fillStyle = "#f8fafc"; ctx.font = "600 13px ui-monospace, monospace";
-    ctx.fillText(`${variant.toUpperCase()}: ${prompt.slice(0, 42)}`, 26, 481);
-    return c.toDataURL("image/jpeg", 0.88);
+    ctx.fillStyle = "rgba(9,9,11,0.78)"; ctx.fillRect(0, 464, 512, 48);
+    ctx.fillStyle = "#fafafa"; ctx.font = "500 11.5px 'JetBrains Mono', monospace";
+    ctx.fillText(`PREVIEW · ${prompt.slice(0, 46)}`, 18, 492);
+    return c.toDataURL("image/jpeg", 0.9);
   }
 
   async function renderDemoVideo(prompt, variant) {
@@ -309,25 +329,28 @@
     const ctx = c.getContext("2d");
     const hasRec = typeof MediaRecorder !== "undefined" && typeof c.captureStream === "function";
     const drawFrame = (t) => {
-      const hue = variant === "vid-orbit" ? 225 : 170;
-      const g = ctx.createLinearGradient(0, 0, 480, 270);
-      g.addColorStop(0, `hsl(${(hue + t * 25) % 360}, 52%, 14%)`);
-      g.addColorStop(1, `hsl(${(hue + 75 + t * 25) % 360}, 62%, 8%)`);
-      ctx.fillStyle = g; ctx.fillRect(0, 0, 480, 270);
-      for (let i = 0; i < 5; i++) {
-        const a = t * Math.PI * 2 + i * 1.25;
-        const x = variant === "vid-orbit" ? 240 + Math.cos(a) * (60 + i * 24) : 60 + ((t * 420 + i * 95) % 400);
-        const y = variant === "vid-orbit" ? 135 + Math.sin(a) * (35 + i * 12) : 135 + Math.sin(a * 1.5) * 48;
-        ctx.fillStyle = `hsla(${(hue + i * 35) % 360}, 85%, 64%, 0.45)`;
-        ctx.beginPath(); ctx.arc(x, y, 22 + i * 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0d0d10"; ctx.fillRect(0, 0, 480, 270);
+      ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1;
+      for (let x = 40; x < 480; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 270); ctx.stroke(); }
+      ctx.strokeStyle = "#fafafa"; ctx.lineWidth = 1.5;
+      if (variant === "vid-orbit") {
+        const a = t * Math.PI * 2;
+        ctx.beginPath(); ctx.ellipse(240, 135, 96, 44, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#fafafa";
+        ctx.beginPath(); ctx.arc(240 + Math.cos(a) * 96, 135 + Math.sin(a) * 44, 9, 0, Math.PI * 2); ctx.fill();
+      } else {
+        for (let i = 0; i < 9; i++) {
+          const h = 24 + Math.abs(Math.sin(t * Math.PI * 2 + i * 0.55)) * 78;
+          ctx.fillStyle = i % 2 === 0 ? "#fafafa" : "#52525b";
+          ctx.fillRect(104 + i * 32, 135 - h / 2, 14, h);
+        }
       }
-      ctx.fillStyle = "#f8fafc"; ctx.font = "700 15px ui-monospace, monospace";
-      ctx.fillText(`${variant.toUpperCase()} · ${(t * 3).toFixed(2)}s`, 18, 30);
-      ctx.fillStyle = "#cbd5e1"; ctx.font = "500 12px ui-monospace, monospace";
-      ctx.fillText(prompt.slice(0, 56), 18, 250);
+      ctx.fillStyle = "#71717a"; ctx.font = "500 11px 'JetBrains Mono', monospace";
+      ctx.fillText(`PREVIEW · ${(t * 3).toFixed(2)}s`, 18, 26);
+      ctx.fillStyle = "#d4d4d8"; ctx.fillText(prompt.slice(0, 56), 18, 250);
     };
     drawFrame(0.35);
-    const poster = c.toDataURL("image/jpeg", 0.82);
+    const poster = c.toDataURL("image/jpeg", 0.86);
     if (!hasRec) return { url: poster, poster, isVideo: false };
     const stream = c.captureStream(24);
     const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
@@ -336,11 +359,7 @@
     rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
     const done = new Promise((res) => (rec.onstop = () => res(URL.createObjectURL(new Blob(chunks, { type: mime })))));
     rec.start();
-    const total = 48;
-    for (let f = 0; f < total; f++) {
-      drawFrame(f / total);
-      await new Promise((r) => setTimeout(r, 32));
-    }
+    for (let f = 0; f < 48; f++) { drawFrame(f / 48); await new Promise((r) => setTimeout(r, 30)); }
     rec.stop();
     return { url: await done, poster, isVideo: true };
   }
@@ -373,19 +392,17 @@
       });
       const polled = await pollRes.json();
       if (!pollRes.ok) throw new Error(polled.error || `HTTP ${pollRes.status}`);
-      if (polled.status === "done") {
-        return { url: polled.video_url, isVideo: true, latency_s: Number(((performance.now() - t0) / 1000).toFixed(2)), cost_usd: polled.cost_usd };
-      }
+      if (polled.status === "done") return { url: polled.video_url, isVideo: true, latency_s: Number(((performance.now() - t0) / 1000).toFixed(2)), cost_usd: polled.cost_usd };
       job = polled.job;
     }
-    throw new Error("Video generation timed out after 270s");
+    throw new Error("Video generation timed out");
   }
 
   async function launchParallelRun() {
     const prompts = parsePromptsInput();
     if (!prompts.length) return toast("Add at least one prompt.");
     if (!S.selectedTargets.length) return toast("Select at least one model.");
-    if (S.mode === "edit" && !S.editSourceDataUrl) return toast("Upload or pick a source image first.");
+    if (S.mode === "edit" && !S.editSourceDataUrl) return toast("Upload or pick a source image.");
     const seeds = parseSeedsInput().length ? parseSeedsInput() : [0];
     const [width, height] = $("run-res").value.split("x").map(Number);
     const aspect = width > height ? "16:9" : height > width ? "9:16" : "1:1";
@@ -394,11 +411,11 @@
     const wantJudge = $("enable-vlm-judge").checked;
     const judgeCfg = wantJudge ? resolveJudgeCfg() : null;
 
-    const sid = `${new Date().toISOString().replace(/[-:T.]/g, "").slice(0, 14)}-${($("run-name").value.trim() || "eval").replace(/[^a-zA-Z0-9_-]+/g, "-")}`;
+    const sid = `${new Date().toISOString().replace(/[-:T.]/g, "").slice(0, 14)}-${($("run-name").value.trim() || "run").replace(/[^a-zA-Z0-9_-]+/g, "-")}`;
     const sess = {
       id: sid, mode: S.mode, created_at: new Date().toISOString(), status: "running",
       source_image: S.mode === "edit" ? S.editSourceDataUrl : null,
-      suite: { name: $("run-name").value.trim() || "eval", width, height, prompts },
+      suite: { name: $("run-name").value.trim() || "run", width, height, prompts },
       seeds, brief, criteria, votes: [],
       models: S.selectedTargets.map((t) => ({ id: t.id, label: t.label, backend: t.backend, pipeline: t.pipeline, cost: t.cost, status: "running", error: null, samples: {}, telemetry: {}, vlm: null })),
     };
@@ -406,11 +423,7 @@
     S.sessions.unshift(sess);
     S.activeSessionId = sid;
     S.activeSeed = seeds[0];
-    saveSessions();
-    renderSessionsList();
-    setView("grid");
-    renderGridView();
-    toast(`Launched ${sess.models.length} ${S.mode.toUpperCase()} models in parallel!`);
+    saveSessions(); renderSessionsList(); setView("grid"); renderGridView();
 
     await Promise.all(sess.models.map(async (m, idx) => {
       const target = S.selectedTargets[idx];
@@ -428,18 +441,17 @@
               sp = { url: dv.url, poster: dv.poster, isVideo: dv.isVideo, latency_s: Number(((performance.now() - t0) / 1000).toFixed(2)), cost_usd: 0.0, vlm: null };
             } else {
               const api_key = keyForEnv(envForBackend(m.backend));
-              if (!api_key) throw new Error(`Missing ${envForBackend(m.backend).join(" / ")} in API Keys.`);
+              if (!api_key) throw new Error(`Missing ${envForBackend(m.backend).join(" / ")} in API keys`);
               sp = { ...(await runOneVideoCloud(m, pr, aspect, api_key, target.cost)), vlm: null };
             }
           } else if (sess.mode === "edit") {
             if (m.backend === "demo") {
               const t0 = performance.now();
-              await new Promise((r) => setTimeout(r, 220 + Math.random() * 240));
-              const url = await renderDemoEdit(sess.source_image, pr.prompt, m.pipeline || "edit-warm");
-              sp = { url, latency_s: Number(((performance.now() - t0) / 1000).toFixed(3)), cost_usd: 0.0, vlm: null };
+              await new Promise((r) => setTimeout(r, 180 + Math.random() * 180));
+              sp = { url: await renderDemoEdit(sess.source_image, pr.prompt, m.pipeline || "edit-warm"), latency_s: Number(((performance.now() - t0) / 1000).toFixed(3)), cost_usd: 0.0, vlm: null };
             } else {
               const api_key = keyForEnv(envForBackend(m.backend));
-              if (!api_key) throw new Error(`Missing ${envForBackend(m.backend).join(" / ")} in API Keys.`);
+              if (!api_key) throw new Error(`Missing ${envForBackend(m.backend).join(" / ")} in API keys`);
               const res = await fetch("/api/edit", {
                 method: "POST", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ backend: m.backend, model: m.pipeline, prompt: pr.prompt, input_image_data_url: sess.source_image, width, height, seed, api_key }),
@@ -451,11 +463,11 @@
           } else {
             if (m.backend === "demo") {
               const t0 = performance.now();
-              await new Promise((r) => setTimeout(r, 200 + Math.random() * 260));
+              await new Promise((r) => setTimeout(r, 160 + Math.random() * 200));
               sp = { url: renderDemoImage(pr.prompt, seed, m.pipeline || m.id), latency_s: Number(((performance.now() - t0) / 1000).toFixed(3)), cost_usd: 0.0, vlm: null };
             } else {
               const api_key = keyForEnv(envForBackend(m.backend));
-              if (!api_key) throw new Error(`Missing ${envForBackend(m.backend).join(" / ")} in API Keys.`);
+              if (!api_key) throw new Error(`Missing ${envForBackend(m.backend).join(" / ")} in API keys`);
               const res = await fetch("/api/generate", {
                 method: "POST", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ backend: m.backend, model: m.pipeline, prompt: pr.prompt, width, height, seed, api_key, ...(target.config || {}) }),
@@ -465,10 +477,8 @@
               sp = { url: data.image_data_url, latency_s: data.latency_s, cost_usd: data.cost_usd, vlm: null };
             }
           }
-          m.samples[key] = sp;
-          lats.push(sp.latency_s); costs.push(sp.cost_usd);
+          m.samples[key] = sp; lats.push(sp.latency_s); costs.push(sp.cost_usd);
           renderGridView();
-
           const judgeImg = sp.isVideo ? sp.poster : sp.url;
           if (wantJudge && judgeCfg && judgeImg && judgeImg.startsWith("data:")) {
             const jRes = await fetch("/api/judge", {
@@ -486,7 +496,7 @@
           total_cost_usd: costs.length ? costs.reduce((a, b) => a + b, 0) : null,
         };
         if (wantJudge) {
-          if (!judgeCfg) m.vlm = { status: "skipped", reason: "No VLM judge API key set (OpenAI, Gemini, or Anthropic)" };
+          if (!judgeCfg) m.vlm = { status: "skipped", reason: "No VLM judge API key set" };
           else if (vlmSamples.length) {
             const by_criterion = {};
             for (const c of criteria) {
@@ -498,27 +508,23 @@
         }
         m.status = "done";
       } catch (err) {
-        m.status = "error";
-        m.error = err.message || String(err);
+        m.status = "error"; m.error = err.message || String(err);
       }
-      renderGridView();
-      saveSessions();
+      renderGridView(); saveSessions();
     }));
 
     sess.status = sess.models.some((m) => m.status === "done") ? "done" : "error";
-    saveSessions();
-    renderSessionsList();
-    renderGridView();
-    toast("Parallel run complete!");
+    saveSessions(); renderSessionsList(); renderGridView();
+    toast("Run complete");
   }
 
-  // ---- SYNCED VIDEO PLAYBACK CONTROLS ----
+  // ---- SYNCED VIDEO CONTROLS ----
   function allGridVideos() { return Array.from(document.querySelectorAll("#image-matrix video")); }
   function syncPlayToggle() {
     const vids = allGridVideos();
     if (!vids.length) return;
     S.vidPlaying = !S.vidPlaying;
-    $("btn-vid-play").textContent = S.vidPlaying ? "❚❚ Pause All" : "▶ Play All";
+    $("btn-vid-play").textContent = S.vidPlaying ? "Pause all" : "Play all";
     vids.forEach((v) => { v.playbackRate = S.vidSpeed; v.loop = $("vid-loop").checked; S.vidPlaying ? v.play().catch(() => {}) : v.pause(); });
   }
   function syncRestart() {
@@ -526,7 +532,7 @@
     $("vid-scrubber").value = 0; $("vid-time").textContent = "0.0s";
   }
 
-  // ---- SHAREABLE URL (#share=...) & JSON SNAPSHOT EXPORT/IMPORT ----
+  // ---- SHAREABLE URL (#share=...) & JSON EXPORT ----
   async function downscaleThumb(dataUrl, maxSide = 220) {
     if (!dataUrl || !dataUrl.startsWith("data:image")) return dataUrl;
     const im = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = dataUrl; });
@@ -537,7 +543,6 @@
     c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
     return c.toDataURL("image/jpeg", 0.68);
   }
-
   async function compressJson(obj) {
     const raw = new TextEncoder().encode(JSON.stringify(obj));
     let bytes = raw;
@@ -550,7 +555,6 @@
     for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
-
   async function decompressJson(b64u) {
     const b64 = b64u.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((b64u.length + 3) % 4);
     const bin = atob(b64);
@@ -559,15 +563,14 @@
     if (typeof DecompressionStream !== "undefined" && bytes[0] === 0x1f && bytes[1] === 0x8b) {
       const ds = new DecompressionStream("gzip");
       const w = ds.writable.getWriter(); w.write(bytes); w.close();
-      const text = await new Response(ds.readable).text();
-      return JSON.parse(text);
+      return JSON.parse(await new Response(ds.readable).text());
     }
     return JSON.parse(new TextDecoder().decode(bytes));
   }
 
   async function copyShareLink(targetTab = "grid") {
     const sess = activeSession();
-    if (!sess) return toast("No active session to share.");
+    if (!sess) return toast("No active run to share");
     const compact = {
       id: sess.id, mode: sess.mode || "t2i", created_at: sess.created_at, status: sess.status,
       source_image: sess.source_image ? await downscaleThumb(sess.source_image, 200) : null,
@@ -583,24 +586,20 @@
     };
     const token = await compressJson({ tab: targetTab, session: compact });
     const url = `${location.origin}${location.pathname}#share=${token}`;
-    if (url.length > 60000) {
-      exportSessionJson();
-      return toast("Session too large for URL — downloaded .diffeval.json snapshot instead!");
-    }
+    if (url.length > 60000) { exportSessionJson(); return toast("Exported .diffeval.json snapshot"); }
     await navigator.clipboard.writeText(url);
     history.replaceState(null, "", `#share=${token}`);
-    toast(targetTab === "arena" ? "Copied shareable Blind Arena link!" : "Copied shareable Comparison link!");
+    toast(targetTab === "arena" ? "Copied Blind Arena link" : "Copied shareable link");
   }
 
   function exportSessionJson() {
     const sess = activeSession();
     if (!sess) return;
-    const blob = new Blob([JSON.stringify(sess, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.download = `${sess.id}.diffeval.json`;
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(sess, null, 2)], { type: "application/json" }));
     a.click();
-    toast("Exported .diffeval.json session snapshot");
+    toast("Exported .diffeval.json");
   }
 
   async function tryLoadFromHash() {
@@ -608,18 +607,14 @@
     try {
       const payload = await decompressJson(location.hash.slice(7));
       const sess = payload.session || payload;
-      S.sharedSession = sess;
-      S.activeSessionId = sess.id;
-      S.activeSeed = (sess.seeds || [0])[0];
-      renderSessionsList();
-      setView(payload.tab === "arena" ? "arena" : "grid");
-      renderGridView();
-      toast("Loaded shared diffeval session!");
+      S.sharedSession = sess; S.activeSessionId = sess.id; S.activeSeed = (sess.seeds || [0])[0];
+      renderSessionsList(); setView(payload.tab === "arena" ? "arena" : "grid"); renderGridView();
+      toast("Loaded shared session");
       return true;
     } catch { return false; }
   }
 
-  // ---- ELO, GRID, ARENA, CARD ----
+  // ---- ELO, SIDEBAR, GRID, ARENA, EXPORT ----
   function computeElo(sess) {
     const rows = Object.fromEntries(sess.models.map((m) => [m.id, { model_id: m.id, elo: 1500, wins: 0, losses: 0, ties: 0, matches: 0 }]));
     for (const v of sess.votes || []) {
@@ -641,15 +636,14 @@
       <div class="session-item ${s.id === S.activeSessionId ? "active" : ""}" data-sid="${esc(s.id)}">
         <div class="session-item-top">
           <span>${esc(s.suite?.name || s.id)}</span>
-          <span class="pill ${s.status === "running" ? "pill-run" : s.status === "done" ? "pill-ok" : "pill-err"}">${esc(s.mode || "t2i")}</span>
+          <span class="dot ${s.status === "done" ? "ok" : s.status === "error" ? "err" : "warn"}"></span>
         </div>
-        <div class="session-item-sub">${s.models.length} models · ${s.suite.prompts.length} prompts</div>
-      </div>`).join("") || `<div class="meta-text" style="padding:12px 6px">No runs yet. Click Launch!</div>`;
+        <div class="session-item-sub">${esc(s.mode || "t2i")} · ${s.models.length} models · ${s.suite.prompts.length}p</div>
+      </div>`).join("") || `<div class="muted" style="padding:8px;font-size:12px">No runs yet</div>`;
     $("session-list").querySelectorAll(".session-item").forEach((el) => {
       el.onclick = () => {
         S.activeSessionId = el.dataset.sid;
-        const s = activeSession();
-        S.activeSeed = (s?.seeds || [0])[0];
+        const s = activeSession(); S.activeSeed = (s?.seeds || [0])[0];
         renderSessionsList(); setView("grid"); renderGridView();
       };
     });
@@ -663,31 +657,31 @@
     $("shared-banner").classList.toggle("hidden", !isShared);
     const isVideo = sess.mode === "video";
     $("video-sync-bar").classList.toggle("hidden", !isVideo);
-    $("matrix-heading").textContent = isVideo ? "Synced Side-by-Side Video Grid" : sess.mode === "edit" ? "Side-by-Side Image Editing Grid" : "Side-by-Side Image Grid";
-    $("workspace-title").textContent = `${sess.suite.name} (${(sess.mode || "t2i").toUpperCase()})`;
-    $("workspace-meta").textContent = `${sess.models.length} models · ${sess.suite.prompts.length} prompts · ${sess.id}`;
+    $("matrix-heading").textContent = isVideo ? "Synced video outputs" : sess.mode === "edit" ? "Image edits" : "Outputs";
+    $("workspace-title").textContent = sess.suite.name;
+    $("workspace-meta").textContent = `${(sess.mode || "t2i").toUpperCase()} · ${sess.models.length} models · ${sess.suite.prompts.length} prompts`;
 
     const eloMap = Object.fromEntries(computeElo(sess).map((r) => [r.model_id, r]));
     $("live-status-strip").innerHTML = sess.models.map((m) =>
-      `<span class="pill ${m.status === "done" ? "pill-ok" : m.status === "error" ? "pill-err" : "pill-run"}" title="${esc(m.error || "")}">${esc(m.label)} · ${esc(m.status)}</span>`
+      `<span class="status-tag" title="${esc(m.error || "")}"><span class="dot ${m.status === "done" ? "ok" : m.status === "error" ? "err" : "warn"}"></span>${esc(m.label)}</span>`
     ).join("");
 
     const vlmOk = sess.models.filter((m) => m.vlm?.status === "ok").map((m) => m.vlm.mean);
     const bestVlm = vlmOk.length ? Math.max(...vlmOk) : null;
-    $("scorecard-table").innerHTML = `<thead><tr><th>Model</th><th>Status</th><th>vlm_judge</th><th>Latency</th><th>Cost / unit</th><th>Total $</th><th>Arena Elo</th></tr></thead><tbody>` +
+    $("scorecard-table").innerHTML = `<thead><tr><th>Model</th><th>Status</th><th>vlm_judge</th><th>Latency</th><th>Cost / unit</th><th>Total</th><th>Elo</th></tr></thead><tbody>` +
       sess.models.map((m) => {
         const tel = m.telemetry || {};
         let vlmCell = `<td class="num">—</td>`;
-        if (m.vlm?.status === "skipped") vlmCell = `<td><span class="pill pill-warn" title="${esc(m.vlm.reason)}">skipped</span></td>`;
+        if (m.vlm?.status === "skipped") vlmCell = `<td class="num" title="${esc(m.vlm.reason)}"><span class="dot warn" style="display:inline-block;margin-right:6px"></span>skipped</td>`;
         else if (m.vlm?.status === "ok") {
           const best = bestVlm != null && Math.abs(m.vlm.mean - bestVlm) < 1e-6;
           const sub = Object.entries(m.vlm.by_criterion || {}).filter(([, v]) => v != null).map(([k, v]) => `${k.slice(0, 4)}:${v.toFixed(2)}`).join(" ");
-          vlmCell = `<td class="num ${best ? "best" : ""}">${m.vlm.mean.toFixed(3)}<span class="sub-crit">${esc(sub)}</span></td>`;
+          vlmCell = `<td class="num ${best ? "best" : ""}">${m.vlm.mean.toFixed(3)}<span class="sub-line">${esc(sub)}</span></td>`;
         }
-        const elo = eloMap[m.id]?.matches ? `${eloMap[m.id].elo} (${eloMap[m.id].wins}W-${eloMap[m.id].losses}L)` : "—";
+        const elo = eloMap[m.id]?.matches ? `${eloMap[m.id].elo} (${eloMap[m.id].wins}–${eloMap[m.id].losses})` : "—";
         return `<tr>
-          <td><strong>${esc(m.label)}</strong><div class="sub-crit">${esc(m.backend)}</div></td>
-          <td><span class="pill ${m.status === "done" ? "pill-ok" : m.status === "error" ? "pill-err" : "pill-run"}" title="${esc(m.error || "")}">${esc(m.status)}</span></td>
+          <td><strong>${esc(m.label)}</strong><span class="sub-line">${esc(m.backend)}</span></td>
+          <td class="num" title="${esc(m.error || "")}"><span class="dot ${m.status === "done" ? "ok" : m.status === "error" ? "err" : "warn"}" style="display:inline-block;margin-right:6px"></span>${esc(m.status)}</td>
           ${vlmCell}
           <td class="num">${tel.mean_latency_s != null ? `${tel.mean_latency_s.toFixed(2)}s` : "—"}</td>
           <td class="num">${tel.cost_per_image_usd != null ? `$${tel.cost_per_image_usd.toFixed(4)}` : "—"}</td>
@@ -696,28 +690,26 @@
         </tr>`;
       }).join("") + `</tbody>`;
 
-    $("seed-tabs").innerHTML = sess.seeds.map((sd) => `<button class="seg-btn ${Number(sd) === Number(S.activeSeed) ? "active" : ""}" data-seed="${sd}">Seed ${sd}</button>`).join("");
+    $("seed-tabs").innerHTML = sess.seeds.map((sd) => `<button class="mini-tab ${Number(sd) === Number(S.activeSeed) ? "active" : ""}" data-seed="${sd}">seed ${sd}</button>`).join("");
     $("seed-tabs").querySelectorAll("[data-seed]").forEach((b) => (b.onclick = () => { S.activeSeed = Number(b.dataset.seed); renderGridView(); }));
 
     $("image-matrix").style.setProperty("--tile-size", `${S.tileSize}px`);
     $("image-matrix").innerHTML = sess.suite.prompts.map((pr) => {
-      const sourceTile = sess.mode === "edit" && sess.source_image ? `<div class="img-tile source-tile">
-        <div class="img-box"><img src="${sess.source_image}" alt="Original"></div>
-        <div class="tile-meta"><div class="tile-model">Original Input</div><div class="tile-stats">source image</div></div>
+      const sourceTile = sess.mode === "edit" && sess.source_image ? `<div class="tile source">
+        <div class="tile-media"><img src="${sess.source_image}" alt="Original"></div>
+        <div class="tile-foot"><span class="tile-name">Original</span><span class="tile-meta">input</span></div>
       </div>` : "";
       const tiles = sess.models.map((m) => {
         const sp = m.samples[`${pr.id}|${S.activeSeed}`];
-        let inner = `<div class="img-placeholder">${m.status === "error" ? `Error: ${esc((m.error || "").slice(0, 72))}` : "Generating..."}</div>`;
-        if (sp?.url) {
-          inner = sp.isVideo ? `<video src="${sp.url}" poster="${sp.poster || ""}" muted playsinline loop></video>` : `<img src="${sp.url}" alt="${esc(m.label)}">`;
-        }
-        const stats = [sp?.vlm ? `VLM ${sp.vlm.overall.toFixed(2)}` : null, sp?.latency_s != null ? `${sp.latency_s.toFixed(2)}s` : null, sp?.cost_usd != null ? `$${sp.cost_usd.toFixed(3)}` : null].filter(Boolean).join(" · ") || m.backend;
-        return `<div class="img-tile" data-lb-model="${esc(m.id)}" data-lb-prompt="${esc(pr.id)}">
-          <div class="img-box">${inner}</div>
-          <div class="tile-meta"><div class="tile-model">${esc(m.label)}</div><div class="tile-stats">${esc(stats)}</div></div>
+        let media = `<div class="tile-empty">${m.status === "error" ? esc((m.error || "error").slice(0, 72)) : "Generating…"}</div>`;
+        if (sp?.url) media = sp.isVideo ? `<video src="${sp.url}" poster="${sp.poster || ""}" muted playsinline loop></video>` : `<img src="${sp.url}" alt="${esc(m.label)}">`;
+        const meta = [sp?.vlm ? `vlm ${sp.vlm.overall.toFixed(2)}` : null, sp?.latency_s != null ? `${sp.latency_s.toFixed(2)}s` : null, sp?.cost_usd != null ? `$${sp.cost_usd.toFixed(3)}` : null].filter(Boolean).join(" · ");
+        return `<div class="tile" data-lb-model="${esc(m.id)}" data-lb-prompt="${esc(pr.id)}">
+          <div class="tile-media">${media}</div>
+          <div class="tile-foot"><span class="tile-name">${esc(m.label)}</span><span class="tile-meta">${esc(meta || m.backend)}</span></div>
         </div>`;
       }).join("");
-      return `<div><div class="prompt-row-head"><span class="prompt-id">${esc(pr.id)}</span><span class="prompt-text">${esc(pr.prompt)}</span></div><div class="tile-row">${sourceTile}${tiles}</div></div>`;
+      return `<div><div class="prompt-head"><span class="prompt-id">${esc(pr.id)}</span><span class="prompt-body">${esc(pr.prompt)}</span></div><div class="tile-strip">${sourceTile}${tiles}</div></div>`;
     }).join("");
     $("image-matrix").querySelectorAll("[data-lb-model]").forEach((el) => (el.onclick = () => openLightbox(el.dataset.lbModel, el.dataset.lbPrompt)));
     const firstVid = allGridVideos()[0];
@@ -736,10 +728,10 @@
     const m = sess?.models.find((x) => x.id === modelId), pr = sess?.suite.prompts.find((x) => x.id === promptId);
     const sp = m?.samples[`${promptId}|${S.activeSeed}`];
     if (!sp?.url) return;
-    $("lb-title").textContent = `${m.label} · ${pr.id} (seed ${S.activeSeed})`;
+    $("lb-title").textContent = `${m.label} / ${pr.id} (seed ${S.activeSeed})`;
     $("lb-media").innerHTML = sp.isVideo ? `<video src="${sp.url}" controls autoplay loop></video>` : `<img src="${sp.url}" alt="${esc(m.label)}">`;
-    const crit = sp.vlm ? `<div class="panel" style="padding:10px;margin:0"><strong>VLM Judge: ${sp.vlm.overall.toFixed(3)}</strong><div class="sub-crit" style="margin-top:6px">${Object.entries(sp.vlm.criteria || {}).map(([k, v]) => `${k}: ${v == null ? "N/A" : v.toFixed(2)}`).join(" · ")}</div><p style="margin:8px 0 0;color:#cbd5e1;font-size:12px">${esc(sp.vlm.rationale || "")}</p></div>` : "";
-    $("lb-details").innerHTML = `<div><span class="label-sm">Prompt</span><p style="margin:4px 0 0">${esc(pr.prompt)}</p></div><div class="mono">Mode: ${esc(sess.mode || "t2i")}<br>Backend: ${esc(m.backend)}<br>Latency: ${sp.latency_s != null ? sp.latency_s.toFixed(2) + "s" : "—"}<br>Cost: ${sp.cost_usd != null ? "$" + sp.cost_usd.toFixed(4) : "—"}</div>${crit}`;
+    const crit = sp.vlm ? `<div><div class="muted" style="font-size:11px;margin-bottom:4px">VLM JUDGE</div><div class="mono">${sp.vlm.overall.toFixed(3)} · ${Object.entries(sp.vlm.criteria || {}).map(([k, v]) => `${k}:${v == null ? "n/a" : v.toFixed(2)}`).join(" ")}</div><p class="muted" style="margin:6px 0 0;font-size:12.5px">${esc(sp.vlm.rationale || "")}</p></div>` : "";
+    $("lb-details").innerHTML = `<div><div class="muted" style="font-size:11px;margin-bottom:4px">PROMPT</div><div>${esc(pr.prompt)}</div></div><div class="mono muted">backend: ${esc(m.backend)}<br>latency: ${sp.latency_s != null ? sp.latency_s.toFixed(2) + "s" : "—"}<br>cost: ${sp.cost_usd != null ? "$" + sp.cost_usd.toFixed(4) : "—"}</div>${crit}`;
     $("lightbox").classList.remove("hidden");
   }
 
@@ -753,10 +745,7 @@
     const cands = [];
     for (let i = 0; i < done.length; i++) for (let j = i + 1; j < done.length; j++) for (const pr of sess.suite.prompts) for (const sd of sess.seeds) cands.push([done[i].id, done[j].id, pr.id, sd]);
     const counts = {};
-    for (const v of sess.votes || []) {
-      const k = `${[v.left_model, v.right_model].sort().join("|")}|${v.prompt_id}|${v.seed}`;
-      counts[k] = (counts[k] || 0) + 1;
-    }
+    for (const v of sess.votes || []) { const k = `${[v.left_model, v.right_model].sort().join("|")}|${v.prompt_id}|${v.seed}`; counts[k] = (counts[k] || 0) + 1; }
     const minC = Math.min(...cands.map(([a, b, p, s]) => counts[`${[a, b].sort().join("|")}|${p}|${s}`] || 0));
     const pool = cands.filter(([a, b, p, s]) => (counts[`${[a, b].sort().join("|")}|${p}|${s}`] || 0) === minC);
     const [a, b, pid, sd] = pool[Math.floor(Math.random() * pool.length)];
@@ -764,10 +753,9 @@
     const pr = sess.suite.prompts.find((p) => p.id === pid);
     const spL = sess.models.find((m) => m.id === S.arenaPair.left_model)?.samples[`${pid}|${sd}`];
     const spR = sess.models.find((m) => m.id === S.arenaPair.right_model)?.samples[`${pid}|${sd}`];
-    $("arena-prompt-box").innerHTML = `<span class="prompt-id">${esc(pid)} (seed ${sd})</span> &nbsp; ${esc(pr?.prompt || "")}`;
+    $("arena-prompt-box").innerHTML = `<span class="mono muted">${esc(pid)} · seed ${sd}</span><div style="margin-top:4px">${esc(pr?.prompt || "")}</div>`;
     const mediaHtml = (sp) => sp?.isVideo ? `<video src="${sp.url}" autoplay muted loop playsinline controls></video>` : `<img src="${sp?.url || ""}" alt="Candidate">`;
-    $("arena-left-media").innerHTML = mediaHtml(spL);
-    $("arena-right-media").innerHTML = mediaHtml(spR);
+    $("arena-left-media").innerHTML = mediaHtml(spL); $("arena-right-media").innerHTML = mediaHtml(spR);
     $("arena-left-reveal").textContent = ""; $("arena-right-reveal").textContent = "";
     renderArenaBoard(sess);
   }
@@ -782,20 +770,20 @@
     }
     sess.votes.push({ ...p, choice, ts: new Date().toISOString() });
     saveSessions(); renderArenaBoard(sess); renderGridView();
-    setTimeout(loadArenaNext, $("arena-reveal").checked ? 650 : 80);
+    setTimeout(loadArenaNext, $("arena-reveal").checked ? 600 : 80);
   }
 
   function renderArenaBoard(sess) {
     const labels = Object.fromEntries(sess.models.map((m) => [m.id, m.label]));
     const rows = computeElo(sess);
-    $("arena-vote-count").textContent = `${sess.votes.length} blind votes`;
-    $("arena-table").innerHTML = `<thead><tr><th>#</th><th>Model</th><th>Elo</th><th>W-L-T</th><th>Win Rate</th><th>Matches</th></tr></thead><tbody>` +
+    $("arena-vote-count").textContent = `${sess.votes.length} votes`;
+    $("arena-table").innerHTML = `<thead><tr><th>#</th><th>Model</th><th>Elo</th><th>W-L-T</th><th>Win rate</th><th>Matches</th></tr></thead><tbody>` +
       rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td><strong>${esc(labels[r.model_id] || r.model_id)}</strong></td><td class="num ${i === 0 && r.matches ? "best" : ""}">${r.elo.toFixed(1)}</td><td class="num">${r.wins}-${r.losses}-${r.ties}</td><td class="num">${r.win_rate != null ? `${(r.win_rate * 100).toFixed(1)}%` : "—"}</td><td class="num">${r.matches}</td></tr>`).join("") + `</tbody>`;
   }
 
   function buildMarkdown(sess) {
     const eloMap = Object.fromEntries(computeElo(sess).map((r) => [r.model_id, r]));
-    const lines = [`# diffeval Comparison (${(sess.mode || "t2i").toUpperCase()}): ${sess.suite.name}`, "", "| Model | Backend | vlm_judge | Latency | Cost / unit | Arena Elo |", "| --- | --- | --- | --- | --- | --- |"];
+    const lines = [`# diffeval: ${sess.suite.name} (${(sess.mode || "t2i").toUpperCase()})`, "", "| Model | Backend | vlm_judge | Latency | Cost | Elo |", "| --- | --- | --- | --- | --- | --- |"];
     for (const m of sess.models) {
       const tel = m.telemetry || {};
       lines.push(`| ${m.label} | ${m.backend} | ${m.vlm?.status === "ok" ? m.vlm.mean.toFixed(3) : (m.vlm?.status || "—")} | ${tel.mean_latency_s != null ? tel.mean_latency_s.toFixed(2) + "s" : "—"} | ${tel.cost_per_image_usd != null ? "$" + tel.cost_per_image_usd.toFixed(4) : "—"} | ${eloMap[m.id]?.matches ? eloMap[m.id].elo : "—"} |`);
@@ -809,8 +797,8 @@
     $("card-empty").classList.add("hidden"); $("card-content").classList.remove("hidden");
     if ($("card-prompt").dataset.sid !== sess.id) {
       $("card-prompt").dataset.sid = sess.id;
-      $("card-prompt").innerHTML = `<option value="__all__">Top 3 Prompts</option>` + sess.suite.prompts.map((p) => `<option value="${esc(p.id)}">${esc(p.id)}: ${esc(p.prompt.slice(0, 48))}</option>`).join("");
-      $("card-seed").innerHTML = sess.seeds.map((sd) => `<option value="${sd}">Seed ${sd}</option>`).join("");
+      $("card-prompt").innerHTML = `<option value="__all__">Top 3 prompts</option>` + sess.suite.prompts.map((p) => `<option value="${esc(p.id)}">${esc(p.id)}</option>`).join("");
+      $("card-seed").innerHTML = sess.seeds.map((sd) => `<option value="${sd}">seed ${sd}</option>`).join("");
     }
     $("card-md-preview").textContent = buildMarkdown(sess);
     await drawCardCanvas();
@@ -825,48 +813,47 @@
     const seed = Number($("card-seed").value || 0), dark = $("card-theme").value === "dark";
     const showScores = $("card-show-scores").checked, showMeta = $("card-show-meta").checked, showElo = $("card-show-elo").checked;
     const eloMap = Object.fromEntries(computeElo(sess).map((r) => [r.model_id, r]));
-    const tile = 260, gap = 16, pad = 28, hdr = 78, rowH = tile + 86, ftr = 38;
+    const tile = 264, gap = 16, pad = 28, hdr = 74, rowH = tile + 82, ftr = 36;
     const w = pad * 2 + models.length * tile + (models.length - 1) * gap, h = hdr + prompts.length * rowH + pad + ftr;
-    const canvas = $("card-canvas");
-    canvas.width = w * 2; canvas.height = h * 2;
+    const canvas = $("card-canvas"); canvas.width = w * 2; canvas.height = h * 2;
     const ctx = canvas.getContext("2d"); ctx.scale(2, 2);
-    ctx.fillStyle = dark ? "#0b0d13" : "#f8fafc"; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = dark ? "#f8fafc" : "#0f172a"; ctx.font = "700 21px -apple-system, sans-serif";
-    ctx.fillText(`diffeval · ${sess.suite.name} (${(sess.mode || "t2i").toUpperCase()})`, pad, 34);
-    ctx.fillStyle = dark ? "#94a3b8" : "#475569"; ctx.font = "500 12px ui-monospace, monospace";
-    ctx.fillText(`${models.length} models · seed ${seed} · BYO-key benchmark`, pad, 56);
+    ctx.fillStyle = dark ? "#09090b" : "#fafafa"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = dark ? "#fafafa" : "#09090b"; ctx.font = "600 19px Inter, -apple-system, sans-serif";
+    ctx.fillText(`diffeval / ${sess.suite.name}`, pad, 34);
+    ctx.fillStyle = dark ? "#71717a" : "#52525b"; ctx.font = "400 11.5px 'JetBrains Mono', monospace";
+    ctx.fillText(`${models.length} models · ${(sess.mode || "t2i").toUpperCase()} · seed ${seed}`, pad, 54);
     const loadImg = (u) => new Promise((res) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => res(null); im.src = u; });
     for (let ri = 0; ri < prompts.length; ri++) {
       const pr = prompts[ri], y0 = hdr + ri * rowH;
-      ctx.fillStyle = dark ? "#cbd5e1" : "#334155"; ctx.font = "600 12px ui-monospace, monospace";
-      ctx.fillText(`${pr.id}: ${pr.prompt.slice(0, 105)}`, pad, y0 + 12);
+      ctx.fillStyle = dark ? "#a1a1aa" : "#3f3f46"; ctx.font = "500 11.5px 'JetBrains Mono', monospace";
+      ctx.fillText(`${pr.id}: ${pr.prompt.slice(0, 102)}`, pad, y0 + 12);
       for (let ci = 0; ci < models.length; ci++) {
         const m = models[ci], x = pad + ci * (tile + gap), y = y0 + 22;
-        ctx.fillStyle = dark ? "#151924" : "#ffffff"; ctx.strokeStyle = dark ? "#2a3144" : "#cbd5e1"; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.roundRect(x, y, tile, tile + 54, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = dark ? "#111113" : "#ffffff"; ctx.strokeStyle = dark ? "#242429" : "#e4e4e7"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(x, y, tile, tile + 48, 10); ctx.fill(); ctx.stroke();
         const sp = m.samples[`${pr.id}|${seed}`];
         const imgSrc = sp?.isVideo ? sp.poster : sp?.url;
-        if (imgSrc) { const im = await loadImg(imgSrc); if (im) ctx.drawImage(im, x + 6, y + 6, tile - 12, tile - 12); }
-        ctx.fillStyle = dark ? "#f1f5f9" : "#0f172a"; ctx.font = "700 13px -apple-system, sans-serif";
-        ctx.fillText(m.label.slice(0, 28), x + 10, y + tile + 19);
+        if (imgSrc) { const im = await loadImg(imgSrc); if (im) ctx.drawImage(im, x + 1, y + 1, tile - 2, tile - 2); }
+        ctx.fillStyle = dark ? "#fafafa" : "#09090b"; ctx.font = "600 12.5px Inter, -apple-system, sans-serif";
+        ctx.fillText(m.label.slice(0, 26), x + 10, y + tile + 19);
         const parts = [];
         if (showScores && m.vlm?.status === "ok") parts.push(`vlm ${m.vlm.mean.toFixed(2)}`);
         if (showMeta && m.telemetry?.mean_latency_s != null) parts.push(`${m.telemetry.mean_latency_s.toFixed(1)}s`);
         if (showMeta && m.telemetry?.cost_per_image_usd != null) parts.push(`$${m.telemetry.cost_per_image_usd.toFixed(3)}`);
         if (showElo && eloMap[m.id]?.matches) parts.push(`Elo ${Math.round(eloMap[m.id].elo)}`);
-        ctx.fillStyle = dark ? "#94a3b8" : "#475569"; ctx.font = "500 11px ui-monospace, monospace";
-        ctx.fillText((parts.join(" · ") || m.backend).slice(0, 36), x + 10, y + tile + 38);
+        ctx.fillStyle = dark ? "#71717a" : "#52525b"; ctx.font = "400 10.5px 'JetBrains Mono', monospace";
+        ctx.fillText((parts.join(" · ") || m.backend).slice(0, 36), x + 10, y + tile + 36);
       }
     }
-    ctx.fillStyle = "#64748b"; ctx.font = "500 11px ui-monospace, monospace";
-    ctx.fillText("Generated with diffeval-studio.vercel.app · github.com/woletee/diffeval", pad, h - 14);
+    ctx.fillStyle = "#71717a"; ctx.font = "400 10.5px 'JetBrains Mono', monospace";
+    ctx.fillText("diffeval-studio.vercel.app · github.com/woletee/diffeval", pad, h - 14);
   }
 
   function openKeysModal() {
     $("keys-form").innerHTML = KEY_FIELDS.map((k) => {
       const val = S.keys[k] || "";
-      const mask = val ? (k.includes("KEY") || k.includes("TOKEN") ? `${val.slice(0, 4)}...${val.slice(-4)}` : val) : "";
-      return `<label class="key-field"><div class="key-field-top"><strong>${esc(k)}</strong><span class="pill ${val ? "pill-ok" : "pill-muted"}">${val ? esc(mask) : "not set"}</span></div><input data-key-var="${esc(k)}" type="${k.includes("KEY") || k.includes("TOKEN") ? "password" : "text"}" placeholder="${val ? "Leave blank to keep current" : "Enter value..."}"></label>`;
+      const mask = val ? (k.includes("KEY") || k.includes("TOKEN") ? `${val.slice(0, 4)}…${val.slice(-4)}` : val) : "";
+      return `<label class="key-row"><div class="key-row-top"><span>${esc(k)}</span><span style="color:${val ? "var(--ok)" : "var(--text-3)"}">${val ? esc(mask) : "unset"}</span></div><input data-key-var="${esc(k)}" type="${k.includes("KEY") || k.includes("TOKEN") ? "password" : "text"}" placeholder="${val ? "Leave blank to keep" : "Paste key…"}"></label>`;
     }).join("");
     $("keys-modal").classList.remove("hidden");
   }
@@ -876,43 +863,45 @@
     setMode("t2i");
     renderSessionsList();
 
+    $("brand-home").onclick = () => { $("workspace-title").textContent = "New run"; $("workspace-meta").textContent = "BYO keys · zero markup"; setView("composer"); };
+    $("btn-new-run").onclick = $("brand-home").onclick;
+    $("btn-empty-new").onclick = $("brand-home").onclick;
     $("mode-switch").querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
-    document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => setView(t.dataset.view)));
-    $("btn-new-run").onclick = () => { $("workspace-title").textContent = "New Parallel Run"; setView("composer"); };
+    document.querySelectorAll(".nav-tab").forEach((t) => (t.onclick = () => setView(t.dataset.view)));
+    $("suite-select").onchange = () => loadSuiteIntoComposer($("suite-select").value);
+    $("btn-toggle-settings").onclick = () => { $("dock-settings").classList.toggle("hidden"); $("btn-toggle-settings").classList.toggle("active"); };
+    $("btn-toggle-models").onclick = () => $("model-picker-panel").classList.toggle("hidden");
+    $("btn-toggle-custom").onclick = () => $("custom-endpoint-box").classList.toggle("hidden");
+    $("btn-copy-install").onclick = async () => { await navigator.clipboard.writeText($("install-cmd").textContent); toast("Copied MCP command"); };
     $("btn-keys").onclick = openKeysModal;
     $("btn-local-cli").onclick = () => $("cli-modal").classList.remove("hidden");
     $("btn-upload-source").onclick = () => $("source-file-input").click();
-    $("btn-sample-source").onclick = () => { setEditSource(makeSampleSourceImage()); toast("Loaded sample studio product image"); };
+    $("btn-sample-source").onclick = () => { setEditSource(makeSampleSourceImage()); toast("Loaded sample image"); };
     $("source-file-input").onchange = (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => { setEditSource(r.result); toast(`Loaded "${file.name}"`); };
-      r.readAsDataURL(file);
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { setEditSource(r.result); toast(`Loaded ${f.name}`); }; r.readAsDataURL(f);
     };
     $("btn-import-session").onclick = () => $("import-file-input").click();
     $("import-file-input").onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const f = e.target.files?.[0]; if (!f) return;
       try {
-        const sess = JSON.parse(await file.text());
+        const sess = JSON.parse(await f.text());
         S.sessions.unshift(sess); S.activeSessionId = sess.id; S.activeSeed = (sess.seeds || [0])[0];
-        saveSessions(); renderSessionsList(); setView("grid"); renderGridView(); toast("Imported session snapshot!");
-      } catch { toast("Invalid .diffeval.json file"); }
+        saveSessions(); renderSessionsList(); setView("grid"); renderGridView(); toast("Imported session");
+      } catch { toast("Invalid snapshot file"); }
     };
     $("btn-save-shared").onclick = () => {
       if (!S.sharedSession) return;
       S.sessions.unshift(S.sharedSession); S.sharedSession = null;
-      saveSessions(); renderSessionsList(); renderGridView(); toast("Saved shared session to your browser!");
+      saveSessions(); renderSessionsList(); renderGridView(); toast("Saved locally");
     };
     $("btn-save-keys").onclick = () => {
       $("keys-form").querySelectorAll("[data-key-var]").forEach((i) => { if (i.value.trim()) S.keys[i.dataset.keyVar] = i.value.trim(); });
       localStorage.setItem(LS_KEYS, JSON.stringify(S.keys));
-      updateKeyBadge(); renderFleet(); $("keys-modal").classList.add("hidden"); toast("API keys saved in browser localStorage");
+      updateKeyBadge(); renderFleet(); $("keys-modal").classList.add("hidden"); toast("Keys saved locally");
     };
-    $("btn-clear-keys").onclick = () => { S.keys = {}; localStorage.removeItem(LS_KEYS); updateKeyBadge(); renderFleet(); openKeysModal(); toast("Cleared saved keys"); };
-    $("btn-clear-sessions").onclick = () => { S.sessions = []; S.activeSessionId = null; saveSessions(); renderSessionsList(); renderGridView(); toast("Cleared local sessions"); };
-    $("btn-load-suite").onclick = () => loadSuiteIntoComposer($("suite-select").value);
+    $("btn-clear-keys").onclick = () => { S.keys = {}; localStorage.removeItem(LS_KEYS); updateKeyBadge(); renderFleet(); openKeysModal(); toast("Cleared keys"); };
+    $("btn-clear-sessions").onclick = () => { S.sessions = []; S.activeSessionId = null; saveSessions(); renderSessionsList(); renderGridView(); toast("Cleared history"); };
     $("btn-launch").onclick = launchParallelRun;
     $("btn-go-arena").onclick = () => setView("arena");
     $("btn-go-card").onclick = () => setView("card");
@@ -923,25 +912,22 @@
     $("btn-arena-skip").onclick = loadArenaNext;
     $("btn-vid-play").onclick = syncPlayToggle;
     $("btn-vid-restart").onclick = syncRestart;
-    $("vid-scrubber").oninput = () => {
-      const ratio = Number($("vid-scrubber").value) / 1000;
-      allGridVideos().forEach((v) => { if (v.duration) v.currentTime = v.duration * ratio; });
-    };
+    $("vid-scrubber").oninput = () => { const r = Number($("vid-scrubber").value) / 1000; allGridVideos().forEach((v) => { if (v.duration) v.currentTime = v.duration * r; }); };
     $("vid-speed").querySelectorAll("[data-speed]").forEach((b) => (b.onclick = () => {
       S.vidSpeed = Number(b.dataset.speed);
-      $("vid-speed").querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      $("vid-speed").querySelectorAll(".mini-tab").forEach((x) => x.classList.toggle("active", x === b));
       allGridVideos().forEach((v) => (v.playbackRate = S.vidSpeed));
     }));
     $("run-prompts").oninput = updateCostEstimate;
     $("run-seeds").oninput = updateCostEstimate;
     $("fleet-filter").querySelectorAll("[data-filter]").forEach((b) => (b.onclick = () => {
       S.fleetFilter = b.dataset.filter;
-      $("fleet-filter").querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      $("fleet-filter").querySelectorAll(".mini-tab").forEach((x) => x.classList.toggle("active", x === b));
       renderFleet();
     }));
     $("zoom-controls").querySelectorAll("[data-size]").forEach((b) => (b.onclick = () => {
       S.tileSize = Number(b.dataset.size);
-      $("zoom-controls").querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      $("zoom-controls").querySelectorAll(".mini-tab").forEach((x) => x.classList.toggle("active", x === b));
       renderGridView();
     }));
     $("btn-add-custom").onclick = () => {
@@ -949,23 +935,26 @@
       const label = $("ct-label").value.trim() || pipeline;
       const cost = $("ct-cost").value ? Number($("ct-cost").value) : 0.04;
       S.selectedTargets.push({ id: `${backend}-${Date.now().toString(36)}`, label, backend, pipeline, cost, env: envForBackend(backend), config: { pipeline } });
-      renderFleet(); toast(`Added "${label}" to fleet`);
+      renderFleet(); toast(`Added ${label}`);
     };
     document.querySelectorAll("[data-vote]").forEach((b) => (b.onclick = () => submitArenaVote(b.dataset.vote)));
     ["card-prompt", "card-seed", "card-theme", "card-show-scores", "card-show-meta", "card-show-elo"].forEach((id) => ($(id).onchange = drawCardCanvas));
     $("btn-dl-canvas").onclick = () => { const a = document.createElement("a"); a.download = `diffeval-${S.activeSessionId || "card"}.png`; a.href = $("card-canvas").toDataURL("image/png"); a.click(); };
-    $("btn-copy-md").onclick = async () => { await navigator.clipboard.writeText($("card-md-preview").textContent); toast("Copied Markdown scorecard!"); };
+    $("btn-copy-md").onclick = async () => { await navigator.clipboard.writeText($("card-md-preview").textContent); toast("Copied Markdown"); };
     document.querySelectorAll("[data-close-modal]").forEach((el) => (el.onclick = () => $(el.dataset.closeModal).classList.add("hidden")));
 
     window.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && $("view-composer").classList.contains("active")) { e.preventDefault(); launchParallelRun(); }
       if (e.key === "Escape") { $("lightbox").classList.add("hidden"); $("keys-modal").classList.add("hidden"); $("cli-modal").classList.add("hidden"); }
-      if ($("view-arena").classList.contains("active") && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
-        if (e.key === "1" || e.key === "ArrowLeft") submitArenaVote("left");
-        else if (e.key === "2" || e.key === "ArrowRight") submitArenaVote("right");
-        else if (e.key.toLowerCase() === "t") submitArenaVote("tie");
-        else if (e.key.toLowerCase() === "b") submitArenaVote("both_bad");
-        else if (e.key.toLowerCase() === "s") loadArenaNext();
+      if (!["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+        if (e.key.toLowerCase() === "n" && !$("view-arena").classList.contains("active")) { setView("composer"); $("run-prompts").focus(); }
+        if ($("view-arena").classList.contains("active")) {
+          if (e.key === "1" || e.key === "ArrowLeft") submitArenaVote("left");
+          else if (e.key === "2" || e.key === "ArrowRight") submitArenaVote("right");
+          else if (e.key.toLowerCase() === "t") submitArenaVote("tie");
+          else if (e.key.toLowerCase() === "b") submitArenaVote("both_bad");
+          else if (e.key.toLowerCase() === "s") loadArenaNext();
+        }
       }
     });
 
