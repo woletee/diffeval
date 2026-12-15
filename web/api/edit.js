@@ -21,19 +21,22 @@ async function urlToDataUrl(url) {
   return `data:${mime};base64,${b64}`;
 }
 
-async function pollUntil(fn, isDone, isFailed, intervalMs = 1000, timeoutMs = 52000) {
+async function pollUntil(fn, isDone, isFailed, timeoutMs = 52000) {
   const deadline = Date.now() + timeoutMs;
+  let step = 0;
   while (true) {
     const data = await fn();
     if (isDone(data)) return data;
     const err = isFailed(data);
     if (err) throw new Error(typeof err === "string" ? err : JSON.stringify(err));
     if (Date.now() >= deadline) throw new Error("Timed out waiting for async edit");
-    await new Promise((r) => setTimeout(r, intervalMs));
+    const delay = step < 10 ? 350 : 700;
+    step++;
+    await new Promise((r) => setTimeout(r, delay));
   }
 }
 
-async function callEdit({ backend, model, prompt, input_image_data_url, width = 1024, height = 1024, seed = 0, api_key }) {
+async function callEdit({ backend, model, prompt, input_image_data_url, width = 1024, height = 1024, seed = 0, api_key, speed = "fast" }) {
   if (!api_key) throw new Error(`Missing BYO API key for ${backend}. Add it in API Keys.`);
   if (!input_image_data_url || !input_image_data_url.includes(",")) throw new Error("Upload a source image first.");
   const [hdr, b64] = input_image_data_url.split(",", 2);
@@ -45,7 +48,10 @@ async function callEdit({ backend, model, prompt, input_image_data_url, width = 
     fd.append("model", m);
     fd.append("prompt", prompt);
     fd.append("size", openaiSize(width, height));
-    if (!m.toLowerCase().includes("dall-e")) fd.append("output_format", "jpeg");
+    if (!m.toLowerCase().includes("dall-e")) {
+      fd.append("quality", speed === "fast" ? "low" : speed === "hq" ? "high" : "medium");
+      fd.append("output_format", "jpeg");
+    }
     fd.append("image", new Blob([Buffer.from(b64, "base64")], { type: mime }), "input.png");
     const res = await fetch("https://api.openai.com/v1/images/edits", {
       method: "POST", headers: { Authorization: `Bearer ${api_key}` }, body: fd,
@@ -76,7 +82,7 @@ async function callEdit({ backend, model, prompt, input_image_data_url, width = 
     const sub = await fetchJson(`https://api.bfl.ai/v1/${m}`, {
       method: "POST",
       headers: { "x-key": api_key, "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt, input_image: b64, seed }),
+      body: JSON.stringify({ prompt, input_image: b64, seed, output_format: "jpeg" }),
     });
     const pollUrl = sub.polling_url || `https://api.bfl.ai/v1/get_result?id=${sub.id}`;
     const done = await pollUntil(() => fetchJson(pollUrl, { headers: { "x-key": api_key } }), (d) => d.status === "Ready", (d) => ["Error", "Failed", "Content Moderated", "Request Moderated"].includes(d.status) ? d : null);

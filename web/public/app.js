@@ -11,11 +11,13 @@
       { id: "google-nano-banana-2-1", label: "Nano Banana 2.1", provider: "Google", backend: "google", pipeline: "gemini-nano-banana-2.1", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.035 },
       { id: "google-gemini-3-pro-image", label: "Gemini 3 Pro Image", provider: "Google", backend: "google", pipeline: "gemini-3-pro-image", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.05 },
       { id: "google-gemini-2-5-image", label: "Gemini 2.5 Flash Image", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
+      { id: "bfl-flux-2-klein-4b", label: "FLUX.2 Klein 4B (Fast)", provider: "BFL", backend: "bfl", pipeline: "flux-2-klein-4b", env: ["BFL_API_KEY"], cost: 0.01 },
       { id: "bfl-flux-2-pro", label: "FLUX.2 Pro", provider: "BFL", backend: "bfl", pipeline: "flux-2-pro", env: ["BFL_API_KEY"], cost: 0.04 },
       { id: "bfl-flux-2-max", label: "FLUX.2 Max", provider: "BFL", backend: "bfl", pipeline: "flux-2-max", env: ["BFL_API_KEY"], cost: 0.06 },
       { id: "bfl-flux-2-klein", label: "FLUX.2 Klein 9B", provider: "BFL", backend: "bfl", pipeline: "flux-2-klein-9b", env: ["BFL_API_KEY"], cost: 0.015 },
       { id: "ideogram-v3", label: "Ideogram v3", provider: "Ideogram", backend: "ideogram", pipeline: "V_3", env: ["IDEOGRAM_API_KEY"], cost: 0.06 },
       { id: "recraft-v3", label: "Recraft v3", provider: "Recraft", backend: "recraft", pipeline: "recraftv3", env: ["RECRAFT_API_KEY"], cost: 0.04 },
+      { id: "fal-flux-schnell", label: "fal FLUX Schnell (~1s)", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/flux/schnell", env: ["FAL_KEY"], cost: 0.003 },
       { id: "fal-flux-pro", label: "fal FLUX Pro", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/flux-pro/v1.1", env: ["FAL_KEY"], cost: 0.04 },
       { id: "replicate-flux-pro", label: "Replicate FLUX", provider: "Replicate", backend: "replicate", pipeline: "black-forest-labs/flux-1.1-pro", env: ["REPLICATE_API_TOKEN"], cost: 0.04 },
       { id: "demo-a", label: "Local Preview A", provider: "Demo", backend: "demo", pipeline: "swiss-a", env: [], cost: 0 },
@@ -89,6 +91,7 @@
 
   const S = {
     mode: "t2i",
+    speed: "fast",
     stage: "stream",
     keys: JSON.parse(localStorage.getItem(LS_KEYS) || "{}"),
     sessions: JSON.parse(localStorage.getItem(LS_SESSIONS) || "[]"),
@@ -128,6 +131,22 @@
     $("keys-dot").className = `sdot ${count > 0 ? "ok" : "off"}`;
   }
 
+  function pickDefaultTargets(mode) {
+    const list = PRESETS[mode] || [];
+    const ready = list.filter((p) => p.env.length && keyForEnv(p.env));
+    if (!ready.length) return list.filter((p) => p.backend === "demo").map((p) => ({ ...p, config: { pipeline: p.pipeline } }));
+    const picked = [];
+    const seenBackend = new Set();
+    for (const p of ready) {
+      if (!seenBackend.has(p.backend)) {
+        seenBackend.add(p.backend);
+        picked.push({ ...p, config: { pipeline: p.pipeline } });
+        if (picked.length >= 3) break;
+      }
+    }
+    return picked;
+  }
+
   function rebuildPresets() {
     for (const mode of ["t2i", "edit", "video"]) {
       const live = (S.liveModels || []).filter((m) => (m.modes || [m.mode]).includes(mode));
@@ -160,10 +179,7 @@
       if (autoSelect) {
         const hasStale = S.selectedTargets.some((t) => liveByBackend[t.backend]?.length && !liveByBackend[t.backend].some((lm) => lm.pipeline === t.pipeline));
         const onlyDemo = S.selectedTargets.length === 0 || S.selectedTargets.every((t) => t.backend === "demo");
-        if (hasStale || onlyDemo) {
-          const ready = (PRESETS[S.mode] || []).filter((p) => p.env.length && keyForEnv(p.env));
-          if (ready.length) S.selectedTargets = ready.slice(0, 3).map((p) => ({ ...p, config: { pipeline: p.pipeline } }));
-        }
+        if (hasStale || onlyDemo) S.selectedTargets = pickDefaultTargets(S.mode);
       }
       renderModelTrigger(); renderPopoverList(); updateCost();
       if (notify) {
@@ -207,9 +223,7 @@
     $("thread-mode-tag").textContent = mode === "t2i" ? "image" : mode;
     $("run-rubric").value = mode === "video" ? "prompt_adherence, motion_physics, visual_consistency" : mode === "edit" ? "edit_accuracy, identity_preservation, visual_quality" : "prompt_adherence, text_rendering, style_brand";
     if (mode === "edit" && !S.editSourceDataUrl) setEditSource(makeSampleSourceImage());
-    const list = PRESETS[mode];
-    const ready = list.filter((p) => p.env.length && keyForEnv(p.env));
-    S.selectedTargets = (ready.length ? ready.slice(0, 3) : list.filter((p) => p.backend === "demo")).map((p) => ({ ...p, config: { pipeline: p.pipeline } }));
+    S.selectedTargets = pickDefaultTargets(mode);
     renderModelTrigger();
     renderPopoverList();
     updateCost();
@@ -355,6 +369,50 @@
     throw new Error("Video timed out");
   }
 
+  async function callGenerateStream(payload, onPartial) {
+    const r = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const ctype = r.headers.get("content-type") || "";
+    if (!ctype.includes("text/event-stream") || !r.body) {
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+      return { url: d.image_data_url, latency_s: d.latency_s, cost_usd: d.cost_usd };
+    }
+    const reader = r.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    let finalOut = null;
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const blocks = buf.split("\n\n");
+      buf = blocks.pop() || "";
+      for (const blk of blocks) {
+        let evName = "message", dataLine = "";
+        for (const line of blk.split("\n")) {
+          if (line.startsWith("event:")) evName = line.slice(6).trim();
+          else if (line.startsWith("data:")) dataLine += line.slice(5).trim();
+        }
+        if (!dataLine) continue;
+        let obj;
+        try { obj = JSON.parse(dataLine); } catch { continue; }
+        if (evName === "partial" && obj.image_data_url) {
+          onPartial?.(obj.image_data_url, obj.latency_s);
+        } else if (evName === "done") {
+          finalOut = { url: obj.image_data_url, latency_s: obj.latency_s, cost_usd: obj.cost_usd };
+        } else if (evName === "error") {
+          throw new Error(obj.error || "Streaming generation failed");
+        }
+      }
+    }
+    if (!finalOut) throw new Error("Stream ended before final image arrived");
+    return finalOut;
+  }
+
   async function runEvaluation(overridePrompts = null, overrideName = null) {
     const prompts = overridePrompts || parsePrompts();
     if (!prompts.length) return toast("Enter a prompt first");
@@ -372,15 +430,17 @@
     const criteria = $("run-rubric").value.split(",").map((s) => s.trim()).filter(Boolean);
     const wantJudge = $("enable-vlm-judge").checked;
     const judgeCfg = wantJudge ? resolveJudgeCfg() : null;
+    const speed = S.speed || "fast";
 
     const title = overrideName || prompts[0].prompt.slice(0, 34);
     const sid = `${Date.now().toString(36)}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 24)}`;
+    const runStart = performance.now();
     const sess = {
-      id: sid, mode: S.mode, created_at: new Date().toISOString(), status: "running",
+      id: sid, mode: S.mode, speed, created_at: new Date().toISOString(), status: "running",
       source_image: S.mode === "edit" ? S.editSourceDataUrl : null,
       suite: { name: title, width, height, prompts },
       seeds, brief, criteria, votes: [],
-      models: S.selectedTargets.map((t) => ({ id: t.id, label: t.label, backend: t.backend, pipeline: t.pipeline, cost: t.cost, status: "running", error: null, samples: {}, telemetry: {}, vlm: null })),
+      models: S.selectedTargets.map((t) => ({ id: t.id, label: t.label, backend: t.backend, pipeline: t.pipeline, cost: t.cost, status: "running", started_at: runStart, error: null, samples: {}, telemetry: {}, vlm: null })),
     };
     $("model-popover").classList.add("hidden");
     $("opts-popover").classList.add("hidden");
@@ -390,9 +450,17 @@
     S.selectedOutput = null;
     saveSessions(); setStage("stream"); renderAll();
 
+    const timerId = setInterval(() => {
+      document.querySelectorAll("[data-run-start]").forEach((el) => {
+        const t0 = Number(el.dataset.runStart);
+        if (t0) el.textContent = `${((performance.now() - t0) / 1000).toFixed(1)}s…`;
+      });
+    }, 100);
+
     await Promise.all(sess.models.map(async (m, idx) => {
       const target = S.selectedTargets[idx];
       const lats = [], costs = [], vlmSamples = [];
+      const judgeJobs = [];
       try {
         const jobs = [];
         for (const seed of seeds) for (const pr of prompts) jobs.push({ seed, pr });
@@ -415,7 +483,7 @@
             } else {
               const k = keyForEnv(envForBackend(m.backend));
               if (!k) throw new Error(`Add ${envForBackend(m.backend)[0]} in API Keys`);
-              const r = await fetch("/api/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ backend: m.backend, model: m.pipeline, prompt: pr.prompt, input_image_data_url: sess.source_image, width, height, seed, api_key: k }) });
+              const r = await fetch("/api/edit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ backend: m.backend, model: m.pipeline, prompt: pr.prompt, input_image_data_url: sess.source_image, width, height, seed, speed, api_key: k }) });
               const d = await r.json(); if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
               sp = { url: d.image_data_url, latency_s: d.latency_s, cost_usd: d.cost_usd, vlm: null };
             }
@@ -426,9 +494,15 @@
             } else {
               const k = keyForEnv(envForBackend(m.backend));
               if (!k) throw new Error(`Add ${envForBackend(m.backend)[0]} in API Keys`);
-              const r = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ backend: m.backend, model: m.pipeline, prompt: pr.prompt, width, height, seed, api_key: k }) });
-              const d = await r.json(); if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
-              sp = { url: d.image_data_url, latency_s: d.latency_s, cost_usd: d.cost_usd, vlm: null };
+              const canStream = m.backend === "openai" && !String(m.pipeline || "").toLowerCase().includes("dall-e");
+              const res = await callGenerateStream(
+                { backend: m.backend, model: m.pipeline, prompt: pr.prompt, width, height, seed, speed, stream: canStream, api_key: k },
+                (partialUrl, partialLat) => {
+                  m.samples[key] = { url: partialUrl, partial: true, latency_s: partialLat, cost_usd: null, vlm: null };
+                  renderCanvasAndInspector();
+                }
+              );
+              sp = { url: res.url, partial: false, latency_s: res.latency_s, cost_usd: res.cost_usd, vlm: null };
             }
           }
           m.samples[key] = sp; lats.push(sp.latency_s); costs.push(sp.cost_usd);
@@ -436,9 +510,7 @@
           renderCanvasAndInspector();
           const judgeImg = sp.isVideo ? sp.poster : sp.url;
           if (wantJudge && judgeCfg && judgeImg?.startsWith("data:")) {
-            const jr = await fetch("/api/judge", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...judgeCfg, prompt: pr.prompt, brief, criteria, image_data_url: judgeImg }) });
-            const jd = await jr.json();
-            if (jr.ok) { sp.vlm = jd; vlmSamples.push(jd); renderCanvasAndInspector(); }
+            judgeJobs.push({ sp, pr, judgeImg });
           }
         }));
         m.telemetry = {
@@ -447,21 +519,34 @@
           cost_per_image_usd: costs.length ? costs.reduce((a, b) => a + b, 0) / costs.length : null,
           total_cost_usd: costs.length ? costs.reduce((a, b) => a + b, 0) : null,
         };
-        if (wantJudge) {
-          if (!judgeCfg) m.vlm = { status: "skipped", reason: "No VLM judge key set" };
-          else if (vlmSamples.length) {
-            const by_criterion = {};
-            for (const c of criteria) { const vs = vlmSamples.map((x) => x.criteria?.[c]).filter((v) => v != null); by_criterion[c] = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null; }
-            m.vlm = { status: "ok", mean: vlmSamples.reduce((a, b) => a + b.overall, 0) / vlmSamples.length, by_criterion };
-          }
-        }
+        if (wantJudge && !judgeCfg) m.vlm = { status: "skipped", reason: "No VLM judge key set" };
         m.status = "done";
+        renderAll(); saveSessions();
+
+        // Non-blocking background VLM-as-a-Judge scoring so image latency is never delayed
+        if (judgeJobs.length) {
+          Promise.all(judgeJobs.map(async ({ sp, pr, judgeImg }) => {
+            try {
+              const jr = await fetch("/api/judge", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...judgeCfg, prompt: pr.prompt, brief, criteria, image_data_url: judgeImg }) });
+              const jd = await jr.json();
+              if (jr.ok) { sp.vlm = jd; vlmSamples.push(jd); }
+            } catch {}
+          })).then(() => {
+            if (vlmSamples.length) {
+              const by_criterion = {};
+              for (const c of criteria) { const vs = vlmSamples.map((x) => x.criteria?.[c]).filter((v) => v != null); by_criterion[c] = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null; }
+              m.vlm = { status: "ok", mean: vlmSamples.reduce((a, b) => a + b.overall, 0) / vlmSamples.length, by_criterion };
+              renderCanvasAndInspector(); saveSessions();
+            }
+          });
+        }
       } catch (err) {
         m.status = "error"; m.error = err.message || String(err);
+        renderAll(); saveSessions();
       }
-      renderAll(); saveSessions();
     }));
 
+    clearInterval(timerId);
     sess.status = sess.models.some((m) => m.status === "done") ? "done" : "error";
     saveSessions(); renderAll();
   }
@@ -567,9 +652,17 @@
       const cards = sess.models.map((m) => {
         const sp = m.samples[`${pr.id}|${seed}`];
         const isSel = S.selectedOutput?.modelId === m.id && S.selectedOutput?.promptId === pr.id;
-        let media = `<div class="out-placeholder">${m.status === "error" ? esc(m.error || "Generation failed") : "Running…"}</div>`;
-        if (sp?.url) media = sp.isVideo ? `<video src="${sp.url}" poster="${sp.poster || ""}" autoplay muted playsinline loop></video>` : `<img src="${sp.url}" alt="${esc(m.label)}">`;
-        const stat = [sp?.vlm ? `${sp.vlm.overall.toFixed(2)}` : null, sp?.latency_s != null ? `${sp.latency_s.toFixed(1)}s` : null, sp?.cost_usd ? `$${sp.cost_usd.toFixed(2)}` : null].filter(Boolean).join(" · ");
+        let media = m.status === "error"
+          ? `<div class="out-placeholder">${esc(m.error || "Generation failed")}</div>`
+          : `<div class="out-placeholder"><span data-run-start="${m.started_at || ""}">${m.started_at ? `${((performance.now() - m.started_at) / 1000).toFixed(1)}s…` : "Running…"}</span></div>`;
+        if (sp?.url) {
+          media = sp.isVideo
+            ? `<video src="${sp.url}" poster="${sp.poster || ""}" autoplay muted playsinline loop></video>`
+            : `<img src="${sp.url}" class="${sp.partial ? "partial" : ""}" alt="${esc(m.label)}">${sp.partial ? `<span class="stream-tag" data-run-start="${m.started_at || ""}">${sp.latency_s != null ? `${sp.latency_s.toFixed(1)}s…` : "live…"}</span>` : ""}`;
+        }
+        const stat = sp?.partial
+          ? `streaming · ${sp.latency_s != null ? `${sp.latency_s.toFixed(1)}s` : "live"}`
+          : [sp?.vlm ? `${sp.vlm.overall.toFixed(2)}` : null, sp?.latency_s != null ? `${sp.latency_s.toFixed(1)}s` : null, sp?.cost_usd ? `$${sp.cost_usd.toFixed(2)}` : null].filter(Boolean).join(" · ");
         return `<div class="out-card ${isSel ? "selected" : ""}" data-sel-m="${esc(m.id)}" data-sel-p="${esc(pr.id)}">
           <div class="out-media">${media}</div>
           <div class="out-foot"><span class="out-name">${esc(m.label)}</span><span class="out-stat">${esc(stat || m.status)}</span></div>
@@ -855,6 +948,11 @@
     $("btn-toggle-inspector").onclick = () => { $("workbench").classList.toggle("no-inspector"); $("btn-toggle-inspector").classList.toggle("active"); };
     $("stage-tabs").querySelectorAll("[data-stage]").forEach((b) => (b.onclick = () => setStage(b.dataset.stage)));
     $("mode-switch").querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
+    $("speed-switch").querySelectorAll("[data-speed]").forEach((b) => (b.onclick = () => {
+      S.speed = b.dataset.speed;
+      $("speed-switch").querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("active", x === b));
+      toast(`Speed tier: ${b.textContent}`);
+    }));
     $("btn-model-trigger").onclick = (e) => { e.stopPropagation(); $("opts-popover").classList.add("hidden"); $("model-popover").classList.toggle("hidden"); if (!$("model-popover").classList.contains("hidden")) $("model-search").focus(); };
     $("btn-opts-trigger").onclick = (e) => { e.stopPropagation(); $("model-popover").classList.add("hidden"); $("opts-popover").classList.toggle("hidden"); };
     document.addEventListener("click", (e) => {
@@ -883,15 +981,15 @@
       $("keys-form").querySelectorAll("[data-key-var]").forEach((i) => { if (i.value.trim()) S.keys[i.dataset.keyVar] = i.value.trim(); });
       localStorage.setItem(LS_KEYS, JSON.stringify(S.keys));
       updateKeyIndicator();
-      const ready = (PRESETS[S.mode] || []).filter((p) => p.env.length && keyForEnv(p.env));
-      if (ready.length && S.selectedTargets.every((t) => t.backend === "demo")) {
-        S.selectedTargets = ready.slice(0, 3).map((p) => ({ ...p, config: { pipeline: p.pipeline } }));
+      if (S.selectedTargets.every((t) => t.backend === "demo")) {
+        S.selectedTargets = pickDefaultTargets(S.mode);
       }
       renderModelTrigger(); renderPopoverList(); updateCost();
       $("keys-modal").classList.add("hidden");
       toast("Keys saved · syncing live models…");
       const live = await discoverLiveModels(true, false);
-      toast(live.length ? `Synced ${live.length} live models · ready: ${S.selectedTargets.map((t) => t.label).join(", ")}` : (ready.length ? `Keys saved · ready: ${S.selectedTargets.map((t) => t.label).join(", ")}` : "Keys saved"));
+      const labels = S.selectedTargets.map((t) => t.label).join(", ");
+      toast(live.length ? `Synced ${live.length} live models · ready: ${labels}` : `Keys saved · ready: ${labels}`);
     };
     $("btn-clear-keys").onclick = () => { S.keys = {}; S.liveModels = []; rebuildPresets(); localStorage.removeItem(LS_KEYS); updateKeyIndicator(); renderPopoverList(); openKeysModal(); toast("Cleared"); };
     $("btn-clear-sessions").onclick = () => { S.sessions = []; S.activeSessionId = null; saveSessions(); renderAll(); };
