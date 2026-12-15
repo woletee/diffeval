@@ -40,10 +40,12 @@ async function callEdit({ backend, model, prompt, input_image_data_url, width = 
   const mime = (hdr.match(/data:([^;]+)/) || [])[1] || "image/png";
 
   if (backend === "openai") {
+    const m = model || "gpt-image-2.6-sunburst";
     const fd = new FormData();
-    fd.append("model", model || "gpt-image-1");
+    fd.append("model", m);
     fd.append("prompt", prompt);
     fd.append("size", openaiSize(width, height));
+    if (!m.toLowerCase().includes("dall-e")) fd.append("output_format", "jpeg");
     fd.append("image", new Blob([Buffer.from(b64, "base64")], { type: mime }), "input.png");
     const res = await fetch("https://api.openai.com/v1/images/edits", {
       method: "POST", headers: { Authorization: `Bearer ${api_key}` }, body: fd,
@@ -51,10 +53,11 @@ async function callEdit({ backend, model, prompt, input_image_data_url, width = 
     const text = await res.text();
     if (!res.ok) throw new Error(`OpenAI HTTP ${res.status}: ${text.slice(0, 320)}`);
     const item = JSON.parse(text).data?.[0] || {};
-    return item.b64_json ? `data:image/png;base64,${item.b64_json}` : await urlToDataUrl(item.url);
+    const outMime = m.toLowerCase().includes("dall-e") ? "image/png" : "image/jpeg";
+    return item.b64_json ? `data:${outMime};base64,${item.b64_json}` : await urlToDataUrl(item.url);
   }
   if (backend === "google") {
-    const m = model || "gemini-2.5-flash-image";
+    const m = model || "gemini-nano-banana-3";
     const data = await fetchJson(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
       method: "POST",
       headers: { "x-goog-api-key": api_key, "Content-Type": "application/json" },
@@ -69,7 +72,7 @@ async function callEdit({ backend, model, prompt, input_image_data_url, width = 
     throw new Error("Gemini Edit returned no image data");
   }
   if (backend === "bfl") {
-    const m = model || "flux-kontext-pro";
+    const m = model || "flux-2-pro";
     const sub = await fetchJson(`https://api.bfl.ai/v1/${m}`, {
       method: "POST",
       headers: { "x-key": api_key, "Content-Type": "application/json" },

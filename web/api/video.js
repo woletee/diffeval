@@ -10,7 +10,7 @@ async function fetchJson(url, opts = {}) {
 async function startVideo({ backend, model, prompt, aspect_ratio = "16:9", duration = 5, api_key }) {
   if (!api_key) throw new Error(`Missing BYO API key for ${backend}. Add it in API Keys.`);
   if (backend === "google") {
-    const m = model || "veo-2.0-generate-001";
+    const m = model || "veo-3.1-generate-001";
     const data = await fetchJson(`https://generativelanguage.googleapis.com/v1beta/models/${m}:predictLongRunning`, {
       method: "POST",
       headers: { "x-goog-api-key": api_key, "Content-Type": "application/json" },

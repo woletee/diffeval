@@ -1,12 +1,19 @@
 (() => {
-  const PRESETS = {
+  const BASE_PRESETS = {
     t2i: [
-      { id: "openai-gpt-image-1", label: "GPT Image 1", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1", env: ["OPENAI_API_KEY"], cost: 0.04 },
-      { id: "openai-gpt-image-1-5", label: "GPT Image 1.5", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1.5", env: ["OPENAI_API_KEY"], cost: 0.042 },
-      { id: "google-imagen-4", label: "Imagen 4", provider: "Google", backend: "google", pipeline: "imagen-4.0-generate-001", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.04 },
-      { id: "google-gemini-image", label: "Gemini 2.5 Image", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
-      { id: "bfl-flux-1-1-pro", label: "FLUX 1.1 Pro", provider: "BFL", backend: "bfl", pipeline: "flux-pro-1.1", env: ["BFL_API_KEY"], cost: 0.04 },
-      { id: "bfl-flux-ultra", label: "FLUX Ultra", provider: "BFL", backend: "bfl", pipeline: "flux-pro-1.1-ultra", env: ["BFL_API_KEY"], cost: 0.06 },
+      { id: "openai-gpt-image-2-6-flare", label: "GPT Image 2.6 Flare", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-2.6-flare", env: ["OPENAI_API_KEY"], cost: 0.03 },
+      { id: "openai-gpt-image-2-6-sunburst", label: "GPT Image 2.6 Sunburst", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-2.6-sunburst", env: ["OPENAI_API_KEY"], cost: 0.045 },
+      { id: "openai-gpt-image-2-5-flare", label: "GPT Image 2.5 Flare", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-2.5-flare", env: ["OPENAI_API_KEY"], cost: 0.03 },
+      { id: "openai-gpt-image-2-5-sunburst", label: "GPT Image 2.5 Sunburst", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-2.5-sunburst", env: ["OPENAI_API_KEY"], cost: 0.045 },
+      { id: "openai-gpt-image-2", label: "GPT Image 2", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-2", env: ["OPENAI_API_KEY"], cost: 0.04 },
+      { id: "google-nano-banana-3", label: "Nano Banana 3", provider: "Google", backend: "google", pipeline: "gemini-nano-banana-3", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.045 },
+      { id: "google-gemini-3-1-image", label: "Gemini 3.1 Flash Image", provider: "Google", backend: "google", pipeline: "gemini-3.1-flash-image", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.025 },
+      { id: "google-nano-banana-2-1", label: "Nano Banana 2.1", provider: "Google", backend: "google", pipeline: "gemini-nano-banana-2.1", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.035 },
+      { id: "google-gemini-3-pro-image", label: "Gemini 3 Pro Image", provider: "Google", backend: "google", pipeline: "gemini-3-pro-image", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.05 },
+      { id: "google-gemini-2-5-image", label: "Gemini 2.5 Flash Image", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
+      { id: "bfl-flux-2-pro", label: "FLUX.2 Pro", provider: "BFL", backend: "bfl", pipeline: "flux-2-pro", env: ["BFL_API_KEY"], cost: 0.04 },
+      { id: "bfl-flux-2-max", label: "FLUX.2 Max", provider: "BFL", backend: "bfl", pipeline: "flux-2-max", env: ["BFL_API_KEY"], cost: 0.06 },
+      { id: "bfl-flux-2-klein", label: "FLUX.2 Klein 9B", provider: "BFL", backend: "bfl", pipeline: "flux-2-klein-9b", env: ["BFL_API_KEY"], cost: 0.015 },
       { id: "ideogram-v3", label: "Ideogram v3", provider: "Ideogram", backend: "ideogram", pipeline: "V_3", env: ["IDEOGRAM_API_KEY"], cost: 0.06 },
       { id: "recraft-v3", label: "Recraft v3", provider: "Recraft", backend: "recraft", pipeline: "recraftv3", env: ["RECRAFT_API_KEY"], cost: 0.04 },
       { id: "fal-flux-pro", label: "fal FLUX Pro", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/flux-pro/v1.1", env: ["FAL_KEY"], cost: 0.04 },
@@ -15,10 +22,13 @@
       { id: "demo-b", label: "Local Preview B", provider: "Demo", backend: "demo", pipeline: "swiss-b", env: [], cost: 0 },
     ],
     edit: [
+      { id: "openai-gpt-2-6-edit", label: "GPT Image 2.6 Sunburst", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-2.6-sunburst", env: ["OPENAI_API_KEY"], cost: 0.045 },
+      { id: "openai-gpt-2-6-flare-edit", label: "GPT Image 2.6 Flare", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-2.6-flare", env: ["OPENAI_API_KEY"], cost: 0.03 },
+      { id: "google-nano-banana-3-edit", label: "Nano Banana 3 Edit", provider: "Google", backend: "google", pipeline: "gemini-nano-banana-3", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.045 },
+      { id: "google-nano-banana-2-1-edit", label: "Nano Banana 2.1 Edit", provider: "Google", backend: "google", pipeline: "gemini-nano-banana-2.1", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.035 },
+      { id: "bfl-flux-2-pro-edit", label: "FLUX.2 Pro Edit", provider: "BFL", backend: "bfl", pipeline: "flux-2-pro", env: ["BFL_API_KEY"], cost: 0.04 },
+      { id: "bfl-flux-2-max-edit", label: "FLUX.2 Max Edit", provider: "BFL", backend: "bfl", pipeline: "flux-2-max", env: ["BFL_API_KEY"], cost: 0.06 },
       { id: "bfl-kontext-pro", label: "FLUX Kontext Pro", provider: "BFL", backend: "bfl", pipeline: "flux-kontext-pro", env: ["BFL_API_KEY"], cost: 0.04 },
-      { id: "bfl-kontext-max", label: "FLUX Kontext Max", provider: "BFL", backend: "bfl", pipeline: "flux-kontext-max", env: ["BFL_API_KEY"], cost: 0.08 },
-      { id: "openai-gpt-edit", label: "GPT Image Edit", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1", env: ["OPENAI_API_KEY"], cost: 0.042 },
-      { id: "google-gemini-edit", label: "Gemini 2.5 Edit", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
       { id: "fal-kontext", label: "fal Kontext", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/flux-pro/kontext", env: ["FAL_KEY"], cost: 0.04 },
       { id: "fal-qwen-edit", label: "Qwen-Image-Edit", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/qwen-image-edit", env: ["FAL_KEY"], cost: 0.03 },
       { id: "replicate-kontext", label: "Replicate Kontext", provider: "Replicate", backend: "replicate", pipeline: "black-forest-labs/flux-kontext-pro", env: ["REPLICATE_API_TOKEN"], cost: 0.04 },
@@ -26,8 +36,8 @@
       { id: "demo-edit-b", label: "Edit Preview B", provider: "Demo", backend: "demo", pipeline: "edit-mono", env: [], cost: 0 },
     ],
     video: [
-      { id: "google-veo-2", label: "Google Veo 2", provider: "Google", backend: "google", pipeline: "veo-2.0-generate-001", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.35 },
-      { id: "google-veo-3", label: "Google Veo 3", provider: "Google", backend: "google", pipeline: "veo-3.0-generate-001", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.45 },
+      { id: "google-veo-3-1", label: "Google Veo 3.1", provider: "Google", backend: "google", pipeline: "veo-3.1-generate-001", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.4 },
+      { id: "google-omni-1-2", label: "Gemini Omni 1.2 Flash", provider: "Google", backend: "google", pipeline: "gemini-omni-1.2-flash", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.3 },
       { id: "fal-kling-21", label: "Kling v2.1 Master", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/kling-video/v2.1/master/text-to-video", env: ["FAL_KEY"], cost: 0.35 },
       { id: "fal-wan-21", label: "Wan 2.1 T2V", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/wan/v2.1/1.3b/text-to-video", env: ["FAL_KEY"], cost: 0.2 },
       { id: "fal-ltx-video", label: "LTX-Video", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/ltx-video", env: ["FAL_KEY"], cost: 0.12 },
@@ -36,6 +46,7 @@
       { id: "demo-vid-b", label: "Video Preview B", provider: "Demo", backend: "demo", pipeline: "vid-grid", env: [], cost: 0 },
     ],
   };
+  const PRESETS = { t2i: [...BASE_PRESETS.t2i], edit: [...BASE_PRESETS.edit], video: [...BASE_PRESETS.video] };
 
   const SUITES = [
     { name: "typography", mode: "t2i", prompts: [
@@ -83,6 +94,7 @@
     sessions: JSON.parse(localStorage.getItem(LS_SESSIONS) || "[]"),
     sharedSession: null,
     selectedTargets: [],
+    liveModels: [],
     editSourceDataUrl: null,
     activeSessionId: null,
     selectedOutput: null, // { modelId, promptId, seed }
@@ -114,6 +126,56 @@
     const count = KEY_FIELDS.filter((k) => (k.endsWith("_KEY") || k.endsWith("_TOKEN")) && S.keys[k]?.trim()).length;
     $("keys-count").textContent = String(count);
     $("keys-dot").className = `sdot ${count > 0 ? "ok" : "off"}`;
+  }
+
+  function rebuildPresets() {
+    for (const mode of ["t2i", "edit", "video"]) {
+      const live = (S.liveModels || []).filter((m) => (m.modes || [m.mode]).includes(mode));
+      const seen = new Set(live.map((m) => `${m.backend}|${m.pipeline}`));
+      PRESETS[mode] = [...live, ...BASE_PRESETS[mode].filter((p) => !seen.has(`${p.backend}|${p.pipeline}`))];
+    }
+  }
+
+  async function discoverLiveModels(autoSelect = false, notify = false) {
+    const openai_key = keyForEnv(["OPENAI_API_KEY"]);
+    const google_key = keyForEnv(["GEMINI_API_KEY", "GOOGLE_API_KEY"]);
+    if (!openai_key && !google_key) {
+      if (notify) toast("Add an OpenAI or Gemini API key first");
+      return [];
+    }
+    try {
+      const r = await fetch("/api/models", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ openai_key, google_key }),
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+      S.liveModels = Array.isArray(data.models) ? data.models : [];
+      rebuildPresets();
+      const liveByBackend = {};
+      for (const m of PRESETS[S.mode] || []) {
+        if (String(m.id).startsWith("live-")) (liveByBackend[m.backend] ||= []).push(m);
+      }
+      if (autoSelect) {
+        const hasStale = S.selectedTargets.some((t) => liveByBackend[t.backend]?.length && !liveByBackend[t.backend].some((lm) => lm.pipeline === t.pipeline));
+        const onlyDemo = S.selectedTargets.length === 0 || S.selectedTargets.every((t) => t.backend === "demo");
+        if (hasStale || onlyDemo) {
+          const ready = (PRESETS[S.mode] || []).filter((p) => p.env.length && keyForEnv(p.env));
+          if (ready.length) S.selectedTargets = ready.slice(0, 3).map((p) => ({ ...p, config: { pipeline: p.pipeline } }));
+        }
+      }
+      renderModelTrigger(); renderPopoverList(); updateCost();
+      if (notify) {
+        if (S.liveModels.length) toast(`Synced ${S.liveModels.length} live models from your API keys`);
+        else if (data.warnings?.length) toast(data.warnings[0]);
+        else toast("No live image/video models reported for these keys");
+      }
+      return S.liveModels;
+    } catch (err) {
+      if (notify) toast(`Model sync failed: ${err.message || err}`);
+      return [];
+    }
   }
 
   function makeSampleSourceImage() {
@@ -800,6 +862,7 @@
       if (!e.target.closest("#opts-popover") && !e.target.closest("#btn-opts-trigger")) $("opts-popover").classList.add("hidden");
     });
     $("model-search").oninput = renderPopoverList;
+    $("btn-sync-models").onclick = () => discoverLiveModels(true, true);
     $("btn-custom-toggle").onclick = () => $("custom-form").classList.toggle("hidden");
     $("btn-add-custom").onclick = () => {
       const backend = $("ct-backend").value, pipeline = $("ct-pipeline").value.trim() || backend, label = $("ct-label").value.trim() || pipeline;
@@ -816,7 +879,7 @@
     $("btn-keys").onclick = openKeysModal;
     $("btn-mcp").onclick = () => $("mcp-modal").classList.remove("hidden");
     $("btn-copy-mcp").onclick = async () => { await navigator.clipboard.writeText($("mcp-cmd").textContent); toast("Copied MCP command"); };
-    $("btn-save-keys").onclick = () => {
+    $("btn-save-keys").onclick = async () => {
       $("keys-form").querySelectorAll("[data-key-var]").forEach((i) => { if (i.value.trim()) S.keys[i.dataset.keyVar] = i.value.trim(); });
       localStorage.setItem(LS_KEYS, JSON.stringify(S.keys));
       updateKeyIndicator();
@@ -826,9 +889,11 @@
       }
       renderModelTrigger(); renderPopoverList(); updateCost();
       $("keys-modal").classList.add("hidden");
-      toast(ready.length ? `Keys saved · switched to ${S.selectedTargets.map((t) => t.label).join(", ")}` : "Keys saved");
+      toast("Keys saved · syncing live models…");
+      const live = await discoverLiveModels(true, false);
+      toast(live.length ? `Synced ${live.length} live models · ready: ${S.selectedTargets.map((t) => t.label).join(", ")}` : (ready.length ? `Keys saved · ready: ${S.selectedTargets.map((t) => t.label).join(", ")}` : "Keys saved"));
     };
-    $("btn-clear-keys").onclick = () => { S.keys = {}; localStorage.removeItem(LS_KEYS); updateKeyIndicator(); renderPopoverList(); openKeysModal(); toast("Cleared"); };
+    $("btn-clear-keys").onclick = () => { S.keys = {}; S.liveModels = []; rebuildPresets(); localStorage.removeItem(LS_KEYS); updateKeyIndicator(); renderPopoverList(); openKeysModal(); toast("Cleared"); };
     $("btn-clear-sessions").onclick = () => { S.sessions = []; S.activeSessionId = null; saveSessions(); renderAll(); };
     $("btn-upload-source").onclick = () => $("source-file-input").click();
     $("btn-sample-source").onclick = () => { setEditSource(makeSampleSourceImage()); toast("Sample loaded"); };
@@ -884,6 +949,9 @@
         setStage(p.stage === "arena" ? "arena" : "stream");
         renderAll();
       } catch {}
+    }
+    if (keyForEnv(["OPENAI_API_KEY"]) || keyForEnv(["GEMINI_API_KEY", "GOOGLE_API_KEY"])) {
+      discoverLiveModels(true, false);
     }
   }
 

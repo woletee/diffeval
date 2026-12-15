@@ -22,5 +22,5 @@ def call_google(req, config: dict, api_key: str):
         data = request_json(url, "POST", headers, body, timeout=config["timeout"])
         return decode_image(b64=(data.get("predictions") or [{}])[0].get("bytesBase64Encoded"))
     url = f"{config['base_url']}/models/{model}:generateContent"
-    body = {"contents": [{"parts": [{"text": req.prompt}]}], "generationConfig": {"responseModalities": ["IMAGE"]}}
+    body = {"contents": [{"parts": [{"text": req.prompt}]}], "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}}
     return decode_image(b64=_gemini_image(request_json(url, "POST", headers, body, timeout=config["timeout"])))

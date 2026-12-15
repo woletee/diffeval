@@ -1,12 +1,12 @@
 """Curated catalog of big-model API and local presets for the UI and CLI."""
 
 MODEL_PRESETS: list[dict] = [
-    {"id": "openai-gpt-image-1", "label": "GPT Image 1", "provider": "OpenAI", "backend": "openai", "pipeline": "gpt-image-1", "env": ["OPENAI_API_KEY"], "cost": 0.04},
-    {"id": "openai-gpt-image-1-5", "label": "GPT Image 1.5", "provider": "OpenAI", "backend": "openai", "pipeline": "gpt-image-1.5", "env": ["OPENAI_API_KEY"], "cost": 0.042},
-    {"id": "google-imagen-4", "label": "Imagen 4", "provider": "Google", "backend": "google", "pipeline": "imagen-4.0-generate-001", "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY"], "cost": 0.04},
-    {"id": "google-gemini-image", "label": "Gemini 2.5 Flash Image", "provider": "Google", "backend": "google", "pipeline": "gemini-2.5-flash-image-preview", "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY"], "cost": 0.039},
-    {"id": "bfl-flux-1-1-pro", "label": "FLUX 1.1 Pro", "provider": "Black Forest Labs", "backend": "bfl", "pipeline": "flux-pro-1.1", "env": ["BFL_API_KEY"], "cost": 0.04},
-    {"id": "bfl-flux-ultra", "label": "FLUX 1.1 Pro Ultra", "provider": "Black Forest Labs", "backend": "bfl", "pipeline": "flux-pro-1.1-ultra", "env": ["BFL_API_KEY"], "cost": 0.06},
+    {"id": "openai-gpt-image-2-6-flare", "label": "GPT Image 2.6 Flare", "provider": "OpenAI", "backend": "openai", "pipeline": "gpt-image-2.6-flare", "env": ["OPENAI_API_KEY"], "cost": 0.03},
+    {"id": "openai-gpt-image-2-6-sunburst", "label": "GPT Image 2.6 Sunburst", "provider": "OpenAI", "backend": "openai", "pipeline": "gpt-image-2.6-sunburst", "env": ["OPENAI_API_KEY"], "cost": 0.045},
+    {"id": "google-nano-banana-3", "label": "Nano Banana 3", "provider": "Google", "backend": "google", "pipeline": "gemini-nano-banana-3", "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY"], "cost": 0.045},
+    {"id": "google-gemini-3-1-image", "label": "Gemini 3.1 Flash Image", "provider": "Google", "backend": "google", "pipeline": "gemini-3.1-flash-image", "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY"], "cost": 0.025},
+    {"id": "bfl-flux-2-pro", "label": "FLUX.2 Pro", "provider": "Black Forest Labs", "backend": "bfl", "pipeline": "flux-2-pro", "env": ["BFL_API_KEY"], "cost": 0.04},
+    {"id": "bfl-flux-2-max", "label": "FLUX.2 Max", "provider": "Black Forest Labs", "backend": "bfl", "pipeline": "flux-2-max", "env": ["BFL_API_KEY"], "cost": 0.06},
     {"id": "ideogram-v3", "label": "Ideogram v3", "provider": "Ideogram", "backend": "ideogram", "pipeline": "V_3", "env": ["IDEOGRAM_API_KEY"], "cost": 0.06},
     {"id": "recraft-v3", "label": "Recraft v3", "provider": "Recraft", "backend": "recraft", "pipeline": "recraftv3", "env": ["RECRAFT_API_KEY"], "cost": 0.04},
     {"id": "fal-flux-pro", "label": "fal.ai FLUX Pro", "provider": "fal.ai", "backend": "fal", "pipeline": "fal-ai/flux-pro/v1.1", "env": ["FAL_KEY", "FAL_API_KEY"], "cost": 0.04},

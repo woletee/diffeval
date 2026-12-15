@@ -3,10 +3,10 @@
 import os
 
 _AUTO_MAP = (
-    ("OPENAI_API_KEY", "openai:gpt-image-1"),
-    ("GEMINI_API_KEY", "google:imagen-4.0-generate-001"),
-    ("GOOGLE_API_KEY", "google:imagen-4.0-generate-001"),
-    ("BFL_API_KEY", "bfl:flux-pro-1.1"),
+    ("OPENAI_API_KEY", "openai:gpt-image-2.6-flare"),
+    ("GEMINI_API_KEY", "google:gemini-3.1-flash-image"),
+    ("GOOGLE_API_KEY", "google:gemini-3.1-flash-image"),
+    ("BFL_API_KEY", "bfl:flux-2-pro"),
     ("IDEOGRAM_API_KEY", "ideogram:V_3"),
     ("RECRAFT_API_KEY", "recraft:recraftv3"),
     ("FAL_KEY", "fal:fal-ai/flux-pro/v1.1"),

@@ -13,5 +13,5 @@ class GoogleBackend(ApiBackend):
 
     @staticmethod
     def from_config(config: dict):
-        cfg = read_api_config(config, "imagen-4.0-generate-001", "https://generativelanguage.googleapis.com/v1beta", "GOOGLE_BASE_URL")
+        cfg = read_api_config(config, "gemini-3.1-flash-image", "https://generativelanguage.googleapis.com/v1beta", "GOOGLE_BASE_URL")
         return GoogleBackend("google", cfg, ("GEMINI_API_KEY", "GOOGLE_API_KEY"), call_google)

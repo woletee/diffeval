@@ -143,7 +143,8 @@
         <!-- FLOATING MODEL PICKER POPOVER -->
         <div id="model-popover" class="popover hidden">
           <div class="popover-head">
-            <input id="model-search" class="popover-search" placeholder="Filter models (GPT Image, Imagen, FLUX, Veo, Kling…)">
+            <input id="model-search" class="popover-search" placeholder="Filter models (GPT Image 2.6, Nano Banana, FLUX.2, Veo…)">
+            <button id="btn-sync-models" class="quiet-link" title="Query active models on your OpenAI / Google API keys">Sync live</button>
             <button id="btn-custom-toggle" class="quiet-link">+ Custom</button>
           </div>
           <div id="popover-list" class="popover-list"></div>
@@ -357,7 +358,7 @@ claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.gi
 uvx --from git+https://github.com/woletee/diffeval.git diffeval ui
 
 # Parallel CLI benchmark + shareable card
-diffeval compare --suite typography --models openai:gpt-image-1,bfl:flux-pro-1.1 --card</pre>
+diffeval compare --suite typography --models openai:gpt-image-2.6-flare,bfl:flux-2-pro --card</pre>
     <div class="dialog-foot">
       <a class="btn-tiny" href="https://github.com/woletee/diffeval/blob/main/docs/MCP.md" target="_blank" rel="noopener">Docs</a>
       <button class="btn-tiny btn-light" data-close="mcp-modal">Done</button>

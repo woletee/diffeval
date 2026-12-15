@@ -13,5 +13,5 @@ class OpenAIBackend(ApiBackend):
 
     @staticmethod
     def from_config(config: dict):
-        cfg = read_api_config(config, "gpt-image-1", "https://api.openai.com/v1", "OPENAI_BASE_URL")
+        cfg = read_api_config(config, "gpt-image-2.6-flare", "https://api.openai.com/v1", "OPENAI_BASE_URL")
         return OpenAIBackend("openai", cfg, ("OPENAI_API_KEY",), call_openai)

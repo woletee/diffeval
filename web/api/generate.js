@@ -1,9 +1,12 @@
 const PRICES = [
+  ["gpt-image-2.6-sunburst", 0.045], ["gpt-image-2.6-flare", 0.03],
+  ["gpt-image-2.5-sunburst", 0.045], ["gpt-image-2.5-flare", 0.03], ["gpt-image-2", 0.04],
   ["gpt-image-1-mini", 0.015], ["gpt-image-1.5", 0.042], ["gpt-image-1", 0.04],
-  ["dall-e-3", 0.04], ["imagen-4.0-ultra", 0.06], ["imagen-4.0-fast", 0.02],
-  ["imagen-4", 0.04], ["imagen-3", 0.03], ["gemini-2.5-flash-image", 0.039],
+  ["gemini-nano-banana-3", 0.045], ["gemini-nano-banana-2", 0.035], ["gemini-3.1-flash-image", 0.025],
+  ["gemini-3-pro-image", 0.05], ["imagen-4", 0.04], ["gemini-2.5-flash-image", 0.039],
+  ["flux-2-max", 0.06], ["flux-2-pro", 0.04], ["flux-2-flex", 0.04], ["flux-2-klein", 0.015],
   ["flux-pro-1.1-ultra", 0.06], ["flux-pro-1.1", 0.04], ["flux-kontext-pro", 0.04],
-  ["flux-dev", 0.025], ["v_3", 0.06], ["recraftv3", 0.04],
+  ["v_3", 0.06], ["recraftv3", 0.04],
 ];
 const DEFAULTS = { openai: 0.04, google: 0.04, bfl: 0.04, ideogram: 0.06, recraft: 0.04, fal: 0.035, replicate: 0.04 };
 
@@ -56,7 +59,7 @@ async function pollUntil(fn, isDone, isFailed, intervalMs = 1000, timeoutMs = 52
 async function callProvider({ backend, model, prompt, negative_prompt, width = 1024, height = 1024, seed = 0, api_key, quality, style, steps, guidance }) {
   if (!api_key) throw new Error(`Missing BYO API key for ${backend}. Add it in API Keys.`);
   if (backend === "openai") {
-    const m = model || "gpt-image-1";
+    const m = model || "gpt-image-2.6-flare";
     const body = { model: m, prompt, n: 1, size: openaiSize(width, height) };
     if (quality) body.quality = quality;
     if (m.toLowerCase().includes("dall-e")) body.response_format = "b64_json";
@@ -69,7 +72,7 @@ async function callProvider({ backend, model, prompt, negative_prompt, width = 1
     return item.b64_json ? `data:${mime};base64,${item.b64_json}` : await urlToDataUrl(item.url);
   }
   if (backend === "google") {
-    const m = model || "imagen-4.0-generate-001";
+    const m = model || "gemini-3.1-flash-image";
     const headers = { "x-goog-api-key": api_key, "Content-Type": "application/json" };
     if (m.toLowerCase().includes("imagen")) {
       const data = await fetchJson(`https://generativelanguage.googleapis.com/v1beta/models/${m}:predict`, {
@@ -91,7 +94,7 @@ async function callProvider({ backend, model, prompt, negative_prompt, width = 1
     throw new Error("Gemini Image returned no inline image data");
   }
   if (backend === "bfl") {
-    const m = model || "flux-pro-1.1";
+    const m = model || "flux-2-pro";
     const headers = { "x-key": api_key, "Content-Type": "application/json" };
     const body = { prompt, width, height, seed };
     if (steps != null) body.steps = Number(steps);

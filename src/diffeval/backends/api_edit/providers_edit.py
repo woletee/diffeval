@@ -6,7 +6,7 @@ from diffeval.backends.api.poll import poll_until
 
 
 def call_google_edit(prompt: str, b64: str, model: str, api_key: str, timeout: float):
-    body = {"contents": [{"parts": [{"text": prompt}, {"inlineData": {"mimeType": "image/png", "data": b64}}]}], "generationConfig": {"responseModalities": ["IMAGE"]}}
+    body = {"contents": [{"parts": [{"text": prompt}, {"inlineData": {"mimeType": "image/png", "data": b64}}]}], "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}}
     data = request_json(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", "POST", {"x-goog-api-key": api_key}, body, timeout=timeout)
     parts = [p for c in data.get("candidates") or [] for p in c.get("content", {}).get("parts") or []]
     b64_out = next(((p.get("inlineData") or p.get("inline_data") or {}).get("data") for p in parts if (p.get("inlineData") or p.get("inline_data") or {}).get("data")), None)

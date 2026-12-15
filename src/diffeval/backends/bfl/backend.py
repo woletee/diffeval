@@ -13,5 +13,5 @@ class BFLBackend(ApiBackend):
 
     @staticmethod
     def from_config(config: dict):
-        cfg = read_api_config(config, "flux-pro-1.1", "https://api.bfl.ai/v1", "BFL_BASE_URL")
+        cfg = read_api_config(config, "flux-2-pro", "https://api.bfl.ai/v1", "BFL_BASE_URL")
         return BFLBackend("bfl", cfg, ("BFL_API_KEY",), call_bfl)
