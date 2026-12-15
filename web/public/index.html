@@ -3,441 +3,374 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>diffeval — Evaluate visual models, side by side</title>
-<meta name="description" content="Open-source visual eval studio, Blind Arena, and MCP server for Image, Editing, and Video AI. BYO API keys, zero markup.">
+<title>diffeval — Visual Model Workbench</title>
+<meta name="description" content="Open-source desktop-style workbench for evaluating Image, Editing, and Video AI models in parallel. BYO keys, VLM judge, Blind Arena, MCP server.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<div class="shell">
-  <!-- MINIMAL RAIL -->
-  <aside class="rail">
-    <div class="rail-brand" id="brand-home" title="New run">
-      <svg class="brand-svg" viewBox="0 0 294 172" aria-hidden="true">
-        <g fill="currentColor">
-          <path d="M180 22H212A64 64 0 0 1 276 86A64 64 0 0 1 212 150H180L116 86Z"/>
-          <circle cx="28" cy="46" r="5"/><circle cx="52" cy="30" r="5.4"/><circle cx="78" cy="36" r="6.2"/><circle cx="102" cy="48" r="5"/>
-          <circle cx="24" cy="74" r="5.8"/><circle cx="48" cy="58" r="7.2"/><circle cx="74" cy="62" r="6.4"/><circle cx="36" cy="98" r="6.6"/>
-          <circle cx="60" cy="84" r="8.8"/><circle cx="86" cy="86" r="7.4"/><circle cx="96" cy="70" r="5.2"/><circle cx="26" cy="122" r="5.2"/>
-          <circle cx="52" cy="114" r="7"/><circle cx="78" cy="112" r="6.2"/><circle cx="102" cy="102" r="5.4"/><circle cx="44" cy="138" r="5"/>
-          <circle cx="70" cy="136" r="5.4"/><circle cx="94" cy="128" r="5"/>
-        </g>
-      </svg>
-      <span class="brand-name">diffeval</span>
-      <span class="brand-tag">studio</span>
+<div class="workbench" id="workbench">
+  <!-- PANE 1: LEFT WORKSPACE & THREAD SIDEBAR -->
+  <aside class="sidebar">
+    <div class="pane-head sidebar-head">
+      <div class="brand" id="btn-home" title="diffeval workbench">
+        <svg class="brand-mark" viewBox="0 0 294 172" aria-hidden="true">
+          <g fill="currentColor">
+            <path d="M180 22H212A64 64 0 0 1 276 86A64 64 0 0 1 212 150H180L116 86Z"/>
+            <circle cx="28" cy="46" r="5"/><circle cx="52" cy="30" r="5.4"/><circle cx="78" cy="36" r="6.2"/><circle cx="102" cy="48" r="5"/>
+            <circle cx="24" cy="74" r="5.8"/><circle cx="48" cy="58" r="7.2"/><circle cx="74" cy="62" r="6.4"/><circle cx="36" cy="98" r="6.6"/>
+            <circle cx="60" cy="84" r="8.8"/><circle cx="86" cy="86" r="7.4"/><circle cx="96" cy="70" r="5.2"/><circle cx="26" cy="122" r="5.2"/>
+            <circle cx="52" cy="114" r="7"/><circle cx="78" cy="112" r="6.2"/><circle cx="102" cy="102" r="5.4"/><circle cx="44" cy="138" r="5"/>
+            <circle cx="70" cy="136" r="5.4"/><circle cx="94" cy="128" r="5"/>
+          </g>
+        </svg>
+        <span class="brand-text">diffeval</span>
+      </div>
+      <div class="head-icons">
+        <button class="icon-btn" id="btn-cmdk" title="Command palette (⌘K)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7.2" cy="7.2" r="4.4"/><path d="M10.6 10.6L13.5 13.5"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-new-thread" title="New thread">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>
+        </button>
+      </div>
     </div>
 
-    <div class="rail-nav">
-      <button id="btn-new-run" class="rail-btn rail-btn-primary">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>
-        <span>New run</span>
-        <kbd>N</kbd>
+    <div class="sidebar-scroll">
+      <div class="sec-label">
+        <span>Threads</span>
+        <button id="btn-clear-sessions" class="quiet-link">Clear</button>
+      </div>
+      <div id="thread-list" class="tree-list"></div>
+
+      <div class="sec-label" style="margin-top:14px">
+        <span>Suites</span>
+      </div>
+      <div id="suite-tree" class="tree-list"></div>
+    </div>
+
+    <div class="sidebar-foot">
+      <button id="btn-keys" class="foot-item">
+        <span id="keys-dot" class="sdot off"></span>
+        <span>API Keys</span>
+        <span id="keys-count" class="foot-meta">0</span>
       </button>
-      <button id="btn-keys" class="rail-btn">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="8" r="2.75"/><path d="M8.25 8H14M11.75 8v2M13.5 8v1.5"/></svg>
-        <span>API keys</span>
-        <span id="keys-badge" class="rail-meta">0 set</span>
-      </button>
-      <button id="btn-local-cli" class="rail-btn">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4.5L6 8l-3.5 3.5M7.5 11.5h6"/></svg>
+      <button id="btn-mcp" class="foot-item">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4.5L6 8l-3.5 3.5M7.5 11.5h6"/></svg>
         <span>MCP &amp; CLI</span>
       </button>
-      <button id="btn-import-session" class="rail-btn">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2.5v7.5M5 7l3 3 3-3M2.5 12.5h11"/></svg>
+      <button id="btn-import" class="foot-item">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2.5v7.5M5.2 7.2L8 10l2.8-2.8M2.5 12.5h11"/></svg>
         <span>Import</span>
       </button>
       <input type="file" id="import-file-input" accept=".json,.diffeval.json" class="hidden">
     </div>
-
-    <div class="rail-section">
-      <span>History</span>
-      <button id="btn-clear-sessions" class="text-btn" title="Clear local history">Clear</button>
-    </div>
-    <div id="session-list" class="session-list"></div>
-
-    <footer class="rail-footer">
-      <a href="https://github.com/woletee/diffeval" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/woletee/diffeval/blob/main/docs/MCP.md" target="_blank" rel="noopener">MCP</a>
-      <a href="https://huggingface.co/spaces/Liyew/diffeval-leaderboard" target="_blank" rel="noopener">Leaderboard</a>
-    </footer>
   </aside>
 
-  <!-- MAIN WORKSPACE -->
-  <main class="main">
-    <header class="topbar">
-      <div class="crumb">
-        <span id="workspace-title" class="crumb-title">New run</span>
-        <span id="workspace-meta" class="crumb-sub">BYO keys · zero markup</span>
+  <!-- PANE 2: CENTER THREAD STREAM + BOTTOM COMPOSER -->
+  <section class="center">
+    <header class="pane-head center-head">
+      <div class="thread-meta">
+        <span id="thread-title" class="thread-title">New evaluation</span>
+        <span id="thread-mode-tag" class="mono-tag">image</span>
       </div>
-      <nav class="nav-tabs" id="view-tabs">
-        <button class="nav-tab active" data-view="composer">Studio</button>
-        <button class="nav-tab" data-view="grid">Compare</button>
-        <button class="nav-tab" data-view="arena">Arena</button>
-        <button class="nav-tab" data-view="card">Export</button>
-      </nav>
+
+      <div class="center-controls">
+        <div class="seg" id="stage-tabs">
+          <button class="seg-item active" data-stage="stream">Canvas</button>
+          <button class="seg-item" data-stage="arena">Arena</button>
+          <button class="seg-item" data-stage="card">Card</button>
+        </div>
+        <button id="btn-share-top" class="btn-tiny" title="Copy shareable link">Share</button>
+        <button id="btn-toggle-inspector" class="icon-btn active" title="Toggle inspector rail">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M10.2 2.5v11"/></svg>
+        </button>
+      </div>
     </header>
 
-    <!-- STUDIO COMPOSER CANVAS (OPENCODE / T3 CODE STYLE) -->
-    <section id="view-composer" class="view active">
-      <div class="canvas-center">
-        <div class="hero-copy">
-          <h1>Evaluate visual models, side by side.</h1>
-          <p>Run one prompt suite across GPT Image, Imagen 4, FLUX, Kontext, Veo, Kling &amp; local models. Your API keys, zero markup.</p>
+    <!-- SHARED BANNER -->
+    <div id="shared-banner" class="shared-strip hidden">
+      <span>Shared read-only session — vote blindly in Arena or export a card with zero API keys.</span>
+      <button id="btn-save-shared" class="btn-tiny">Save to workspace</button>
+    </div>
+
+    <!-- STAGE 1: CANVAS / THREAD STREAM -->
+    <div id="stage-stream" class="stage active">
+      <div id="video-sync-bar" class="sync-strip hidden">
+        <button id="btn-vid-play" class="btn-tiny btn-light">Play all</button>
+        <button id="btn-vid-restart" class="btn-tiny">0:00</button>
+        <input id="vid-scrubber" type="range" min="0" max="1000" value="0" class="scrubber">
+        <span id="vid-time" class="mono-sub">0.0s</span>
+        <div class="seg" id="vid-speed">
+          <button class="seg-item" data-speed="0.5">0.5×</button>
+          <button class="seg-item active" data-speed="1">1×</button>
+          <button class="seg-item" data-speed="2">2×</button>
+        </div>
+        <label class="tiny-check"><input type="checkbox" id="vid-loop" checked><span>Loop</span></label>
+      </div>
+
+      <div id="stream-scroll" class="stream-scroll">
+        <!-- EMPTY WORKSPACE STATE (QUIET, DESKTOP-NATIVE) -->
+        <div id="empty-canvas" class="empty-canvas">
+          <svg class="empty-mark" viewBox="0 0 294 172" aria-hidden="true">
+            <g fill="currentColor">
+              <path d="M180 22H212A64 64 0 0 1 276 86A64 64 0 0 1 212 150H180L116 86Z"/>
+              <circle cx="28" cy="46" r="5"/><circle cx="52" cy="30" r="5.4"/><circle cx="78" cy="36" r="6.2"/><circle cx="102" cy="48" r="5"/>
+              <circle cx="24" cy="74" r="5.8"/><circle cx="48" cy="58" r="7.2"/><circle cx="74" cy="62" r="6.4"/><circle cx="36" cy="98" r="6.6"/>
+              <circle cx="60" cy="84" r="8.8"/><circle cx="86" cy="86" r="7.4"/><circle cx="96" cy="70" r="5.2"/><circle cx="26" cy="122" r="5.2"/>
+              <circle cx="52" cy="114" r="7"/><circle cx="78" cy="112" r="6.2"/><circle cx="102" cy="102" r="5.4"/><circle cx="44" cy="138" r="5"/>
+              <circle cx="70" cy="136" r="5.4"/><circle cx="94" cy="128" r="5"/>
+            </g>
+          </svg>
+          <div class="empty-title">Start a visual evaluation</div>
+          <div class="empty-sub">Select models below and fire a prompt across cloud APIs or local previews in parallel.</div>
+          <div id="starter-rows" class="starter-rows"></div>
+          <div class="empty-hints">
+            <span><kbd>⌘K</kbd> Commands</span>
+            <span><kbd>⌘↵</kbd> Run</span>
+            <span><kbd>A</kbd> Blind Arena</span>
+          </div>
         </div>
 
-        <!-- UNIFIED PROMPT DOCK -->
-        <div class="dock">
-          <div class="dock-top">
-            <div class="mode-pills" id="mode-switch">
-              <button class="mode-pill active" data-mode="t2i">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.25" y="2.75" width="11.5" height="10.5" rx="1.75"/><circle cx="5.75" cy="6.25" r="1"/><path d="M2.5 11.25l3.25-3 2.5 2.25 2.25-2 3 2.75"/></svg>
-                <span>Image</span>
-              </button>
-              <button class="mode-pill" data-mode="edit">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11.2 2.5l2.3 2.3L5.6 12.7 2.5 13.5l.8-3.1L11.2 2.5z"/></svg>
-                <span>Edit</span>
-              </button>
-              <button class="mode-pill" data-mode="video">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.75" y="3.25" width="9.5" height="9.5" rx="1.75"/><path d="M11.25 6.5l3-1.75v6.5l-3-1.75"/></svg>
-                <span>Video</span>
-              </button>
-            </div>
+        <!-- ACTIVE THREAD TURNS -->
+        <div id="turns-container" class="turns-container hidden"></div>
+      </div>
 
-            <div class="dock-top-right">
-              <select id="suite-select" class="quiet-select" title="Load prompt pack"></select>
-              <button id="btn-toggle-settings" class="icon-pill" title="Run settings & VLM rubric">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5.5" cy="4.5" r="1.4" fill="#111113"/><circle cx="10.5" cy="8" r="1.4" fill="#111113"/><circle cx="7" cy="11.5" r="1.4" fill="#111113"/></svg>
-                <span>Options</span>
-              </button>
-            </div>
+      <!-- BOTTOM-ANCHORED T3 CODE / OPENCODE COMPOSER -->
+      <div class="composer-wrap">
+        <!-- FLOATING MODEL PICKER POPOVER -->
+        <div id="model-popover" class="popover hidden">
+          <div class="popover-head">
+            <input id="model-search" class="popover-search" placeholder="Filter models (GPT Image, Imagen, FLUX, Veo, Kling…)">
+            <button id="btn-custom-toggle" class="quiet-link">+ Custom</button>
           </div>
+          <div id="popover-list" class="popover-list"></div>
+          <div id="custom-form" class="popover-custom hidden">
+            <select id="ct-backend">
+              <option value="openai">openai</option><option value="google">google</option>
+              <option value="bfl">bfl</option><option value="ideogram">ideogram</option>
+              <option value="recraft">recraft</option><option value="fal">fal</option>
+              <option value="replicate">replicate</option>
+            </select>
+            <input id="ct-label" placeholder="Label">
+            <input id="ct-pipeline" placeholder="Model ID">
+            <button id="btn-add-custom" class="btn-tiny btn-light">Add</button>
+          </div>
+        </div>
 
-          <!-- EDIT SOURCE STRIP -->
-          <div id="edit-source-box" class="edit-strip hidden">
-            <img id="edit-source-img" class="edit-thumb" alt="Source image">
-            <div class="edit-strip-info">
-              <div class="edit-strip-title">Source image</div>
-              <div class="edit-strip-sub">Forwarded to Kontext, GPT Image Edit, Gemini Edit &amp; fal.ai</div>
-            </div>
-            <div class="row-gap">
-              <button id="btn-upload-source" class="btn btn-subtle btn-xs">Upload</button>
-              <button id="btn-sample-source" class="btn btn-ghost btn-xs">Sample</button>
-            </div>
+        <!-- COLLAPSIBLE RUN OPTIONS POPOVER -->
+        <div id="opts-popover" class="popover opts-popover hidden">
+          <div class="opts-row">
+            <label>Seeds<input id="run-seeds" value="0" placeholder="0,1"></label>
+            <label>Aspect / Size
+              <select id="run-res">
+                <option value="1024x1024" selected>1024 × 1024 (1:1)</option>
+                <option value="1344x768">1344 × 768 (16:9)</option>
+                <option value="768x1344">768 × 1344 (9:16)</option>
+                <option value="512x512">512 × 512</option>
+              </select>
+            </label>
+          </div>
+          <label class="opts-field">Brand / style brief (VLM Judge)<input id="run-brief" placeholder="Optional editorial style or brand guidelines…"></label>
+          <label class="opts-field">VLM rubric criteria<input id="run-rubric" value="prompt_adherence, text_rendering, style_brand"></label>
+          <label class="tiny-check"><input type="checkbox" id="enable-vlm-judge" checked><span>Auto-score with VLM-as-a-Judge (BYO key; skipped if unset)</span></label>
+        </div>
+
+        <div class="composer-box">
+          <!-- EDIT SOURCE INLINE BAR -->
+          <div id="edit-bar" class="composer-attach hidden">
+            <img id="edit-source-img" class="attach-thumb" alt="Source">
+            <span class="mono-sub">Source image</span>
+            <button id="btn-upload-source" class="quiet-link">Replace</button>
+            <button id="btn-sample-source" class="quiet-link">Sample</button>
             <input type="file" id="source-file-input" accept="image/*" class="hidden">
           </div>
 
-          <!-- PROMPT INPUT -->
-          <textarea id="run-prompts" class="dock-textarea" rows="4" placeholder="Describe what to generate (one prompt per line, optional id | prompt)..."></textarea>
+          <textarea id="prompt-input" class="composer-input" rows="2" placeholder="Describe a prompt (or paste multiple lines to run a suite)…"></textarea>
 
-          <!-- COLLAPSIBLE SETTINGS DRAWER -->
-          <div id="dock-settings" class="dock-drawer hidden">
-            <div class="drawer-grid">
-              <label>Run name<input id="run-name" value="typography"></label>
-              <label>Seeds<input id="run-seeds" value="0" placeholder="0,1"></label>
-              <label>Size
-                <select id="run-res">
-                  <option value="1024x1024" selected>1024 × 1024 (1:1)</option>
-                  <option value="1344x768">1344 × 768 (16:9)</option>
-                  <option value="768x1344">768 × 1344 (9:16)</option>
-                  <option value="512x512">512 × 512</option>
-                </select>
-              </label>
-            </div>
-            <div class="drawer-grid-2">
-              <label>Brand / style brief (VLM Judge)<input id="run-brief" placeholder="e.g. Clean editorial aesthetic, crisp typography, no artifacts"></label>
-              <label>VLM rubric criteria (CSV)<input id="run-rubric" value="prompt_adherence, text_rendering, style_brand"></label>
-            </div>
-            <label class="check-row">
-              <input type="checkbox" id="enable-vlm-judge" checked>
-              <span>Auto-score with VLM-as-a-Judge (uses OpenAI, Gemini, or Anthropic key; marked <code>skipped</code> if unset)</span>
-            </label>
-          </div>
-
-          <!-- DOCK FOOTER -->
-          <div class="dock-bottom">
-            <div class="dock-models">
-              <div id="selected-chips" class="model-chip-list"></div>
-              <button id="btn-toggle-models" class="btn btn-ghost btn-xs">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>
-                <span>Models</span>
+          <div class="composer-bar">
+            <div class="bar-left">
+              <div class="seg" id="mode-switch">
+                <button class="seg-item active" data-mode="t2i">Image</button>
+                <button class="seg-item" data-mode="edit">Edit</button>
+                <button class="seg-item" data-mode="video">Video</button>
+              </div>
+              <button id="btn-model-trigger" class="trigger-btn">
+                <span id="model-trigger-label">2 models</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+              </button>
+              <button id="btn-opts-trigger" class="trigger-btn" title="Seeds, size, VLM rubric">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5.5" cy="4.5" r="1.3" fill="#171719"/><circle cx="10.5" cy="8" r="1.3" fill="#171719"/><circle cx="6.8" cy="11.5" r="1.3" fill="#171719"/></svg>
               </button>
             </div>
-            <div class="dock-run">
-              <span class="cost-readout"><span id="est-images">0</span> <span id="est-unit">images</span> · <span id="est-cost">$0.000</span></span>
-              <button id="btn-launch" class="btn btn-primary">
-                <span>Run</span>
-                <kbd class="kbd-inv">⌘↵</kbd>
+            <div class="bar-right">
+              <span id="est-readout" class="mono-sub">$0.000</span>
+              <button id="btn-send" class="send-btn" title="Run parallel evaluation (⌘↵)">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12.5V3.5M4.2 7.2L8 3.4l3.8 3.8"/></svg>
               </button>
             </div>
           </div>
         </div>
-
-        <!-- CLEAN MODEL SELECTOR DRAWER (TOGGLED OR OPEN) -->
-        <div id="model-picker-panel" class="picker-panel">
-          <div class="picker-head">
-            <div class="row-gap">
-              <span class="picker-title">Model fleet</span>
-              <div class="mini-tabs" id="fleet-filter">
-                <button class="mini-tab active" data-filter="all">All</button>
-                <button class="mini-tab" data-filter="cloud">Cloud APIs</button>
-                <button class="mini-tab" data-filter="demo">Preview</button>
-              </div>
-            </div>
-            <button id="btn-toggle-custom" class="text-btn">+ Custom endpoint</button>
-          </div>
-
-          <div id="preset-grid" class="fleet-grid"></div>
-
-          <div id="custom-endpoint-box" class="custom-row hidden">
-            <select id="ct-backend">
-              <option value="openai">openai</option>
-              <option value="google">google</option>
-              <option value="bfl">bfl</option>
-              <option value="ideogram">ideogram</option>
-              <option value="recraft">recraft</option>
-              <option value="fal">fal</option>
-              <option value="replicate">replicate</option>
-            </select>
-            <input id="ct-label" placeholder="Display label">
-            <input id="ct-pipeline" placeholder="Model ID (e.g. fal-ai/flux/dev)">
-            <input id="ct-cost" type="number" step="0.001" placeholder="$/img">
-            <button id="btn-add-custom" class="btn btn-subtle btn-xs">Add</button>
-          </div>
-        </div>
-
-        <!-- QUICK EXAMPLE PROMPTS -->
-        <div class="quick-prompts" id="quick-prompts"></div>
-
-        <!-- OPENCODE-STYLE CLI / MCP INSTALL BAR -->
-        <div class="install-bar">
-          <span class="install-tag">MCP</span>
-          <code id="install-cmd">claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.git diffeval mcp</code>
-          <button id="btn-copy-install" class="text-btn">Copy</button>
-        </div>
       </div>
-    </section>
+    </div>
 
-    <!-- COMPARE VIEW (GRID & SCORECARD) -->
-    <section id="view-grid" class="view">
-      <div id="grid-empty" class="empty-view">
-        <h2>No active run</h2>
-        <p>Start a parallel run from Studio or open a shared link.</p>
-        <button id="btn-empty-new" class="btn btn-primary">New run</button>
+    <!-- STAGE 2: BLIND A/B ARENA -->
+    <div id="stage-arena" class="stage">
+      <div id="arena-empty" class="empty-canvas">
+        <div class="empty-title">Blind A/B Arena</div>
+        <div class="empty-sub">Run at least 2 models in a thread to vote blindly and compute local Elo ratings.</div>
       </div>
-      <div id="grid-content" class="view-container hidden">
-        <div id="shared-banner" class="notice-bar hidden">
-          <span>Viewing a shared diffeval session — vote blindly in Arena or export a comparison card without API keys.</span>
-          <button id="btn-save-shared" class="btn btn-subtle btn-xs">Save locally</button>
-        </div>
-
-        <div class="view-toolbar">
-          <div class="status-row" id="live-status-strip"></div>
-          <div class="row-gap">
-            <button id="btn-share-grid" class="btn btn-subtle btn-xs">Share link</button>
-            <button id="btn-export-json" class="btn btn-ghost btn-xs">JSON</button>
-            <button id="btn-go-arena" class="btn btn-subtle btn-xs">Blind Arena</button>
-            <button id="btn-go-card" class="btn btn-primary btn-xs">Export card</button>
-          </div>
-        </div>
-
-        <!-- SYNCED VIDEO BAR -->
-        <div id="video-sync-bar" class="sync-bar hidden">
-          <button id="btn-vid-play" class="btn btn-primary btn-xs">Play all</button>
-          <button id="btn-vid-restart" class="btn btn-ghost btn-xs">Restart</button>
-          <input id="vid-scrubber" type="range" min="0" max="1000" value="0" class="scrubber">
-          <span id="vid-time" class="mono muted">0.0s</span>
-          <div class="mini-tabs" id="vid-speed">
-            <button class="mini-tab" data-speed="0.5">0.5×</button>
-            <button class="mini-tab active" data-speed="1">1×</button>
-            <button class="mini-tab" data-speed="2">2×</button>
-          </div>
-          <label class="check-inline"><input type="checkbox" id="vid-loop" checked><span>Loop</span></label>
-        </div>
-
-        <!-- SCORECARD TABLE -->
-        <div class="surface">
-          <div class="surface-head">
-            <h2>Scorecard</h2>
-            <span class="muted mono" id="scorecard-sub">Honest metrics · telemetry</span>
-          </div>
-          <div class="table-scroll">
-            <table id="scorecard-table" class="clean-table"></table>
-          </div>
-        </div>
-
-        <!-- MEDIA MATRIX -->
-        <div class="surface">
-          <div class="surface-head">
-            <h2 id="matrix-heading">Outputs</h2>
-            <div class="row-gap">
-              <div id="seed-tabs" class="mini-tabs"></div>
-              <div class="mini-tabs" id="zoom-controls">
-                <button class="mini-tab" data-size="200">S</button>
-                <button class="mini-tab active" data-size="280">M</button>
-                <button class="mini-tab" data-size="380">L</button>
-              </div>
+      <div id="arena-wrap" class="arena-wrap hidden">
+        <div class="arena-top">
+          <div id="arena-prompt" class="arena-prompt-text"></div>
+          <div class="arena-meta-row">
+            <span class="mono-sub"><kbd>1</kbd> A · <kbd>2</kbd> B · <kbd>T</kbd> Tie · <kbd>B</kbd> Both bad · <kbd>S</kbd> Skip</span>
+            <div class="head-icons">
+              <label class="tiny-check"><input type="checkbox" id="arena-reveal" checked><span>Reveal</span></label>
+              <button id="btn-share-arena" class="btn-tiny">Share Arena</button>
             </div>
           </div>
-          <div id="image-matrix" class="matrix"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- BLIND A/B ARENA VIEW -->
-    <section id="view-arena" class="view">
-      <div id="arena-empty" class="empty-view">
-        <h2>Blind A/B Arena</h2>
-        <p>Run at least 2 models on the same suite to compare blindly and compute Elo ratings.</p>
-      </div>
-      <div id="arena-content" class="view-container hidden">
-        <div class="view-toolbar">
-          <div class="muted" style="font-size:12px">Shortcuts: <kbd>1</kbd>/<kbd>←</kbd> A wins · <kbd>2</kbd>/<kbd>→</kbd> B wins · <kbd>T</kbd> Tie · <kbd>B</kbd> Both bad · <kbd>S</kbd> Skip</div>
-          <div class="row-gap">
-            <button id="btn-share-arena" class="btn btn-subtle btn-xs">Share Arena link</button>
-            <label class="check-inline"><input type="checkbox" id="arena-reveal" checked><span>Reveal after vote</span></label>
-          </div>
-        </div>
-
-        <div id="arena-prompt-box" class="arena-prompt"></div>
-        <div id="arena-source-strip" class="arena-source hidden">
-          <span class="muted" style="font-size:12px">Original input</span>
-          <img id="arena-source-thumb" alt="Original">
-        </div>
-
-        <div class="arena-grid">
-          <div class="arena-frame">
-            <div class="arena-frame-head"><span class="mono">Model A</span><span id="arena-left-reveal" class="reveal-name"></span></div>
+        <div class="arena-split">
+          <div class="arena-pane">
+            <div class="arena-pane-head"><span>Model A</span><span id="arena-left-reveal" class="reveal-tag"></span></div>
             <div id="arena-left-media" class="arena-media"></div>
           </div>
-          <div class="arena-frame">
-            <div class="arena-frame-head"><span class="mono">Model B</span><span id="arena-right-reveal" class="reveal-name"></span></div>
+          <div class="arena-pane">
+            <div class="arena-pane-head"><span>Model B</span><span id="arena-right-reveal" class="reveal-tag"></span></div>
             <div id="arena-right-media" class="arena-media"></div>
           </div>
         </div>
-
-        <div class="arena-actions">
-          <button class="btn btn-primary" data-vote="left">A wins <kbd class="kbd-inv">1</kbd></button>
-          <button class="btn btn-subtle" data-vote="tie">Tie <kbd>T</kbd></button>
-          <button class="btn btn-subtle" data-vote="both_bad">Both bad <kbd>B</kbd></button>
-          <button class="btn btn-primary" data-vote="right">B wins <kbd class="kbd-inv">2</kbd></button>
-          <button class="btn btn-ghost" id="btn-arena-skip">Skip <kbd>S</kbd></button>
-        </div>
-
-        <div class="surface" style="margin-top:24px">
-          <div class="surface-head">
-            <h2>Elo leaderboard</h2>
-            <span id="arena-vote-count" class="muted mono">0 votes</span>
-          </div>
-          <div class="table-scroll">
-            <table id="arena-table" class="clean-table"></table>
-          </div>
+        <div class="arena-vote-bar">
+          <button class="btn-tiny btn-light" data-vote="left">A wins <kbd class="kbd-dk">1</kbd></button>
+          <button class="btn-tiny" data-vote="tie">Tie <kbd>T</kbd></button>
+          <button class="btn-tiny" data-vote="both_bad">Both bad <kbd>B</kbd></button>
+          <button class="btn-tiny btn-light" data-vote="right">B wins <kbd class="kbd-dk">2</kbd></button>
+          <button class="btn-tiny" id="btn-arena-skip">Skip <kbd>S</kbd></button>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- EXPORT CARD STUDIO -->
-    <section id="view-card" class="view">
-      <div id="card-empty" class="empty-view">
-        <h2>Export comparison card</h2>
-        <p>Complete a run first to render a shareable PNG comparison card and Markdown scorecard.</p>
+    <!-- STAGE 3: SHAREABLE COMPARISON CARD -->
+    <div id="stage-card" class="stage">
+      <div id="card-empty" class="empty-canvas">
+        <div class="empty-title">Export comparison card</div>
+        <div class="empty-sub">Run an evaluation first to export a crisp PNG grid or Markdown table.</div>
       </div>
-      <div id="card-content" class="view-container hidden">
-        <div class="view-toolbar">
-          <div class="row-gap">
-            <select id="card-prompt" class="quiet-select"></select>
-            <select id="card-seed" class="quiet-select"></select>
-            <select id="card-theme" class="quiet-select">
-              <option value="dark" selected>Dark</option>
-              <option value="light">Light</option>
-            </select>
-            <label class="check-inline"><input type="checkbox" id="card-show-scores" checked><span>Scores</span></label>
-            <label class="check-inline"><input type="checkbox" id="card-show-meta" checked><span>Latency &amp; cost</span></label>
-            <label class="check-inline"><input type="checkbox" id="card-show-elo" checked><span>Elo</span></label>
+      <div id="card-wrap" class="card-wrap hidden">
+        <div class="card-bar">
+          <div class="head-icons">
+            <select id="card-prompt" class="mini-select"></select>
+            <select id="card-theme" class="mini-select"><option value="dark">Dark</option><option value="light">Light</option></select>
+            <label class="tiny-check"><input type="checkbox" id="card-show-scores" checked><span>Scores</span></label>
+            <label class="tiny-check"><input type="checkbox" id="card-show-meta" checked><span>Telemetry</span></label>
+            <label class="tiny-check"><input type="checkbox" id="card-show-elo" checked><span>Elo</span></label>
           </div>
-          <div class="row-gap">
-            <button id="btn-share-card" class="btn btn-subtle btn-xs">Share URL</button>
-            <button id="btn-copy-md" class="btn btn-subtle btn-xs">Copy Markdown</button>
-            <button id="btn-dl-canvas" class="btn btn-primary btn-xs">Download PNG</button>
+          <div class="head-icons">
+            <button id="btn-copy-md" class="btn-tiny">Copy Markdown</button>
+            <button id="btn-dl-canvas" class="btn-tiny btn-light">Download PNG</button>
           </div>
         </div>
-
-        <div class="card-stage">
-          <canvas id="card-canvas"></canvas>
-        </div>
-
-        <details class="md-box">
-          <summary>Markdown scorecard</summary>
-          <pre id="card-md-preview"></pre>
-        </details>
+        <div class="card-preview"><canvas id="card-canvas"></canvas></div>
+        <pre id="card-md-preview" class="md-pre"></pre>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <!-- PANE 3: RIGHT INSPECTOR & SCORECARD RAIL (OPENCODE / CONDUCTOR STYLE) -->
+  <aside class="inspector" id="inspector">
+    <div class="pane-head inspector-head">
+      <span class="inspector-title">Inspector</span>
+      <button id="btn-export-json" class="quiet-link" title="Download .diffeval.json">Export JSON</button>
+    </div>
+
+    <div class="inspector-scroll">
+      <div class="insp-section">
+        <div class="sec-label"><span>Scorecard</span><span id="insp-votes" class="mono-sub">0 votes</span></div>
+        <div id="insp-scorecard" class="insp-list">
+          <div class="insp-empty">Run models to compare VLM scores, latency, cost, and Arena Elo here.</div>
+        </div>
+      </div>
+
+      <div class="insp-section" id="insp-detail-sec">
+        <div class="sec-label"><span>Selection</span><span id="insp-sel-tag" class="mono-sub">none</span></div>
+        <div id="insp-selection" class="insp-detail">
+          <div class="insp-empty">Click any output in the canvas to inspect rubric scores, rationale, and metadata.</div>
+        </div>
+      </div>
+
+      <div class="insp-section">
+        <div class="sec-label"><span>MCP Server</span><button id="btn-copy-mcp" class="quiet-link">Copy</button></div>
+        <div class="mcp-snippet"><code id="mcp-cmd">claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.git diffeval mcp</code></div>
+        <div class="insp-links">
+          <a href="https://github.com/woletee/diffeval" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/woletee/diffeval/blob/main/docs/MCP.md" target="_blank" rel="noopener">MCP Docs</a>
+          <a href="https://huggingface.co/spaces/Liyew/diffeval-leaderboard" target="_blank" rel="noopener">Leaderboard</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- GLOBAL CMD+K COMMAND PALETTE -->
+<div id="cmdk-modal" class="modal hidden">
+  <div class="backdrop" data-close="cmdk-modal"></div>
+  <div class="cmdk-box">
+    <input id="cmdk-input" class="cmdk-input" placeholder="Type a command or suite name…">
+    <div id="cmdk-list" class="cmdk-list"></div>
+  </div>
 </div>
 
 <!-- BYO API KEYS MODAL -->
 <div id="keys-modal" class="modal hidden">
-  <div class="backdrop" data-close-modal="keys-modal"></div>
+  <div class="backdrop" data-close="keys-modal"></div>
   <div class="dialog">
     <div class="dialog-head">
-      <div>
-        <h2>API keys &amp; VLM judge</h2>
-        <p>Stored strictly in your browser's localStorage. Zero proxy logging, zero markup.</p>
-      </div>
-      <button class="text-btn" data-close-modal="keys-modal">Esc</button>
+      <div><h2>API keys &amp; VLM judge</h2><p>Stored only in browser localStorage. Forwarded directly to providers with zero markup.</p></div>
+      <button class="quiet-link" data-close="keys-modal">Esc</button>
     </div>
-    <div id="keys-form" class="keys-list"></div>
+    <div id="keys-form" class="keys-grid"></div>
     <div class="dialog-foot">
-      <button id="btn-clear-keys" class="btn btn-ghost btn-xs">Clear all</button>
-      <div class="row-gap">
-        <button class="btn btn-ghost btn-xs" data-close-modal="keys-modal">Cancel</button>
-        <button id="btn-save-keys" class="btn btn-primary btn-xs">Save keys</button>
+      <button id="btn-clear-keys" class="btn-tiny">Clear all</button>
+      <div class="head-icons">
+        <button class="btn-tiny" data-close="keys-modal">Cancel</button>
+        <button id="btn-save-keys" class="btn-tiny btn-light">Save</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- CLI & MCP MODAL -->
-<div id="cli-modal" class="modal hidden">
-  <div class="backdrop" data-close-modal="cli-modal"></div>
+<!-- MCP & CLI MODAL -->
+<div id="mcp-modal" class="modal hidden">
+  <div class="backdrop" data-close="mcp-modal"></div>
   <div class="dialog">
     <div class="dialog-head">
-      <div>
-        <h2>MCP Server &amp; Local CLI</h2>
-        <p>Connect to Claude Code, Cursor, Codex, or Antigravity — or run local Diffusers LoRAs &amp; ComfyUI.</p>
-      </div>
-      <button class="text-btn" data-close-modal="cli-modal">Esc</button>
+      <div><h2>MCP Server &amp; Local CLI</h2><p>Give Claude Code, Cursor, Codex, and Antigravity multi-model visual generation &amp; QA.</p></div>
+      <button class="quiet-link" data-close="mcp-modal">Esc</button>
     </div>
-    <pre class="code-block"># Claude Code MCP server
+    <pre class="md-pre"># Add to Claude Code
 claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.git diffeval mcp
 
-# Local Studio UI (Diffusers LoRAs, ComfyUI, CMMD, GenEval 2)
+# Local studio (Diffusers LoRAs, ComfyUI, CMMD, GenEval 2)
 uvx --from git+https://github.com/woletee/diffeval.git diffeval ui
 
-# Parallel CLI benchmark + shareable PNG card
-diffeval compare --suite typography \
-  --models openai:gpt-image-1,google:imagen-4.0-generate-001,bfl:flux-pro-1.1,ideogram:V_3 \
-  --metrics vlm_judge --card</pre>
+# Parallel CLI benchmark + shareable card
+diffeval compare --suite typography --models openai:gpt-image-1,bfl:flux-pro-1.1 --card</pre>
     <div class="dialog-foot">
-      <a class="btn btn-subtle btn-xs" href="https://github.com/woletee/diffeval/blob/main/docs/MCP.md" target="_blank" rel="noopener">Read MCP docs</a>
-      <button class="btn btn-primary btn-xs" data-close-modal="cli-modal">Done</button>
+      <a class="btn-tiny" href="https://github.com/woletee/diffeval/blob/main/docs/MCP.md" target="_blank" rel="noopener">Docs</a>
+      <button class="btn-tiny btn-light" data-close="mcp-modal">Done</button>
     </div>
   </div>
 </div>
 
 <!-- LIGHTBOX -->
 <div id="lightbox" class="modal hidden">
-  <div class="backdrop" data-close-modal="lightbox"></div>
-  <div class="lb-dialog">
-    <div class="lb-head">
-      <span id="lb-title" class="mono"></span>
-      <button class="text-btn" data-close-modal="lightbox">Esc</button>
-    </div>
-    <div class="lb-body">
-      <div id="lb-media" class="lb-media"></div>
-      <div id="lb-details" class="lb-details"></div>
-    </div>
+  <div class="backdrop" data-close="lightbox"></div>
+  <div class="lb-box">
+    <div class="lb-head"><span id="lb-title" class="mono-sub"></span><button class="quiet-link" data-close="lightbox">Esc</button></div>
+    <div id="lb-media" class="lb-media"></div>
   </div>
 </div>
 
