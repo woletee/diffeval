@@ -53,10 +53,15 @@ async function pollVideo({ job, api_key, cost_per_image }) {
     const uri = op.response?.generateVideoResponse?.generatedSamples?.[0]?.video?.uri
       || op.response?.predictions?.[0]?.videoUri;
     if (!uri) throw new Error("Google Veo completed without a video URI");
-    const vidRes = await fetch(uri, { headers: { "x-goog-api-key": api_key } });
-    if (!vidRes.ok) return { status: "done", video_url: uri, cost_usd: cost };
-    const b64 = Buffer.from(await vidRes.arrayBuffer()).toString("base64");
-    return { status: "done", video_url: `data:video/mp4;base64,${b64}`, cost_usd: cost };
+    const signedUrl = uri.includes("key=") ? uri : `${uri}${uri.includes("?") ? "&" : "?"}key=${encodeURIComponent(api_key)}`;
+    const vidRes = await fetch(signedUrl);
+    if (vidRes.ok) {
+      const buf = Buffer.from(await vidRes.arrayBuffer());
+      if (buf.byteLength < 2_800_000) {
+        return { status: "done", video_url: `data:video/mp4;base64,${buf.toString("base64")}`, cost_usd: cost };
+      }
+    }
+    return { status: "done", video_url: signedUrl, cost_usd: cost };
   }
   if (job.backend === "fal") {
     const st = await fetchJson(job.status_url, { headers: { Authorization: `Key ${api_key}` } });
@@ -65,7 +70,7 @@ async function pollVideo({ job, api_key, cost_per_image }) {
       return { status: "running", job };
     }
     const out = await fetchJson(job.response_url, { headers: { Authorization: `Key ${api_key}` } });
-    const url = out.video?.url || out.videos?.[0]?.url || out.output?.url;
+    const url = out.video?.url || out.data?.video?.url || out.videos?.[0]?.url || out.output?.url;
     if (!url) throw new Error("fal completed without a video URL");
     return { status: "done", video_url: url, cost_usd: cost };
   }

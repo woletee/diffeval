@@ -4,7 +4,7 @@
       { id: "openai-gpt-image-1", label: "GPT Image 1", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1", env: ["OPENAI_API_KEY"], cost: 0.04 },
       { id: "openai-gpt-image-1-5", label: "GPT Image 1.5", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1.5", env: ["OPENAI_API_KEY"], cost: 0.042 },
       { id: "google-imagen-4", label: "Imagen 4", provider: "Google", backend: "google", pipeline: "imagen-4.0-generate-001", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.04 },
-      { id: "google-gemini-image", label: "Gemini 2.5 Image", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image-preview", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
+      { id: "google-gemini-image", label: "Gemini 2.5 Image", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
       { id: "bfl-flux-1-1-pro", label: "FLUX 1.1 Pro", provider: "BFL", backend: "bfl", pipeline: "flux-pro-1.1", env: ["BFL_API_KEY"], cost: 0.04 },
       { id: "bfl-flux-ultra", label: "FLUX Ultra", provider: "BFL", backend: "bfl", pipeline: "flux-pro-1.1-ultra", env: ["BFL_API_KEY"], cost: 0.06 },
       { id: "ideogram-v3", label: "Ideogram v3", provider: "Ideogram", backend: "ideogram", pipeline: "V_3", env: ["IDEOGRAM_API_KEY"], cost: 0.06 },
@@ -18,7 +18,7 @@
       { id: "bfl-kontext-pro", label: "FLUX Kontext Pro", provider: "BFL", backend: "bfl", pipeline: "flux-kontext-pro", env: ["BFL_API_KEY"], cost: 0.04 },
       { id: "bfl-kontext-max", label: "FLUX Kontext Max", provider: "BFL", backend: "bfl", pipeline: "flux-kontext-max", env: ["BFL_API_KEY"], cost: 0.08 },
       { id: "openai-gpt-edit", label: "GPT Image Edit", provider: "OpenAI", backend: "openai", pipeline: "gpt-image-1", env: ["OPENAI_API_KEY"], cost: 0.042 },
-      { id: "google-gemini-edit", label: "Gemini 2.5 Edit", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image-preview", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
+      { id: "google-gemini-edit", label: "Gemini 2.5 Edit", provider: "Google", backend: "google", pipeline: "gemini-2.5-flash-image", env: ["GEMINI_API_KEY", "GOOGLE_API_KEY"], cost: 0.039 },
       { id: "fal-kontext", label: "fal Kontext", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/flux-pro/kontext", env: ["FAL_KEY"], cost: 0.04 },
       { id: "fal-qwen-edit", label: "Qwen-Image-Edit", provider: "fal.ai", backend: "fal", pipeline: "fal-ai/qwen-image-edit", env: ["FAL_KEY"], cost: 0.03 },
       { id: "replicate-kontext", label: "Replicate Kontext", provider: "Replicate", backend: "replicate", pipeline: "black-forest-labs/flux-kontext-pro", env: ["REPLICATE_API_TOKEN"], cost: 0.04 },
@@ -297,6 +297,11 @@
     const prompts = overridePrompts || parsePrompts();
     if (!prompts.length) return toast("Enter a prompt first");
     if (!S.selectedTargets.length) return toast("Pick at least one model");
+    const missingEnv = S.selectedTargets.filter((t) => t.backend !== "demo" && !keyForEnv(envForBackend(t.backend)));
+    if (missingEnv.length) {
+      openKeysModal();
+      return toast(`Add ${envForBackend(missingEnv[0].backend)[0]} for ${missingEnv[0].label}`);
+    }
     if (S.mode === "edit" && !S.editSourceDataUrl) setEditSource(makeSampleSourceImage());
     const seeds = parseSeeds();
     const [width, height] = $("run-res").value.split("x").map(Number);
@@ -466,6 +471,8 @@
     });
   }
 
+  function mError(m) { return m && m.status === "error"; }
+
   function renderCanvasAndInspector() {
     const sess = activeSession();
     const isShared = Boolean(S.sharedSession && sess?.id === S.sharedSession.id && !S.sessions.some((x) => x.id === sess.id));
@@ -498,8 +505,8 @@
       const cards = sess.models.map((m) => {
         const sp = m.samples[`${pr.id}|${seed}`];
         const isSel = S.selectedOutput?.modelId === m.id && S.selectedOutput?.promptId === pr.id;
-        let media = `<div class="out-placeholder">${m.status === "error" ? esc((m.error || "error").slice(0, 64)) : "Running…"}</div>`;
-        if (sp?.url) media = sp.isVideo ? `<video src="${sp.url}" poster="${sp.poster || ""}" muted playsinline loop></video>` : `<img src="${sp.url}" alt="${esc(m.label)}">`;
+        let media = `<div class="out-placeholder">${m.status === "error" ? esc(m.error || "Generation failed") : "Running…"}</div>`;
+        if (sp?.url) media = sp.isVideo ? `<video src="${sp.url}" poster="${sp.poster || ""}" autoplay muted playsinline loop></video>` : `<img src="${sp.url}" alt="${esc(m.label)}">`;
         const stat = [sp?.vlm ? `${sp.vlm.overall.toFixed(2)}` : null, sp?.latency_s != null ? `${sp.latency_s.toFixed(1)}s` : null, sp?.cost_usd ? `$${sp.cost_usd.toFixed(2)}` : null].filter(Boolean).join(" · ");
         return `<div class="out-card ${isSel ? "selected" : ""}" data-sel-m="${esc(m.id)}" data-sel-p="${esc(pr.id)}">
           <div class="out-media">${media}</div>
@@ -546,7 +553,10 @@
     const sel = S.selectedOutput;
     const sm = sel ? sess.models.find((m) => m.id === sel.modelId) : null;
     const sp = sm ? sm.samples[`${sel.promptId}|${sel.seed}`] : null;
-    if (sm && sp) {
+    if (sm && mError(sm) && !sp) {
+      $("insp-sel-tag").textContent = sm.label;
+      $("insp-selection").innerHTML = `<div class="insp-kv"><span>status</span><span style="color:var(--err)">error</span></div><div class="mono-sub" style="color:var(--err);white-space:pre-wrap;word-break:break-word">${esc(sm.error || "Unknown error")}</div>`;
+    } else if (sm && sp) {
       $("insp-sel-tag").textContent = sm.label;
       const crit = sp.vlm ? `<div class="insp-kv"><span>vlm_judge</span><span>${sp.vlm.overall.toFixed(3)}</span></div>` +
         Object.entries(sp.vlm.criteria || {}).map(([k, v]) => `<div class="insp-kv"><span>${esc(k)}</span><span>${v == null ? "n/a" : v.toFixed(2)}</span></div>`).join("") +
@@ -809,7 +819,14 @@
     $("btn-save-keys").onclick = () => {
       $("keys-form").querySelectorAll("[data-key-var]").forEach((i) => { if (i.value.trim()) S.keys[i.dataset.keyVar] = i.value.trim(); });
       localStorage.setItem(LS_KEYS, JSON.stringify(S.keys));
-      updateKeyIndicator(); renderPopoverList(); $("keys-modal").classList.add("hidden"); toast("Keys saved");
+      updateKeyIndicator();
+      const ready = (PRESETS[S.mode] || []).filter((p) => p.env.length && keyForEnv(p.env));
+      if (ready.length && S.selectedTargets.every((t) => t.backend === "demo")) {
+        S.selectedTargets = ready.slice(0, 3).map((p) => ({ ...p, config: { pipeline: p.pipeline } }));
+      }
+      renderModelTrigger(); renderPopoverList(); updateCost();
+      $("keys-modal").classList.add("hidden");
+      toast(ready.length ? `Keys saved · switched to ${S.selectedTargets.map((t) => t.label).join(", ")}` : "Keys saved");
     };
     $("btn-clear-keys").onclick = () => { S.keys = {}; localStorage.removeItem(LS_KEYS); updateKeyIndicator(); renderPopoverList(); openKeysModal(); toast("Cleared"); };
     $("btn-clear-sessions").onclick = () => { S.sessions = []; S.activeSessionId = null; saveSessions(); renderAll(); };

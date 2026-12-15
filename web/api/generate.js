@@ -60,11 +60,13 @@ async function callProvider({ backend, model, prompt, negative_prompt, width = 1
     const body = { model: m, prompt, n: 1, size: openaiSize(width, height) };
     if (quality) body.quality = quality;
     if (m.toLowerCase().includes("dall-e")) body.response_format = "b64_json";
+    else { body.output_format = "jpeg"; body.output_compression = 88; }
     const data = await fetchJson("https://api.openai.com/v1/images/generations", {
       method: "POST", headers: { Authorization: `Bearer ${api_key}`, "Content-Type": "application/json" }, body: JSON.stringify(body),
     });
     const item = data.data?.[0] || {};
-    return item.b64_json ? `data:image/png;base64,${item.b64_json}` : await urlToDataUrl(item.url);
+    const mime = m.toLowerCase().includes("dall-e") ? "image/png" : "image/jpeg";
+    return item.b64_json ? `data:${mime};base64,${item.b64_json}` : await urlToDataUrl(item.url);
   }
   if (backend === "google") {
     const m = model || "imagen-4.0-generate-001";
@@ -78,7 +80,7 @@ async function callProvider({ backend, model, prompt, negative_prompt, width = 1
       return `data:image/png;base64,${b64}`;
     }
     const data = await fetchJson(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
-      method: "POST", headers, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["IMAGE"] } }),
+      method: "POST", headers, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["TEXT", "IMAGE"] } }),
     });
     for (const c of data.candidates || []) {
       for (const p of c.content?.parts || []) {

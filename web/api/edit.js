@@ -54,11 +54,11 @@ async function callEdit({ backend, model, prompt, input_image_data_url, width = 
     return item.b64_json ? `data:image/png;base64,${item.b64_json}` : await urlToDataUrl(item.url);
   }
   if (backend === "google") {
-    const m = model || "gemini-2.5-flash-image-preview";
+    const m = model || "gemini-2.5-flash-image";
     const data = await fetchJson(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
       method: "POST",
       headers: { "x-goog-api-key": api_key, "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: mime, data: b64 } }] }], generationConfig: { responseModalities: ["IMAGE"] } }),
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: mime, data: b64 } }] }], generationConfig: { responseModalities: ["TEXT", "IMAGE"] } }),
     });
     for (const c of data.candidates || []) {
       for (const p of c.content?.parts || []) {
