@@ -16,11 +16,41 @@
 
   const SUITES = [
     {
-      name: "product-brand-kit",
+      name: "typography",
       prompts: [
-        { id: "hero_shoe", prompt: "Studio product photo of a matte obsidian running shoe on wet basalt stone, crisp cyan rim light, 85mm editorial" },
-        { id: "poster_text", prompt: "Minimalist Swiss typographic poster reading 'DIFFEVAL STUDIO' in bold black grotesk on warm archival paper" },
-        { id: "ceramic_mug", prompt: "Overhead flat-lay of a speckled stoneware espresso cup next to roasted coffee beans on linen, soft morning window shadows" },
+        { id: "swiss_poster", prompt: "Minimalist Swiss typographic exhibition poster reading 'DIFFEVAL STUDIO 2026' in bold black Helvetica on warm archival cream paper with a single vermilion geometric circle" },
+        { id: "neon_ramen", prompt: "Rainy Tokyo alleyway at night with a glowing red and cyan neon sign clearly reading 'OPEN 24H RAMEN' above a wooden doorway, wet asphalt reflections, 35mm film" },
+        { id: "book_cover", prompt: "Hardcover art book cover design titled 'LIGHT & LATENTS' with subtitle 'A FIELD GUIDE TO VISUAL AI' in gold foil serif lettering embossed on deep navy linen cloth" },
+      ],
+    },
+    {
+      name: "ecommerce",
+      prompts: [
+        { id: "running_shoe", prompt: "Commercial studio product photo of a matte obsidian knit running shoe resting on wet dark basalt stone, subtle electric cyan rim light, 85mm lens" },
+        { id: "glass_perfume", prompt: "Luxury minimalist amber glass perfume bottle with a brushed brass cap standing on travertine marble, crisp caustic light refraction and warm shadow" },
+        { id: "espresso_cup", prompt: "Overhead flat-lay product photography of a speckled stoneware espresso cup with rich crema beside roasted coffee beans on oatmeal linen, soft window light" },
+      ],
+    },
+    {
+      name: "ui_design",
+      prompts: [
+        { id: "saas_hero", prompt: "Sleek dark-mode developer tool hero visual showing translucent layered glass cards floating over an obsidian grid with indigo and cyan volumetric light accents" },
+        { id: "app_icon", prompt: "Tactile macOS-style squircle app icon of a minimalist obsidian and titanium optical lens with iridescent sapphire reflection, centered on pure dark studio backdrop" },
+        { id: "isometric_cloud", prompt: "Clean isometric 3D technical illustration of a modular distributed compute cluster connected by glowing optical fiber pipes on a matte slate canvas" },
+      ],
+    },
+    {
+      name: "brand_logos",
+      prompts: [
+        { id: "geometric_monogram", prompt: "Minimalist monochrome geometric monogram logo combining the letters D and E inside a clean rounded square, crisp black vector lines on pure white" },
+        { id: "wordmark_clean", prompt: "Ultra-clean minimalist wordmark logo reading 'ORBITAL' in wide-tracked geometric sans-serif typography with a small orbital ring above the I, black on white" },
+      ],
+    },
+    {
+      name: "photorealism",
+      prompts: [
+        { id: "potter_hands", prompt: "Close-up natural-light documentary photograph of an artisan potter's clay-covered hands shaping a stoneware bowl on a spinning wheel, shallow depth of field, 50mm" },
+        { id: "brutalist_water", prompt: "Architectural photograph of a serene brutalist concrete pavilion reflected in a still infinity pool surrounded by misty pine trees at dawn, tilt-shift lens" },
       ],
     },
     {
@@ -30,13 +60,6 @@
         { id: "blue_sphere", prompt: "a blue sphere" },
         { id: "green_triangle", prompt: "a green triangle" },
         { id: "yellow_star", prompt: "a yellow star" },
-      ],
-    },
-    {
-      name: "text-stress-test",
-      prompts: [
-        { id: "neon_cafe", prompt: "Rainy Tokyo alley at night with a glowing neon sign clearly reading 'OPEN 24H RAMEN', cinematic 35mm film" },
-        { id: "book_cover", prompt: "Hardcover book cover design titled 'LIGHT & LATENTS' by Studio Diff, gold foil serif lettering on deep navy cloth" },
       ],
     },
   ];
@@ -564,7 +587,7 @@
     $("suite-select").innerHTML = SUITES.map((s) => `<option value="${esc(s.name)}">${esc(s.name)} (${s.prompts.length} prompts)</option>`).join("");
     S.selectedTargets = PRESETS.filter((p) => p.id === "demo-a" || p.id === "demo-b").map((p) => ({ ...p, config: { pipeline: p.pipeline } }));
     renderFleet();
-    loadSuiteIntoComposer("product-brand-kit");
+    loadSuiteIntoComposer("typography");
     renderSessionsList();
 
     document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => setView(t.dataset.view)));

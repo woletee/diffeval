@@ -1,0 +1,27 @@
+name: brand_logos
+description: Minimalist logo marks, emblems, and brand identity evaluation pack.
+seeds: [0]
+width: 1024
+height: 1024
+metrics: [vlm_judge, clip_score]
+prompts:
+  - id: geometric_monogram
+    prompt: Minimalist monochrome geometric monogram logo combining the letters D and E inside a clean rounded square, crisp black vector lines centered on pure white background
+    meta:
+      brand_brief: Scalable vector-clean mark, balanced stroke weights, zero extraneous gradients.
+  - id: coffee_roaster
+    prompt: Vintage-modern circular badge emblem logo for a craft coffee roaster featuring a minimal mountain ridge and rising steam line art, deep forest green ink on off-white paper
+    meta:
+      brand_brief: Crisp print-ready emblem symmetry with clean linework.
+  - id: fintech_mark
+    prompt: Clean abstract symbol mark for a modern financial infrastructure startup made of three interlocking translucent cobalt ribbons, flat vector style on white background
+    meta:
+      brand_brief: Simple memorable silhouette with harmonious geometry.
+  - id: game_studio_crest
+    prompt: Bold minimalist geometric owl emblem logo for an indie game studio, sharp negative-space beak and wings, stark ivory symbol on matte jet-black background
+    meta:
+      brand_brief: Instant visual readability at small icon sizes, strong negative space.
+  - id: wordmark_clean
+    prompt: Ultra-clean minimalist wordmark logo reading 'ORBITAL' in custom wide-tracked geometric sans-serif typography with a small orbital ring accent above the I, black on pure white
+    meta:
+      brand_brief: Exact spelling of ORBITAL, even kerning, crisp clean edges.

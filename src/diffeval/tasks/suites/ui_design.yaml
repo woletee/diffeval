@@ -1,0 +1,27 @@
+name: ui_design
+description: Developer, SaaS hero art, app icon, and product marketing visual pack.
+seeds: [0]
+width: 1024
+height: 1024
+metrics: [vlm_judge, clip_score]
+prompts:
+  - id: saas_hero
+    prompt: Sleek dark-mode developer tool hero visual showing translucent layered glass cards floating over a subtle obsidian grid with indigo and cyan volumetric light accents, ultra-clean Linear style
+    meta:
+      brand_brief: Modern developer-tools aesthetic, crisp geometry, zero gibberish text.
+  - id: app_icon_camera
+    prompt: Tactile macOS-style squircle app icon of a minimalist obsidian and titanium optical lens with a subtle iridescent sapphire reflection, centered on a pure dark studio background
+    meta:
+      brand_brief: Crisp icon silhouette, balanced padding, high-craft skeuomorphic glass depth.
+  - id: isometric_cloud
+    prompt: Clean isometric 3D technical illustration of a modular distributed compute cluster connected by glowing optical fiber pipes on a matte slate canvas, crisp studio lighting
+    meta:
+      brand_brief: Clear architectural hierarchy suitable for an engineering blog hero image.
+  - id: editorial_diagram
+    prompt: Minimalist flat geometric editorial illustration representing parallel AI pipelines converging into a single prism emitting a clean spectrum beam, deep midnight background
+    meta:
+      brand_brief: Crisp vector-like shapes, balanced negative space, no text artifacts.
+  - id: onboarding_scene
+    prompt: Warm contemporary editorial vector illustration of a designer reviewing an infinite canvas of color swatches and photographs at a sunlit desk, restrained terracotta and slate palette
+    meta:
+      brand_brief: Cohesive modern SaaS onboarding art style with clean proportions.

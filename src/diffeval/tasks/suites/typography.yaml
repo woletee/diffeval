@@ -1,0 +1,27 @@
+name: typography
+description: Real-world text rendering, spelling, kerning, and layout stress test.
+seeds: [0]
+width: 1024
+height: 1024
+metrics: [vlm_judge, clip_score]
+prompts:
+  - id: swiss_poster
+    prompt: Minimalist Swiss typographic exhibition poster reading 'DIFFEVAL STUDIO 2026' in bold black Helvetica on warm archival cream paper with a single vermilion geometric circle
+    meta:
+      brand_brief: Crisp spelling, clean Swiss grid alignment, zero garbled glyphs.
+  - id: neon_ramen
+    prompt: Rainy Tokyo alleyway at night with a glowing red and cyan neon sign clearly reading 'OPEN 24H RAMEN' above a wooden doorway, wet asphalt reflections, 35mm film photography
+    meta:
+      brand_brief: Exact spelling of OPEN 24H RAMEN, believable neon bloom and reflections.
+  - id: book_cover
+    prompt: Hardcover art book cover design titled 'LIGHT & LATENTS' with subtitle 'A FIELD GUIDE TO VISUAL AI' in gold foil serif lettering embossed on deep navy linen cloth
+    meta:
+      brand_brief: Both title and subtitle must be spelled accurately and centered cleanly.
+  - id: coffee_bag
+    prompt: Studio product shot of a matte kraft specialty coffee bag with a clean white minimalist label reading 'ETHIOPIA YIRGACHEFFE · WASHED · 250G' on a limestone surface
+    meta:
+      brand_brief: Legible small packaging typography with zero spelling drift.
+  - id: street_cafe
+    prompt: Sunlit Parisian corner bistro storefront with painted gold lettering on the awning reading 'CAFE LUMIERE' and a chalkboard menu reading 'ESPRESSO 3€'
+    meta:
+      brand_brief: Natural perspective lettering on awning and chalkboard without distortion.

@@ -37,6 +37,7 @@ video = []
 
 [project.scripts]
 diffeval = "diffeval.cli.main:main"
+diffeval-mcp = "diffeval.cli.command_mcp:command_mcp"
 diffeval-check-cmmd = "diffeval.bench.cmmd_check:main"
 diffeval-coco30k = "diffeval.bench.coco30k_cli:main"
 diffeval-geneval2 = "diffeval.bench.geneval2_cli:main"

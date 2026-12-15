@@ -1,0 +1,27 @@
+name: ecommerce
+description: Commercial studio product photography and lighting consistency pack.
+seeds: [0]
+width: 1024
+height: 1024
+metrics: [vlm_judge, clip_score]
+prompts:
+  - id: running_shoe
+    prompt: Commercial studio product photo of a matte obsidian knit running shoe resting on wet dark basalt stone, subtle electric cyan rim light, razor-sharp tread detail, 85mm lens
+    meta:
+      brand_brief: Editorial footwear campaign quality, realistic materials, clean studio lighting.
+  - id: glass_perfume
+    prompt: Luxury minimalist amber glass perfume bottle with a brushed brass cap standing on travertine marble, crisp caustic light refraction and warm afternoon shadow
+    meta:
+      brand_brief: Physically plausible glass refraction and high-end luxury aesthetic.
+  - id: espresso_cup
+    prompt: Overhead flat-lay product photography of a speckled stoneware espresso cup with rich crema beside roasted coffee beans on natural oatmeal linen, soft window light
+    meta:
+      brand_brief: Natural tactile ceramics, appetizing crema, authentic editorial color grading.
+  - id: studio_headphones
+    prompt: Sleek matte silver anodized aluminum over-ear wireless headphones floating at a three-quarter angle against a seamless warm charcoal studio backdrop, soft rim reflections
+    meta:
+      brand_brief: Industrial design precision, symmetrical earcups, realistic brushed metal.
+  - id: skincare_dropper
+    prompt: Frosted sage-green glass serum dropper bottle surrounded by dewy eucalyptus leaves on pale wet slate, soft diffused daylight, clean botanical skincare aesthetic
+    meta:
+      brand_brief: Clean direct-to-consumer skincare photography with natural water droplets.

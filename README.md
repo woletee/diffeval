@@ -3,50 +3,188 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://diffeval.vercel.app/assets/logo-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://diffeval.vercel.app/assets/logo-light.svg">
-  <img alt="diffeval" src="https://diffeval.vercel.app/assets/logo-light.svg" width="240">
+  <img alt="diffeval" src="https://diffeval.vercel.app/assets/logo-light.svg" width="220">
 </picture>
 
-# diffeval: A Framework for Diffusion Model Evaluation
+# diffeval — Visual Eval Studio, Blind Arena & MCP Server for Image AI
 
-A fixed prompt and seed suite, scored the same way on every model.
+**Run one prompt suite across GPT Image, Imagen 4, FLUX, Ideogram, Recraft, fal.ai, Replicate, ComfyUI & local Diffusers in parallel — score honestly, vote blindly, export shareable PNG cards, and plug directly into your coding agent.**
 
-**Studio: [diffeval-studio.vercel.app](https://diffeval-studio.vercel.app)** · **Website: [diffeval.vercel.app](https://diffeval.vercel.app)** · **Leaderboard: [Hugging Face Space](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)**
+*Zero markup. BYO API keys. Light core (`pyyaml`, `pillow`, `numpy`).*
 
-[![Studio](https://img.shields.io/badge/Studio-diffeval--studio.vercel.app-6366f1?style=flat&colorA=000000&colorB=6366f1)](https://diffeval-studio.vercel.app)
-[![Leaderboard](https://img.shields.io/badge/🤗%20Leaderboard-Liyew%2Fdiffeval--leaderboard-000000?style=flat&colorA=000000&colorB=000000)](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)
-[![Website](https://img.shields.io/badge/website-diffeval.vercel.app-000000?style=flat&colorA=000000&colorB=000000)](https://diffeval.vercel.app)
-[![CI](https://img.shields.io/github/actions/workflow/status/woletee/diffeval/ci.yml?style=flat&label=CI&colorA=000000&colorB=000000)](https://github.com/woletee/diffeval/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.10%2B-000000?style=flat&colorA=000000&colorB=000000)](https://github.com/woletee/diffeval/blob/main/pyproject.toml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-000000?style=flat&colorA=000000&colorB=000000)](https://github.com/woletee/diffeval/blob/main/LICENSE)
+[![Try Studio Live](https://img.shields.io/badge/Try%20Live-diffeval--studio.vercel.app-6366f1?style=flat&colorA=090b10&colorB=6366f1)](https://diffeval-studio.vercel.app)
+[![MCP Server](https://img.shields.io/badge/MCP-diffeval%20mcp-22c55e?style=flat&colorA=090b10&colorB=16a34a)](docs/MCP.md)
+[![Leaderboard](https://img.shields.io/badge/🤗%20Leaderboard-GenEval%202%20%26%20I2I-000000?style=flat&colorA=090b10&colorB=334155)](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)
+[![CI](https://img.shields.io/github/actions/workflow/status/woletee/diffeval/ci.yml?style=flat&label=CI&colorA=090b10&colorB=334155)](https://github.com/woletee/diffeval/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-334155?style=flat&colorA=090b10&colorB=334155)](https://github.com/woletee/diffeval/blob/main/pyproject.toml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-334155?style=flat&colorA=090b10&colorB=334155)](https://github.com/woletee/diffeval/blob/main/LICENSE)
 
 <p>
-  <a href="https://huggingface.co/spaces/Liyew/diffeval-leaderboard">Leaderboard</a>
+  <a href="https://diffeval-studio.vercel.app"><strong>Launch Web Studio</strong></a>
   ·
-  <a href="https://diffeval.vercel.app">Website</a>
+  <a href="#mcp-server-for-coding-agents">MCP &amp; Agent Skill</a>
   ·
   <a href="#quickstart">Quickstart</a>
   ·
-  <a href="#metrics">Metrics</a>
+  <a href="#prompt-packs">Prompt Packs</a>
   ·
-  <a href="#suites">Suites</a>
+  <a href="#backends-byo-api-keys-zero-markup">Backends</a>
   ·
-  <a href="docs/BENCHMARKS.md">Benchmarks</a>
-  ·
-  <a href="docs/DESIGN.md">Design</a>
+  <a href="#verified-research-parity">Research Benchmarks</a>
 </p>
+
+<a href="https://diffeval-studio.vercel.app">
+  <img src="docs/assets/studio-hero.svg" alt="diffeval studio parallel visual comparison, VLM Judge scores, Blind Arena, and MCP server" width="100%">
+</a>
 
 </div>
 
-diffeval is an evaluation harness for text-to-image diffusion models, in the spirit of [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness). A suite fixes the prompts, seeds and resolution; a backend generates the images; every metric scores each seed; the runner reports mean ± std.
+---
 
-- **Pluggable.** Suites, metrics and backends register by name.
-- **Light.** The base install is PyYAML, Pillow and NumPy. Torch and friends are optional extras.
-- **Honest.** A metric that can't run is marked `skipped` with the reason, never silently dropped.
-- **Traceable.** `results.json` records the suite, model settings, package versions and each metric's protocol.
+## Why diffeval?
 
-## Results
+Every time OpenAI, Google, Black Forest Labs, or Ideogram drops a new image model — or your coding agent needs a hero image, icon, or poster — you shouldn't guess blindly from one generation or pay API markups.
 
-`cmmd` reproduces the [cmmd-pytorch](https://github.com/sayakpaul/cmmd-pytorch) reference value (7.696) exactly. `geneval2` matches the official [GenEval 2](https://github.com/facebookresearch/GenEval2) `evaluation.py` exactly (`0.00e+00` max difference across 367 questions on 100 prompts; Soft-TIFA GM `20.4300` vs `20.4300` on NVIDIA L40S).
+- **Local & Web Control Panel (`diffeval ui` / [diffeval-studio.vercel.app](https://diffeval-studio.vercel.app)):** Fire one prompt suite or brand brief across 6 cloud models + local ComfyUI/Diffusers LoRAs simultaneously, watch images stream in with latency & cost/image, vote in a **Blind A/B Arena (Elo)**, and download a shareable **PNG comparison card**.
+- **Coding-Agent MCP Server (`diffeval mcp`) + [Agent Skill](skills/diffeval/SKILL.md):** Give **Claude Code, Cursor, Codex, and Antigravity** `generate_and_pick`, `compare_models`, and `visual_eval` so agents generate across multiple models, QA text/style with a VLM judge, and pick the verified winner.
+- **Honest, Traceable Research Core:** Bit-exact `cmmd` and `geneval2` parity, reproducible `results.json` with telemetry (`mean_latency_s`, `p95_latency_s`, `cost_per_image_usd`), and metrics that honestly report `skipped` with exact reasons instead of failing silently.
+
+---
+
+## Quickstart
+
+### 1. Try in Browser (Zero Install)
+Open **[diffeval-studio.vercel.app](https://diffeval-studio.vercel.app)** — test the Zero-Key Demo instantly, or add your own API keys (stored only in your browser `localStorage`, zero markup).
+
+### 2. Run Locally (1 Command)
+```bash
+# Zero-install launch with uvx
+uvx --from git+https://github.com/woletee/diffeval.git diffeval ui
+
+# Or install locally
+pip install git+https://github.com/woletee/diffeval.git
+diffeval ui
+```
+
+### 3. Parallel CLI Compare + Shareable PNG Card
+```bash
+# Compare GPT Image, Imagen 4, FLUX 1.1 Pro & Ideogram on the Typography pack
+diffeval compare --suite typography \
+  --models openai:gpt-image-1,google:imagen-4.0-generate-001,bfl:flux-pro-1.1,ideogram:V_3 \
+  --metrics vlm_judge --card
+
+# CPU smoke test (no downloads, no API keys)
+diffeval compare --suite core --models dummy:a,dummy:b --card
+```
+
+---
+
+## MCP Server for Coding Agents
+
+Give **Claude Code, Cursor, Codex, and Antigravity** multi-model visual generation and automated visual QA via `diffeval mcp` (zero extra dependencies, pure stdio JSON-RPC).
+
+### Claude Code
+```bash
+claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.git diffeval mcp
+```
+
+### Cursor / Antigravity / Codex (`mcp.json`)
+```json
+{
+  "mcpServers": {
+    "diffeval": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/woletee/diffeval.git", "diffeval", "mcp"]
+    }
+  }
+}
+```
+
+| MCP Tool | What Your Agent Can Do |
+| :--- | :--- |
+| `generate_and_pick` | Fires one prompt across 2–4+ models in parallel, scores every output with `vlm_judge` (adherence, text rendering, style/brand brief), returns the winning `image_path` + side-by-side `card.png`. |
+| `visual_eval` | Audits any local image, icon, or UI screenshot against a prompt or design spec and returns normalized rubric scores + rationale. |
+| `compare_models` | Benchmarks a bundled prompt pack (`typography`, `ecommerce`, `ui_design`, `brand_logos`, `photorealism`) or custom prompts across models in parallel. |
+| `list_models` | Discovers available backends, curated presets with estimated $/img, configured BYO keys, metrics, and suites. |
+
+Includes a drop-in Agent Skill at **[`skills/diffeval/SKILL.md`](skills/diffeval/SKILL.md)** and full setup docs in **[`docs/MCP.md`](docs/MCP.md)**.
+
+---
+
+## Prompt Packs
+
+Shipped out of the box (PRs for new real-world packs welcome!):
+
+| Suite | Focus | Try It |
+| :--- | :--- | :--- |
+| `typography` | Spelling, kerning, neon signs, posters, packaging text | `diffeval compare --suite typography --models ... --card` |
+| `ecommerce` | Commercial studio product photography & materials | `diffeval compare --suite ecommerce --models ... --card` |
+| `ui_design` | Dark-mode SaaS hero visuals, app icons, isometric diagrams | `diffeval compare --suite ui_design --models ... --card` |
+| `brand_logos` | Minimalist vector monograms, emblems, wordmarks | `diffeval compare --suite brand_logos --models ... --card` |
+| `photorealism` | Hands, natural skin texture, reflections, documentary light | `diffeval compare --suite photorealism --models ... --card` |
+| `core` | Four synthetic prompts for instant CPU smoke tests | `diffeval run --backend dummy --suite core` |
+
+Custom YAML suites work anywhere:
+```yaml
+name: brand-launch
+seeds: [0, 1]
+metrics: [vlm_judge, clip_score]
+prompts:
+  - {id: hero, prompt: Matte obsidian running shoe on wet basalt, cyan rim light}
+  - {id: poster, prompt: Minimalist Swiss poster reading 'LAUNCH 2026' on warm paper}
+```
+
+---
+
+## Backends (BYO API Keys, Zero Markup)
+
+| Backend | Models / Runtime | Env Var(s) |
+| :--- | :--- | :--- |
+| `openai` | GPT Image (`gpt-image-1`, `gpt-image-1.5`), DALL-E 3 | `OPENAI_API_KEY` |
+| `google` | Imagen 4 / 3 (`:predict`), Gemini Image (`:generateContent`) | `GEMINI_API_KEY` / `GOOGLE_API_KEY` |
+| `bfl` | Black Forest Labs FLUX (`flux-pro-1.1`, `flux-pro-1.1-ultra`, `flux-kontext-pro`) | `BFL_API_KEY` |
+| `ideogram` | Ideogram `V_3`, `V_2`, `V_2_TURBO` | `IDEOGRAM_API_KEY` |
+| `recraft` | Recraft `recraftv3`, `recraftv2` | `RECRAFT_API_KEY` |
+| `fal` | fal.ai hosted endpoints (`fal-ai/flux-pro/v1.1`, etc.) | `FAL_KEY` |
+| `replicate` | Replicate models & version hashes (`black-forest-labs/flux-1.1-pro`) | `REPLICATE_API_TOKEN` |
+| `comfyui` | Local ComfyUI workflow server (`--workflow` JSON or built-in txt2img + LoRA) | `COMFYUI_URL` (`http://127.0.0.1:8188`) |
+| `diffusers` / `img2img` | Local Hugging Face Diffusers text-to-image & image-to-image pipelines | Local GPU/CPU |
+| `folder` / `dummy` | Pre-generated image folders and deterministic CPU smoke test | Local |
+
+Every run tracks per-image **latency** and **estimated USD cost** (`--cost-per-image` override supported) inside `results.json` under `telemetry`.
+
+---
+
+## Metrics
+
+| Metric | Better | What it is |
+| :--- | :---: | :--- |
+| `vlm_judge` | ↑ | Configurable VLM-as-a-Judge rubric (`prompt_adherence`, `text_rendering`, `style_brand` + custom criteria/brand brief via OpenAI, Gemini, Anthropic, or OpenAI-compatible Vision API) |
+| `clip_score` | ↑ | CLIP ViT-B/32 prompt–image similarity (Hessel et al. 2021) |
+| `cmmd` | ↓ | CLIP-embedding MMD (Jayasumana et al. 2024); bit-exact parity with `cmmd-pytorch` |
+| `fid` | ↓ | clean-fid, Inception-v3 |
+| `kid` | ↓ | clean-fid, polynomial kernel |
+| `geneval2` | ↑ | [GenEval 2](https://github.com/facebookresearch/GenEval2) Soft-TIFA with Qwen3-VL-8B (`0.00e+00` max diff vs official) |
+| `clip_i` | ↑ | CLIP ViT-B/32 paired image-to-image cosine similarity |
+| `ssim` | ↑ | Wang et al. (2004) paired Structural Similarity Index |
+| `psnr` | ↑ | Paired Peak Signal-to-Noise Ratio (dB) |
+| `geneval` | ↑ | GenEval v1 placeholder (`skipped` with tag schema) |
+
+### Optional Extras
+
+| Extra | Installs |
+| :--- | :--- |
+| `diffusers` | local `diffusers` and `img2img` backends |
+| `metrics` | `clip_score`, `cmmd`, `fid`, `kid`, `clip_i` |
+| `geneval2` | `geneval2` Qwen3-VL-8B judge (~24 GB GPU) |
+| `benchmarks` | COCO-30k and GenEval 2 download tools |
+| `dev` | `pytest` |
+
+---
+
+## Verified Research Parity
+
+`cmmd` reproduces [cmmd-pytorch](https://github.com/sayakpaul/cmmd-pytorch) (`7.696`) exactly. `geneval2` matches the official [GenEval 2](https://github.com/facebookresearch/GenEval2) `evaluation.py` (`0.00e+00` max difference across 367 questions on 100 prompts; Soft-TIFA GM `20.4300` vs `20.4300` on NVIDIA L40S). Live leaderboard: **[Hugging Face Space](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)**.
 
 ### GenEval 2 (all 800 prompts, seed 0)
 
@@ -86,126 +224,9 @@ diffeval is an evaluation harness for text-to-image diffusion models, in the spi
 | SDXL-Base 1.0 | 30 | 1024 | 1,000 | 0.791 | 0.735 | 0.696 |
 | PixArt-α (XL-2-1024-MS) | 20 | 1024 | 1,000 | 0.772 | 1.086 | 1.140 |
 
-SD 1.5 matches the earlier T4 run (`0.774` / `0.615`) across GPUs. Small offsets from the published 30k table reflect the 1,000-caption subset, newer `diffusers` defaults, and SD 1.5's safety checker. Commands to reproduce: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+Reproduction commands: [docs/BENCHMARKS.md](docs/BENCHMARKS.md) · Architecture: [docs/DESIGN.md](docs/DESIGN.md).
 
-## Install
-
-```bash
-pip install diffeval                         # CLI only
-pip install "diffeval[diffusers,metrics]"    # generate and score
-```
-
-| Extra | For |
-| --- | --- |
-| `diffusers` | the `diffusers` backend |
-| `metrics` | `clip_score`, `cmmd`, `fid`, `kid` |
-| `geneval2` | the `geneval2` metric (Qwen3-VL-8B judge, ~24 GB GPU) |
-| `benchmarks` | downloading COCO-30k reference images |
-| `dev` | tests |
-
-Python 3.10+.
-
-## Quickstart
-
-```bash
-# Launch the local Studio Web Control Panel (parallel grid, Blind A/B Arena, PNG card export)
-diffeval ui
-
-# Compare big cloud models + local models in parallel from one prompt suite
-diffeval compare --suite core --models openai:gpt-image-1,google:imagen-4.0-generate-001,bfl:flux-pro-1.1 --metrics vlm_judge,clip_score --card
-
-# CPU smoke test, no downloads or API keys
-diffeval run --backend dummy --suite core
-
-# Single big-model API run (BYO API key, zero markup)
-diffeval run --backend openai --pipeline gpt-image-1 --suite core --metrics vlm_judge
-
-# Local Diffusers or local ComfyUI workflow
-diffeval run --pipeline stabilityai/sd-turbo --suite core --steps 1 --guidance 0
-diffeval run --backend comfyui --pipeline sdxl.safetensors --suite core
-
-# list suites, metrics and backends
-diffeval list tasks
-diffeval list metrics
-diffeval list backends
-```
-
-## Backends (BYO API Keys, Zero Markup)
-
-| Backend | Models / Runtime | Env Var(s) |
-| --- | --- | --- |
-| `openai` | GPT Image (`gpt-image-1`, `gpt-image-1.5`), DALL-E 3 | `OPENAI_API_KEY` |
-| `google` | Imagen 4 / 3 (`:predict`), Gemini Image (`:generateContent`) | `GEMINI_API_KEY` / `GOOGLE_API_KEY` |
-| `bfl` | Black Forest Labs FLUX (`flux-pro-1.1`, `flux-pro-1.1-ultra`, `flux-kontext-pro`) | `BFL_API_KEY` |
-| `ideogram` | Ideogram `V_3`, `V_2`, `V_2_TURBO` | `IDEOGRAM_API_KEY` |
-| `recraft` | Recraft `recraftv3`, `recraftv2` | `RECRAFT_API_KEY` |
-| `fal` | fal.ai hosted endpoints (`fal-ai/flux-pro/v1.1`, etc.) | `FAL_KEY` |
-| `replicate` | Replicate models & version hashes (`black-forest-labs/flux-1.1-pro`) | `REPLICATE_API_TOKEN` |
-| `comfyui` | Local ComfyUI workflow server (`--workflow` JSON or built-in txt2img) | `COMFYUI_URL` (default `http://127.0.0.1:8188`) |
-| `diffusers` / `img2img` | Local Hugging Face Diffusers text-to-image & image-to-image pipelines | Local GPU/CPU |
-| `folder` / `dummy` | Pre-generated image folders and CPU smoke test | Local |
-
-Every run tracks per-image **latency** and **estimated USD cost** (`--cost-per-image` override supported) inside `results.json` under `telemetry`.
-
-Each run writes `outputs/<timestamp>-<suite>-<backend>/` with the images, `results.json`, `report.md` and `report.html`. Add `--strict` to exit 2 unless every metric is `ok`. See `diffeval run --help` for all options.
-
-> [!NOTE]
-> `core` is a smoke suite with four synthetic prompts, not a benchmark.
-
-## Metrics
-
-| Metric | Better | What it is |
-| --- | :---: | --- |
-| `vlm_judge` | ↑ | Configurable VLM-as-a-Judge rubric (`prompt_adherence`, `text_rendering`, `style_brand` + custom criteria/brand brief via OpenAI, Gemini, Anthropic, or OpenAI-compatible Vision API) |
-| `clip_score` | ↑ | CLIP ViT-B/32 prompt–image similarity (Hessel et al. 2021) |
-| `cmmd` | ↓ | CLIP-embedding MMD (Jayasumana et al. 2024); matches cmmd-pytorch |
-| `fid` | ↓ | clean-fid, Inception-v3 |
-| `kid` | ↓ | clean-fid, polynomial kernel |
-| `geneval2` | ↑ | [GenEval 2](https://github.com/facebookresearch/GenEval2) Soft-TIFA with a Qwen3-VL-8B judge |
-| `clip_i` | ↑ | CLIP ViT-B/32 paired image-to-image cosine similarity |
-| `ssim` | ↑ | Wang et al. (2004) paired Structural Similarity Index |
-| `psnr` | ↑ | Paired Peak Signal-to-Noise Ratio (dB) |
-| `geneval` | ↑ | placeholder, always `skipped` |
-
-`cmmd`, `fid` and `kid` need reference images. For GenEval 2, build the prompt suite with `diffeval-geneval2 --out DIR` (the data is CC BY-NC 4.0 and downloaded, not shipped). Exact formulas are in [docs/DESIGN.md](docs/DESIGN.md).
-
-## Custom suites
-
-```yaml
-name: shapes
-seeds: [0, 1]
-metrics: [clip_score]
-prompts:
-  - {id: red_cube, prompt: a red cube}
-  - {id: blue_sphere, prompt: a blue sphere}
-```
-
-```bash
-diffeval run --pipeline stabilityai/sd-turbo --suite shapes.yaml
-```
-
-## Extending
-
-Add a module that registers into `TASKS`, `METRICS` or `BACKENDS` and import it from the package `__init__.py`:
-
-```python
-from diffeval.metrics.ok import ok
-from diffeval.registry.register import register
-from diffeval.registry.tables import METRICS
-
-@register(METRICS, "example")
-class Example:
-    name = "example"
-    description = "What the number means."
-    higher_is_better = True
-    requires_references = False
-    protocol = {"formula": "..."}
-
-    def compute(self, samples, context):
-        return ok(self.name, 0.0, self.higher_is_better, self.protocol)
-```
-
-Interfaces and the module tree are in [docs/DESIGN.md](docs/DESIGN.md).
+---
 
 ## Contributing
 
@@ -213,7 +234,7 @@ Interfaces and the module tree are in [docs/DESIGN.md](docs/DESIGN.md).
 pip install -e ".[dev]" && pytest
 ```
 
-Every `.py` file in `src/` and `tests/` is capped at 20 lines of code.
+Every `.py` file in `src/` and `tests/` is capped at 20 lines of code (verified by `tests/linecap/test_cap.py`).
 
 ## License
 

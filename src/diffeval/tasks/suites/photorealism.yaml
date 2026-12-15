@@ -1,0 +1,27 @@
+name: photorealism
+description: Human anatomy, natural lighting, texture fidelity, and cinematic realism pack.
+seeds: [0]
+width: 1024
+height: 1024
+metrics: [vlm_judge, clip_score]
+prompts:
+  - id: potter_hands
+    prompt: Close-up natural-light documentary photograph of an artisan potter's clay-covered hands carefully shaping a stoneware bowl on a spinning wheel, shallow depth of field, 50mm lens
+    meta:
+      brand_brief: Anatomically natural hands and fingers, authentic wet clay texture.
+  - id: golden_portrait
+    prompt: Candid editorial portrait of a weathered fisherman smiling warmly on a wooden harbor pier during golden hour, natural skin texture, wind-swept hair, Leica 50mm f/1.4 film look
+    meta:
+      brand_brief: Uncanny-free natural skin pores, authentic golden sunlight, zero plastic sheen.
+  - id: brutalist_water
+    prompt: Architectural photograph of a serene brutalist concrete pavilion reflected in a still infinity pool surrounded by misty pine trees at dawn, sharp geometry, tilt-shift lens
+    meta:
+      brand_brief: Accurate mirror reflection, realistic raw concrete grain, quiet atmosphere.
+  - id: street_rain
+    prompt: Cinematic candid street photo of a pedestrian holding a clear umbrella crossing a rain-slicked Seoul intersection at dusk, warm amber headlights and neon reflections on wet asphalt
+    meta:
+      brand_brief: Believable optical refraction through clear umbrella, authentic motion and wet reflections.
+  - id: macro_pastry
+    prompt: Macro editorial food photograph of a freshly baked flaky croissant split open on a dark stoneware plate with fine crumbs and melted butter glistening in morning side light
+    meta:
+      brand_brief: Realistic laminated dough layers and natural crumbs, crisp depth of field.
