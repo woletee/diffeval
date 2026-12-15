@@ -127,8 +127,7 @@ prompts:
 
 `cmmd` matches [cmmd-pytorch](https://github.com/sayakpaul/cmmd-pytorch) (`7.696`) bit-for-bit. `geneval2` matches the official [GenEval 2](https://github.com/facebookresearch/GenEval2) evaluator (`0.00e+00` max diff across 367 questions; Soft-TIFA GM `20.4300` vs `20.4300` on NVIDIA L40S). Live leaderboard: **[Hugging Face Space](https://huggingface.co/spaces/Liyew/diffeval-leaderboard)**.
 
-<details>
-<summary><strong>GenEval 2 (800 prompts, seed 0)</strong></summary>
+### GenEval 2 (800 prompts, seed 0)
 
 | Model | Steps | Size | `geneval2` (GM ↑) | AM | Object | Attribute | Count | Position | Verb |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -145,12 +144,7 @@ prompts:
 | PixArt-α (XL-2-1024-MS) | 20 | 1024 | 5.96 | 45.23 | 69.61 | 45.30 | 23.22 | 19.75 | 1.16 |
 | SD 1.5 | 50 | 512 | 5.17 | 38.13 | 58.47 | 35.66 | 20.66 | 14.87 | 2.97 |
 
-</details>
-
-<details>
-<summary><strong>MagicBrush-100 Image-to-Image &amp; COCO-30k CMMD</strong></summary>
-
-#### MagicBrush-100 (seed 0, 512×512, NVIDIA L40S)
+### MagicBrush-100 Image-to-Image (seed 0, 512×512, NVIDIA L40S)
 
 | Model | Steps | `clip_i` (↑) | `ssim` (↑) | `psnr` dB (↑) | `clip_score` (↑) |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -161,7 +155,7 @@ prompts:
 | SDXL-Turbo (img2img) | 2 | 0.7528 | 0.4607 | 15.28 | **0.6594** |
 | SDXL-Base 1.0 (img2img) | 30 | 0.6691 | 0.4473 | 15.47 | 0.5828 |
 
-#### COCO-30k captions (seed 2024, NVIDIA L40S, fp16)
+### COCO-30k Captions (seed 2024, NVIDIA L40S, fp16)
 
 | Model | Steps | Size | Captions | `clip_score` (↑) | `cmmd` (↓) | Published CMMD (30k) |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -170,8 +164,6 @@ prompts:
 | SDXL-Turbo | 1 | 512 | 30,000 | 0.792 | 0.715 | 0.548 |
 | SDXL-Base 1.0 | 30 | 1024 | 1,000 | 0.791 | 0.735 | 0.696 |
 | PixArt-α (XL-2-1024-MS) | 20 | 1024 | 1,000 | 0.772 | 1.086 | 1.140 |
-
-</details>
 
 ## Contributing
 
