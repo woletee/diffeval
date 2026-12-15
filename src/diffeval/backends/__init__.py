@@ -1,5 +1,6 @@
 """Import backends so they register."""
 
+import diffeval.backends.api_edit.backend
 import diffeval.backends.bfl.backend
 import diffeval.backends.comfyui.backend
 import diffeval.backends.diffusers.backend

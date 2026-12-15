@@ -10,6 +10,7 @@ _PACKS = (
     ("ui_design", "Developer, SaaS hero visuals, icons, and product illustrations."),
     ("brand_logos", "Minimalist vector marks, monograms, and brand identity emblems."),
     ("photorealism", "Natural lighting, anatomy, hands, and documentary realism."),
+    ("video_physics", "Temporal motion, fluid physics, and camera tracking video prompts."),
 )
 
 

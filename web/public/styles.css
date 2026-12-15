@@ -256,3 +256,22 @@ textarea { resize: vertical; font-family: var(--mono); font-size: 12px; line-hei
 .sidebar-footer a { color: var(--muted); text-decoration: none; }
 .sidebar-footer a:hover { color: var(--text); }
 .cli-code { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.55; color: #cbd5e1; }
+
+.sidebar-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.seg-lg .seg-btn { padding: 7px 14px; font-size: 13px; }
+.edit-source-box { display: flex; gap: 14px; align-items: center; background: var(--bg); border: 1px dashed var(--border-hi); border-radius: 10px; padding: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.edit-source-preview { width: 96px; height: 96px; border-radius: 8px; overflow: hidden; background: var(--card); display: grid; place-items: center; flex-shrink: 0; border: 1px solid var(--border); }
+.edit-source-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.edit-source-actions { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 200px; }
+.shared-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: rgba(99,102,241,0.14); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; }
+.video-sync-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--border-hi); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; position: sticky; top: 0; z-index: 20; }
+.vid-scrubber { flex: 1; min-width: 160px; accent-color: var(--accent); }
+.img-box video { width: 100%; height: 100%; object-fit: cover; display: block; background: #07080b; }
+.arena-media { background: #090b10; display: grid; place-items: center; min-height: 260px; }
+.arena-media img, .arena-media video { width: 100%; max-height: 500px; object-fit: contain; display: block; }
+.arena-source-strip { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.arena-source-strip img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-hi); }
+.lb-media { background: #07080b; display: grid; place-items: center; }
+.lb-media img, .lb-media video { width: 100%; max-height: 76vh; object-fit: contain; display: block; }
+.source-tile { border-style: dashed; border-color: var(--border-hi); }

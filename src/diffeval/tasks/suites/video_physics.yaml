@@ -1,0 +1,15 @@
+name: video_physics
+description: Temporal motion, physics, camera movement, and consistency video prompts.
+seeds: [0]
+width: 1280
+height: 720
+metrics: [vlm_judge]
+prompts:
+  - id: espresso_pour
+    prompt: Slow-motion macro shot of hot golden espresso pouring smoothly into a clear glass cup with swirling crema ripples, morning sunbeams, 24fps cinema camera
+  - id: rainy_tokyo_walk
+    prompt: Smooth tracking shot following a pedestrian with a clear umbrella walking down a neon-lit rainy Tokyo alley, realistic water splashes and reflections on wet pavement
+  - id: ocean_cliff_drone
+    prompt: Sweeping aerial drone shot gliding over dramatic dark volcanic sea cliffs as white ocean waves crash below under moody golden-hour clouds
+  - id: paper_boat_stream
+    prompt: Close-up shallow-depth shot of a folded white origami paper boat drifting and bobbing naturally down a clear mountain brook over smooth pebbles

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>diffeval studio — Multi-Model Control Panel for Image &amp; Multimodal Models</title>
-<meta name="description" content="Run one prompt suite across GPT Image, Imagen 4, FLUX, Ideogram, Recraft, fal.ai & Replicate in parallel with BYO API keys, VLM-as-a-Judge rubrics, Blind A/B Arena, and shareable comparison cards.">
+<title>diffeval studio — Multi-Model Control Panel for Image, Editing &amp; Video AI</title>
+<meta name="description" content="Run one prompt suite across GPT Image, Imagen 4, FLUX, Kontext, Veo, Kling, Wan, Ideogram & Recraft in parallel — BYO API keys, VLM-as-a-Judge, Synced Video, Blind Arena & shareable links.">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
       <div class="brand-mark">de</div>
       <div>
         <div class="brand-title">diffeval studio</div>
-        <div class="brand-sub">BYO Keys · Zero Markup</div>
+        <div class="brand-sub">Image · Edit · Video · $0 Markup</div>
       </div>
     </div>
     <div class="sidebar-actions">
@@ -23,10 +23,11 @@
         <span>API Keys &amp; VLM Judge</span>
         <span id="keys-badge" class="pill pill-muted">0 set</span>
       </button>
-      <button id="btn-local-cli" class="btn btn-ghost btn-full">
-        <span>Local LoRA / ComfyUI CLI</span>
-        <span class="pill pill-muted">CLI</span>
-      </button>
+      <div class="sidebar-row-2">
+        <button id="btn-import-session" class="btn btn-ghost btn-sm" title="Import .diffeval.json snapshot">Import</button>
+        <button id="btn-local-cli" class="btn btn-ghost btn-sm" title="Local CLI / MCP / LoRA">CLI &amp; MCP</button>
+      </div>
+      <input type="file" id="import-file-input" accept=".json,.diffeval.json" class="hidden">
     </div>
     <div class="sidebar-section-label">
       <span>Sessions (Browser Local)</span>
@@ -36,9 +37,9 @@
     <div class="sidebar-footer">
       <a href="https://github.com/woletee/diffeval" target="_blank" rel="noopener">GitHub</a>
       <span>·</span>
-      <a href="https://huggingface.co/spaces/Liyew/diffeval-leaderboard" target="_blank" rel="noopener">Leaderboard</a>
+      <a href="https://github.com/woletee/diffeval/blob/main/docs/MCP.md" target="_blank" rel="noopener">MCP</a>
       <span>·</span>
-      <a href="https://diffeval.vercel.app" target="_blank" rel="noopener">Docs</a>
+      <a href="https://huggingface.co/spaces/Liyew/diffeval-leaderboard" target="_blank" rel="noopener">Leaderboard</a>
     </div>
   </aside>
 
@@ -46,7 +47,7 @@
     <header class="topbar">
       <div class="topbar-left">
         <h1 id="workspace-title">New Parallel Run</h1>
-        <span id="workspace-meta" class="meta-text">Run 1 prompt suite across GPT Image, Imagen 4, FLUX, Ideogram &amp; Recraft simultaneously — BYO keys, $0 markup</span>
+        <span id="workspace-meta" class="meta-text">Text-to-Image, Image Editing &amp; Synced Video comparisons — BYO API keys, zero markup</span>
       </div>
       <nav class="tabs" id="view-tabs">
         <button class="tab active" data-view="composer">Composer</button>
@@ -58,12 +59,21 @@
 
     <!-- COMPOSER VIEW -->
     <section id="view-composer" class="view active">
+      <div class="mode-bar">
+        <div class="seg seg-lg" id="mode-switch">
+          <button class="seg-btn active" data-mode="t2i">✦ Text → Image</button>
+          <button class="seg-btn" data-mode="edit">✎ Image Editing</button>
+          <button class="seg-btn" data-mode="video">▶ Synced Video</button>
+        </div>
+        <span id="mode-hint" class="meta-text">Generate side-by-side images across GPT Image, Imagen 4, FLUX, Ideogram &amp; Recraft</span>
+      </div>
+
       <div class="composer-grid">
         <div class="panel">
           <div class="panel-head">
             <div>
               <h2>1. Model Fleet</h2>
-              <p class="panel-sub">Select big cloud models (BYO keys) or instant Zero-Key Demo models to try right now</p>
+              <p class="panel-sub" id="fleet-sub">Select big cloud models (BYO keys) or instant Zero-Key Demo models</p>
             </div>
             <div class="seg" id="fleet-filter">
               <button class="seg-btn active" data-filter="all">All</button>
@@ -74,7 +84,7 @@
           <div id="preset-grid" class="preset-grid"></div>
 
           <details class="custom-target-box">
-            <summary>+ Add Custom Model Endpoint (OpenAI / Google / BFL / fal.ai / Replicate)</summary>
+            <summary>+ Add Custom Model Endpoint</summary>
             <div class="form-row">
               <label>Backend
                 <select id="ct-backend">
@@ -95,13 +105,7 @@
               </label>
             </div>
             <div class="form-row">
-              <label>Steps (optional)
-                <input id="ct-steps" type="number" placeholder="default">
-              </label>
-              <label>Guidance (optional)
-                <input id="ct-guidance" type="number" step="0.5" placeholder="default">
-              </label>
-              <label>Cost / Image USD
+              <label>Cost / Unit USD
                 <input id="ct-cost" type="number" step="0.001" placeholder="auto">
               </label>
               <div class="form-align-end">
@@ -119,39 +123,56 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2>2. Prompt Suite &amp; Brand Brief</h2>
-              <p class="panel-sub">Type once, compare side-by-side, score with VLM-as-a-Judge &amp; Blind Arena</p>
+              <h2>2. Prompt Suite &amp; Inputs</h2>
+              <p class="panel-sub">Type once, compare side-by-side, score honestly, and share Blind Arena links</p>
             </div>
             <div class="suite-loader">
               <select id="suite-select"></select>
-              <button id="btn-load-suite" class="btn btn-ghost btn-sm">Load Suite</button>
+              <button id="btn-load-suite" class="btn btn-ghost btn-sm">Load Pack</button>
+            </div>
+          </div>
+
+          <!-- SOURCE IMAGE UPLOAD FOR EDIT MODE -->
+          <div id="edit-source-box" class="edit-source-box hidden">
+            <div class="edit-source-preview">
+              <img id="edit-source-img" alt="Source image">
+              <div id="edit-source-empty" class="img-placeholder">Upload or drop a source image to edit</div>
+            </div>
+            <div class="edit-source-actions">
+              <strong>Source Image (Input → Multi-Model Edits)</strong>
+              <span class="meta-text">Sent directly to GPT Image Edit, Gemini Edit, FLUX Kontext, fal.ai &amp; Replicate</span>
+              <div class="head-controls">
+                <button id="btn-upload-source" class="btn btn-secondary btn-sm">Upload Image</button>
+                <button id="btn-sample-source" class="btn btn-ghost btn-sm">Use Sample Studio Image</button>
+              </div>
+              <input type="file" id="source-file-input" accept="image/*" class="hidden">
             </div>
           </div>
 
           <div class="form-row">
             <label class="grow">Run Name
-              <input id="run-name" value="brand-eval" placeholder="e.g. product-launch-v2">
+              <input id="run-name" value="typography" placeholder="e.g. product-launch-v2">
             </label>
             <label>Seeds (CSV)
               <input id="run-seeds" value="0" placeholder="0,1">
             </label>
-            <label>Resolution
+            <label>Resolution / Aspect
               <select id="run-res">
-                <option value="1024x1024" selected>1024 × 1024 (Square)</option>
-                <option value="512x512">512 × 512 (Fast)</option>
+                <option value="1024x1024" selected>1024 × 1024 (1:1)</option>
                 <option value="1344x768">1344 × 768 (16:9)</option>
                 <option value="768x1344">768 × 1344 (9:16)</option>
+                <option value="512x512">512 × 512 (Fast)</option>
               </select>
             </label>
           </div>
 
-          <label class="field-block">Prompts (one per line, optional <code>id | prompt</code>)
-            <textarea id="run-prompts" rows="6"></textarea>
+          <label class="field-block">Prompts / Edit Instructions (one per line, optional <code>id | prompt</code>)
+            <textarea id="run-prompts" rows="5"></textarea>
           </label>
 
           <div class="form-row">
             <label class="grow">Brand / Style Brief (passed to VLM Judge)
-              <input id="run-brief" placeholder="e.g. Clean editorial luxury aesthetic, crisp legibility, zero artifacts">
+              <input id="run-brief" placeholder="e.g. Clean editorial aesthetic, preserve subject identity, crisp physics">
             </label>
             <label class="grow">VLM Rubric Criteria (CSV)
               <input id="run-rubric" value="prompt_adherence, text_rendering, style_brand">
@@ -161,13 +182,13 @@
           <div class="field-block">
             <label class="toggle-inline">
               <input type="checkbox" id="enable-vlm-judge" checked>
-              <span>Auto-score with <strong>VLM-as-a-Judge</strong> (uses your OpenAI / Gemini / Anthropic key; honestly marked <code>skipped</code> if unset)</span>
+              <span>Auto-score with <strong>VLM-as-a-Judge</strong> (uses OpenAI / Gemini / Anthropic key; frames sampled for Video; honestly marked <code>skipped</code> if unset)</span>
             </label>
           </div>
 
           <div class="launch-bar">
             <div class="cost-summary">
-              <div><strong id="est-images">0</strong> images total</div>
+              <div><strong id="est-images">0</strong> <span id="est-unit">images</span> total</div>
               <div class="meta-text">Est. API spend: <strong id="est-cost">$0.000</strong> (BYO keys, $0 markup)</div>
             </div>
             <button id="btn-launch" class="btn btn-primary btn-lg">Launch Parallel Run ⌘↵</button>
@@ -180,16 +201,37 @@
     <section id="view-grid" class="view">
       <div id="grid-empty" class="empty-state">
         <h2>No session selected</h2>
-        <p>Launch a parallel run from the Composer or pick a saved session from the sidebar.</p>
+        <p>Launch a parallel run from the Composer or open a shared session link.</p>
       </div>
       <div id="grid-content" class="hidden">
+        <div id="shared-banner" class="shared-banner hidden">
+          <span>Viewing a <strong>shared diffeval session</strong> — inspect scores, vote blindly in the Arena, or export a PNG card (no API keys needed).</span>
+          <button id="btn-save-shared" class="btn btn-secondary btn-sm">Save to My Sessions</button>
+        </div>
         <div class="status-strip" id="live-status-strip"></div>
+
+        <!-- SYNCED VIDEO PLAYBACK BAR -->
+        <div id="video-sync-bar" class="video-sync-bar hidden">
+          <button id="btn-vid-play" class="btn btn-primary btn-sm">▶ Play All</button>
+          <button id="btn-vid-restart" class="btn btn-ghost btn-sm">↺</button>
+          <input id="vid-scrubber" type="range" min="0" max="1000" value="0" class="vid-scrubber">
+          <span id="vid-time" class="mono meta-text">0.0s</span>
+          <div class="seg" id="vid-speed">
+            <button class="seg-btn" data-speed="0.5">0.5×</button>
+            <button class="seg-btn active" data-speed="1">1×</button>
+            <button class="seg-btn" data-speed="2">2×</button>
+          </div>
+          <label class="toggle-inline"><input type="checkbox" id="vid-loop" checked><span>Loop</span></label>
+        </div>
+
         <div class="panel">
           <div class="panel-head">
             <h2>Honest Scorecard</h2>
             <div class="head-controls">
-              <button id="btn-go-arena" class="btn btn-secondary btn-sm">Open Blind Arena</button>
-              <button id="btn-go-card" class="btn btn-primary btn-sm">Export Comparison Card</button>
+              <button id="btn-share-grid" class="btn btn-secondary btn-sm">Share Link</button>
+              <button id="btn-export-json" class="btn btn-ghost btn-sm">Export JSON</button>
+              <button id="btn-go-arena" class="btn btn-secondary btn-sm">Blind Arena</button>
+              <button id="btn-go-card" class="btn btn-primary btn-sm">Export Card</button>
             </div>
           </div>
           <div class="table-wrap">
@@ -199,7 +241,7 @@
 
         <div class="panel">
           <div class="panel-head">
-            <h2>Side-by-Side Image Grid</h2>
+            <h2 id="matrix-heading">Side-by-Side Comparison Grid</h2>
             <div class="head-controls">
               <div id="seed-tabs" class="seg"></div>
               <div class="seg" id="zoom-controls">
@@ -218,7 +260,7 @@
     <section id="view-arena" class="view">
       <div id="arena-empty" class="empty-state">
         <h2>Need at least 2 completed models for Blind A/B Arena</h2>
-        <p>Run 2 or more models on the same suite to vote blindly and compute Elo rankings.</p>
+        <p>Run 2 or more models on the same prompt suite (Image, Edit, or Video) to vote blindly and compute Elo rankings.</p>
       </div>
       <div id="arena-content" class="hidden">
         <div class="panel">
@@ -227,20 +269,27 @@
               <h2>Blind A/B Arena</h2>
               <p class="panel-sub">Model names stay hidden until you vote · Shortcuts: <kbd>1</kbd>/<kbd>←</kbd> Left · <kbd>2</kbd>/<kbd>→</kbd> Right · <kbd>T</kbd> Tie · <kbd>B</kbd> Both Bad · <kbd>S</kbd> Skip</p>
             </div>
-            <label class="toggle-inline">
-              <input type="checkbox" id="arena-reveal" checked>
-              <span>Reveal after vote</span>
-            </label>
+            <div class="head-controls">
+              <button id="btn-share-arena" class="btn btn-secondary btn-sm">Share Blind Arena Link</button>
+              <label class="toggle-inline">
+                <input type="checkbox" id="arena-reveal" checked>
+                <span>Reveal after vote</span>
+              </label>
+            </div>
           </div>
           <div id="arena-prompt-box" class="arena-prompt"></div>
+          <div id="arena-source-strip" class="arena-source-strip hidden">
+            <span class="label-sm">Original Source Image:</span>
+            <img id="arena-source-thumb" alt="Original">
+          </div>
           <div class="arena-stage">
             <div class="arena-card">
               <div class="arena-card-head"><span class="badge">Model A</span><span id="arena-left-reveal" class="reveal-tag"></span></div>
-              <img id="arena-left-img" alt="Model A">
+              <div id="arena-left-media" class="arena-media"></div>
             </div>
             <div class="arena-card">
               <div class="arena-card-head"><span class="badge">Model B</span><span id="arena-right-reveal" class="reveal-tag"></span></div>
-              <img id="arena-right-img" alt="Model B">
+              <div id="arena-right-media" class="arena-media"></div>
             </div>
           </div>
           <div class="arena-controls">
@@ -276,7 +325,8 @@
               <p class="panel-sub">Export crisp comparison grids &amp; scorecards for X, Reddit, Slack, or docs</p>
             </div>
             <div class="head-controls">
-              <button id="btn-copy-md" class="btn btn-secondary btn-sm">Copy Markdown Table</button>
+              <button id="btn-share-card" class="btn btn-secondary btn-sm">Copy Shareable URL</button>
+              <button id="btn-copy-md" class="btn btn-secondary btn-sm">Copy Markdown</button>
               <button id="btn-dl-canvas" class="btn btn-primary btn-sm">Download PNG Card</button>
             </div>
           </div>
@@ -332,28 +382,29 @@
   </div>
 </div>
 
-<!-- LOCAL CLI MODAL -->
+<!-- LOCAL CLI & MCP MODAL -->
 <div id="cli-modal" class="modal hidden">
   <div class="modal-backdrop" data-close-modal="cli-modal"></div>
   <div class="modal-dialog">
     <div class="modal-head">
       <div>
-        <h2>Run diffeval Studio Locally (Diffusers, LoRAs, ComfyUI, CMMD, GenEval 2)</h2>
-        <p class="panel-sub">For local GPU checkpoints, LoRAs, ComfyUI workflows, and full honest offline metrics</p>
+        <h2>Local CLI, Diffusers LoRAs, ComfyUI &amp; Coding-Agent MCP Server</h2>
+        <p class="panel-sub">Plug diffeval into Claude Code / Cursor / Codex / Antigravity or run local GPU evaluations</p>
       </div>
       <button class="icon-btn" data-close-modal="cli-modal">✕</button>
     </div>
-    <pre class="cli-code">pip install git+https://github.com/woletee/diffeval.git
+    <pre class="cli-code"># 1. Add diffeval MCP server to Claude Code
+claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.git diffeval mcp
 
-# Launch local Studio Control Panel at http://127.0.0.1:7860
-diffeval ui
+# 2. Launch local Studio Control Panel (Diffusers LoRAs + ComfyUI + CMMD + GenEval 2)
+uvx --from git+https://github.com/woletee/diffeval.git diffeval ui
 
-# Or run parallel multi-model comparisons + PNG card directly from CLI
-diffeval compare --suite core \
-  --models openai:gpt-image-1,google:imagen-4.0-generate-001,bfl:flux-pro-1.1 \
-  --metrics vlm_judge,clip_score --card</pre>
+# 3. Run parallel comparison + shareable PNG card from CLI
+diffeval compare --suite typography \
+  --models openai:gpt-image-1,google:imagen-4.0-generate-001,bfl:flux-pro-1.1,ideogram:V_3 \
+  --metrics vlm_judge --card</pre>
     <div class="modal-foot">
-      <a class="btn btn-secondary" href="https://github.com/woletee/diffeval" target="_blank" rel="noopener">Open woletee/diffeval on GitHub</a>
+      <a class="btn btn-secondary" href="https://github.com/woletee/diffeval/blob/main/docs/MCP.md" target="_blank" rel="noopener">MCP Docs &amp; Agent Skill</a>
       <button class="btn btn-primary" data-close-modal="cli-modal">Done</button>
     </div>
   </div>
@@ -368,7 +419,7 @@ diffeval compare --suite core \
       <button class="icon-btn" data-close-modal="lightbox">✕</button>
     </div>
     <div class="lightbox-body">
-      <img id="lb-img" alt="Preview">
+      <div id="lb-media" class="lb-media"></div>
       <div id="lb-details" class="lb-details"></div>
     </div>
   </div>

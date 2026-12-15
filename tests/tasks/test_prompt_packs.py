@@ -5,7 +5,7 @@ from diffeval.registry.tables import TASKS
 
 
 def test_curated_prompt_packs(capsys):
-    expected = ("typography", "ecommerce", "ui_design", "brand_logos", "photorealism", "core")
+    expected = ("typography", "ecommerce", "ui_design", "brand_logos", "photorealism", "video_physics", "core")
     assert set(expected) <= set(TASKS)
     for name in expected:
         suite = TASKS[name].load()

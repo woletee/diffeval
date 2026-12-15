@@ -6,9 +6,9 @@
   <img alt="diffeval" src="https://diffeval.vercel.app/assets/logo-light.svg" width="220">
 </picture>
 
-# diffeval — Visual Eval Studio, Blind Arena & MCP Server for Image AI
+# diffeval — Visual Eval Studio, Blind Arena & MCP Server for Image, Editing & Video AI
 
-**Run one prompt suite across GPT Image, Imagen 4, FLUX, Ideogram, Recraft, fal.ai, Replicate, ComfyUI & local Diffusers in parallel — score honestly, vote blindly, export shareable PNG cards, and plug directly into your coding agent.**
+**Run one prompt suite across GPT Image, Imagen 4, FLUX, Kontext, Veo, Kling, Wan, LTX, Ideogram, Recraft, fal.ai, Replicate, ComfyUI & local Diffusers in parallel — score honestly, play videos in frame sync, vote blindly, share Arena links, and plug directly into your coding agent.**
 
 *Zero markup. BYO API keys. Light core (`pyyaml`, `pillow`, `numpy`).*
 
@@ -122,6 +122,7 @@ Shipped out of the box (PRs for new real-world packs welcome!):
 | `ui_design` | Dark-mode SaaS hero visuals, app icons, isometric diagrams | `diffeval compare --suite ui_design --models ... --card` |
 | `brand_logos` | Minimalist vector monograms, emblems, wordmarks | `diffeval compare --suite brand_logos --models ... --card` |
 | `photorealism` | Hands, natural skin texture, reflections, documentary light | `diffeval compare --suite photorealism --models ... --card` |
+| `video_physics` | Fluid physics, camera tracking, temporal consistency | Try in **Synced Video** mode on [diffeval-studio.vercel.app](https://diffeval-studio.vercel.app) |
 | `core` | Four synthetic prompts for instant CPU smoke tests | `diffeval run --backend dummy --suite core` |
 
 Custom YAML suites work anywhere:
