@@ -13,3 +13,4 @@ def add_eval_flags(parser) -> None:
     parser.add_argument("--height", type=positive_int, default=None)
     parser.add_argument("--output", default=None)
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--fail-below", dest="fail_below", action="append", default=[])

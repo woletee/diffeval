@@ -104,6 +104,10 @@
     arenaPair: null,
     vidPlaying: false,
     vidSpeed: 1,
+    diffMode: "swipe",
+    diffPos: 50,
+    diffGain: 4,
+    diffBlink: false,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -212,6 +216,7 @@
     S.stage = name;
     document.querySelectorAll(".stage").forEach((s) => s.classList.toggle("active", s.id === `stage-${name}`));
     $("stage-tabs").querySelectorAll("[data-stage]").forEach((b) => b.classList.toggle("active", b.dataset.stage === name));
+    if (name === "diff") renderDiffView();
     if (name === "arena") loadArenaNext();
     if (name === "card") renderCardStudio();
   }
@@ -736,7 +741,159 @@
     }
   }
 
-  function renderAll() { renderSidebar(); renderCanvasAndInspector(); if (S.stage === "arena") loadArenaNext(); if (S.stage === "card") renderCardStudio(); }
+  function renderAll() { renderSidebar(); renderCanvasAndInspector(); if (S.stage === "diff") renderDiffView(); if (S.stage === "arena") loadArenaNext(); if (S.stage === "card") renderCardStudio(); }
+
+  // ---- VISDIFF (SWIPE / BLINK / 1x-20x HEATMAP / WORST-FIRST) ----
+  function loadHtmlImage(src) {
+    return new Promise((res) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  }
+
+  function diffSources(sess) {
+    const out = [];
+    if (sess.mode === "edit" && sess.source_image) out.push({ id: "__source__", label: "Source (input)", getUrl: () => sess.source_image });
+    for (const m of (sess.models || []).filter((x) => x.status === "done")) {
+      out.push({ id: m.id, label: m.label, getUrl: (pid, sd) => { const sp = m.samples[`${pid}|${sd}`]; return sp?.isVideo ? sp.poster : sp?.url; } });
+    }
+    return out;
+  }
+
+  async function computePixelDiff(urlA, urlB, gain = 4, size = 384) {
+    const [ia, ib] = await Promise.all([loadHtmlImage(urlA), loadHtmlImage(urlB)]);
+    if (!ia || !ib) return null;
+    const ca = document.createElement("canvas"), cb = document.createElement("canvas");
+    ca.width = cb.width = size; ca.height = cb.height = size;
+    const xa = ca.getContext("2d"), xb = cb.getContext("2d");
+    xa.drawImage(ia, 0, 0, size, size); xb.drawImage(ib, 0, 0, size, size);
+    const da = xa.getImageData(0, 0, size, size).data, db = xb.getImageData(0, 0, size, size).data;
+    const heat = xa.createImageData(size, size);
+    let absSum = 0, sqSum = 0, changed = 0, maxD = 0;
+    const nPix = size * size;
+    for (let i = 0; i < da.length; i += 4) {
+      const dr = Math.abs(da[i] - db[i]) / 255, dg = Math.abs(da[i + 1] - db[i + 1]) / 255, dbl = Math.abs(da[i + 2] - db[i + 2]) / 255;
+      absSum += (dr + dg + dbl) / 3;
+      sqSum += (dr * dr + dg * dg + dbl * dbl) / 3;
+      const mx = Math.max(dr, dg, dbl);
+      if (mx > 5 / 255) changed++;
+      if (mx > maxD) maxD = mx;
+      const mag = Math.min(1, ((dr + dg + dbl) / 3) * gain);
+      heat.data[i] = Math.round(Math.min(1, mag * 2.4) * 255);
+      heat.data[i + 1] = Math.round(Math.min(1, Math.max(0, (mag - 0.35) * 2.2)) * 255);
+      heat.data[i + 2] = Math.round(Math.min(1, Math.max(0, (mag - 0.72) * 3.5)) * 255);
+      heat.data[i + 3] = 255;
+    }
+    const mse = sqSum / nPix;
+    const psnr = mse < 1e-12 ? 99 : 10 * Math.log10(1 / mse);
+    return { mae: absSum / nPix, rmse: Math.sqrt(mse), psnr, changedPct: (changed / nPix) * 100, maxD, heat, size };
+  }
+
+  async function renderDiffView() {
+    const sess = activeSession();
+    const srcs = sess ? diffSources(sess) : [];
+    if (!sess || srcs.length < 2) { $("diff-empty").classList.remove("hidden"); $("diff-wrap").classList.add("hidden"); return; }
+    $("diff-empty").classList.add("hidden"); $("diff-wrap").classList.remove("hidden");
+
+    const seed = (sess.seeds || [0])[0];
+    if ($("diff-left").dataset.sid !== sess.id) {
+      $("diff-left").dataset.sid = sess.id;
+      const opts = srcs.map((s) => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join("");
+      $("diff-left").innerHTML = opts; $("diff-right").innerHTML = opts;
+      $("diff-left").value = srcs[0].id; $("diff-right").value = srcs[1].id;
+    }
+    const leftSrc = srcs.find((s) => s.id === $("diff-left").value) || srcs[0];
+    const rightSrc = srcs.find((s) => s.id === $("diff-right").value) || srcs[1];
+
+    // Rank prompts Worst-First by RMSE between selected models
+    if ($("diff-prompt").dataset.key !== `${sess.id}|${leftSrc.id}|${rightSrc.id}`) {
+      $("diff-prompt").dataset.key = `${sess.id}|${leftSrc.id}|${rightSrc.id}`;
+      const ranked = await Promise.all(sess.suite.prompts.map(async (p) => {
+        const uA = leftSrc.getUrl(p.id, seed), uB = rightSrc.getUrl(p.id, seed);
+        const st = uA && uB ? await computePixelDiff(uA, uB, 4, 128) : null;
+        return { p, rmse: st ? st.rmse : 0 };
+      }));
+      ranked.sort((a, b) => b.rmse - a.rmse);
+      $("diff-prompt").innerHTML = ranked.map(({ p, rmse }) => `<option value="${esc(p.id)}">${esc(p.id)} (RMSE ${rmse.toFixed(3)})</option>`).join("");
+    }
+    const pid = $("diff-prompt").value || sess.suite.prompts[0]?.id;
+    const urlA = leftSrc.getUrl(pid, seed), urlB = rightSrc.getUrl(pid, seed);
+    if (!urlA || !urlB) { $("diff-canvas-box").innerHTML = `<div class="insp-empty">Images not ready for this prompt.</div>`; return; }
+
+    $("diff-gain-wrap").classList.toggle("hidden", S.diffMode !== "heatmap");
+    $("diff-gain-val").textContent = `${S.diffGain}×`;
+    $("diff-slider").classList.toggle("hidden", S.diffMode !== "swipe");
+    $("diff-slider").value = String(S.diffPos);
+    $("diff-hint").textContent = S.diffMode === "blink" ? "Click image or press Space to toggle A ↔ B" : S.diffMode === "heatmap" ? `Perceptual pixel delta amplified ${S.diffGain}× (black = identical, white = max diff)` : S.diffMode === "swipe" ? "Drag across image or move slider to compare" : "Aligned side-by-side comparison";
+
+    const st = await computePixelDiff(urlA, urlB, S.diffGain, 384);
+    $("diff-stats").innerHTML = st
+      ? `<span>MAE <strong>${st.mae.toFixed(4)}</strong></span><span>RMSE <strong>${st.rmse.toFixed(4)}</strong></span><span>PSNR <strong>${st.psnr.toFixed(1)} dB</strong></span><span>Changed <strong>${st.changedPct.toFixed(1)}%</strong></span><span>Max Δ <strong>${st.maxD.toFixed(3)}</strong></span>`
+      : `<span>Cross-origin image — pixel telemetry unavailable</span>`;
+
+    const box = $("diff-canvas-box");
+    if (S.diffMode === "swipe") {
+      box.innerHTML = `<div class="diff-swipe" id="diff-swipe-el">
+        <img src="${urlB}" alt="${esc(rightSrc.label)}">
+        <div class="diff-top-wrap" id="diff-top-wrap" style="clip-path:inset(0 ${100 - S.diffPos}% 0 0)"><img src="${urlA}" alt="${esc(leftSrc.label)}"></div>
+        <div class="diff-line" id="diff-line" style="left:${S.diffPos}%"></div>
+        <span class="diff-tag-l">${esc(leftSrc.label)}</span><span class="diff-tag-r">${esc(rightSrc.label)}</span>
+      </div>`;
+      const el = $("diff-swipe-el");
+      const updatePos = (clientX) => {
+        const rect = el.getBoundingClientRect();
+        S.diffPos = Math.max(0, Math.min(100, Math.round(((clientX - rect.left) / rect.width) * 100)));
+        $("diff-slider").value = String(S.diffPos);
+        $("diff-top-wrap").style.clipPath = `inset(0 ${100 - S.diffPos}% 0 0)`;
+        $("diff-line").style.left = `${S.diffPos}%`;
+      };
+      el.onpointerdown = (e) => { el.setPointerCapture(e.pointerId); updatePos(e.clientX); el.onpointermove = (ev) => updatePos(ev.clientX); };
+      el.onpointerup = () => { el.onpointermove = null; };
+    } else if (S.diffMode === "blink") {
+      const showB = S.diffBlink;
+      box.innerHTML = `<div class="diff-blink" id="diff-blink-el">
+        <img src="${showB ? urlB : urlA}" alt="Blink">
+        <span class="diff-tag-l">${esc(showB ? rightSrc.label : leftSrc.label)} (${showB ? "B" : "A"})</span>
+      </div>`;
+      $("diff-blink-el").onclick = () => { S.diffBlink = !S.diffBlink; renderDiffView(); };
+    } else if (S.diffMode === "heatmap") {
+      box.innerHTML = `<canvas id="diff-heat-cv" class="diff-heat-canvas" width="384" height="384"></canvas>`;
+      if (st?.heat) $("diff-heat-cv").getContext("2d").putImageData(st.heat, 0, 0);
+    } else {
+      box.innerHTML = `<div class="diff-split">
+        <figure><img src="${urlA}" alt="${esc(leftSrc.label)}"><figcaption>${esc(leftSrc.label)}</figcaption></figure>
+        <figure><img src="${urlB}" alt="${esc(rightSrc.label)}"><figcaption>${esc(rightSrc.label)}</figcaption></figure>
+      </div>`;
+    }
+  }
+
+  // ---- IMGVERIFY CHECKLIST GATE ----
+  async function runVerifyChecklist() {
+    const sess = activeSession(), sel = S.selectedOutput;
+    const sm = sel ? sess?.models.find((m) => m.id === sel.modelId) : null;
+    const sp = sm ? sm.samples[`${sel.promptId}|${sel.seed}`] : null;
+    const imgUrl = sp?.isVideo ? sp.poster : sp?.url;
+    if (!imgUrl?.startsWith("data:")) return toast("Select a generated image first");
+    const cfg = resolveJudgeCfg();
+    if (!cfg) { openKeysModal(); return toast("Add an OpenAI, Gemini, or Anthropic key for imgverify"); }
+    const checklist = $("verify-checks").value.split("\n").map((s) => s.trim()).filter(Boolean);
+    if (!checklist.length) return toast("Enter at least one yes/no check");
+    const pr = sess.suite.prompts.find((p) => p.id === sel.promptId);
+    $("verify-output").innerHTML = `<div class="insp-empty">Verifying ${checklist.length} checks…</div>`;
+    try {
+      const r = await fetch("/api/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...cfg, prompt: pr?.prompt, checklist, image_data_url: imgUrl }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+      const badgeColor = d.passed ? "var(--ok)" : "var(--err)";
+      $("verify-output").innerHTML = `
+        <div class="insp-kv"><span>pass_rate</span><span style="color:${badgeColor}">${Math.round(d.pass_rate * 100)}% (${d.passed_count}/${d.total_count}) · ${esc(d.action)}</span></div>
+        ${(d.checks || []).map((c) => `<div class="verify-row"><span class="${c.passed ? "verify-ok" : "verify-fail"}">${c.passed ? "PASS" : "FAIL"}</span><span>${esc(c.question)}${c.reason ? ` — <span class="mono-sub">${esc(c.reason)}</span>` : ""}</span></div>`).join("")}
+        ${d.fix_hint ? `<div class="mono-sub" style="color:var(--warn)">fix_hint: ${esc(d.fix_hint)}</div>` : ""}`;
+    } catch (err) {
+      $("verify-output").innerHTML = `<div class="mono-sub" style="color:var(--err)">${esc(err.message || err)}</div>`;
+    }
+  }
 
   function openLightbox(modelId, promptId, seed) {
     const sess = activeSession(), m = sess?.models.find((x) => x.id === modelId);
@@ -903,6 +1060,7 @@
     { label: "Switch mode: Image", key: "t2i", run: () => setMode("t2i") },
     { label: "Switch mode: Image Editing", key: "edit", run: () => setMode("edit") },
     { label: "Switch mode: Synced Video", key: "video", run: () => setMode("video") },
+    { label: "Open Visual Diff (Swipe / Blink / Heatmap)", key: "D", run: () => setStage("diff") },
     { label: "Open Blind A/B Arena", key: "A", run: () => setStage("arena") },
     { label: "Open Export Comparison Card", key: "C", run: () => setStage("card") },
     { label: "Configure BYO API Keys", key: "K", run: () => openKeysModal() },
@@ -1005,6 +1163,22 @@
     $("btn-share-top").onclick = () => copyShareLink(S.stage);
     $("btn-share-arena").onclick = () => copyShareLink("arena");
     $("btn-export-json").onclick = exportJson;
+    $("btn-run-verify").onclick = runVerifyChecklist;
+    $("diff-left").onchange = renderDiffView;
+    $("diff-right").onchange = renderDiffView;
+    $("diff-prompt").onchange = renderDiffView;
+    $("diff-mode").querySelectorAll("[data-dmode]").forEach((b) => (b.onclick = () => {
+      S.diffMode = b.dataset.dmode;
+      $("diff-mode").querySelectorAll("[data-dmode]").forEach((x) => x.classList.toggle("active", x === b));
+      renderDiffView();
+    }));
+    $("diff-slider").oninput = () => {
+      S.diffPos = Number($("diff-slider").value);
+      const tw = $("diff-top-wrap"), ln = $("diff-line");
+      if (tw) tw.style.clipPath = `inset(0 ${100 - S.diffPos}% 0 0)`;
+      if (ln) ln.style.left = `${S.diffPos}%`;
+    };
+    $("diff-gain").oninput = () => { S.diffGain = Number($("diff-gain").value); renderDiffView(); };
     $("btn-arena-skip").onclick = loadArenaNext;
     document.querySelectorAll("[data-vote]").forEach((b) => (b.onclick = () => submitArenaVote(b.dataset.vote)));
     ["card-prompt", "card-theme", "card-show-scores", "card-show-meta", "card-show-elo"].forEach((id) => ($(id).onchange = renderCardStudio));
@@ -1035,7 +1209,10 @@
           else if (e.key.toLowerCase() === "t") submitArenaVote("tie");
           else if (e.key.toLowerCase() === "b") submitArenaVote("both_bad");
           else if (e.key.toLowerCase() === "s") loadArenaNext();
+        } else if (S.stage === "diff" && e.key === " ") {
+          e.preventDefault(); S.diffBlink = !S.diffBlink; renderDiffView();
         } else if (e.key.toLowerCase() === "a") setStage("arena");
+        else if (e.key.toLowerCase() === "d") setStage("diff");
       }
     });
 

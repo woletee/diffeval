@@ -80,6 +80,7 @@
       <div class="center-controls">
         <div class="seg" id="stage-tabs">
           <button class="seg-item active" data-stage="stream">Canvas</button>
+          <button class="seg-item" data-stage="diff">Diff</button>
           <button class="seg-item" data-stage="arena">Arena</button>
           <button class="seg-item" data-stage="card">Card</button>
         </div>
@@ -222,7 +223,44 @@
       </div>
     </div>
 
-    <!-- STAGE 2: BLIND A/B ARENA -->
+    <!-- STAGE 2: VISDIFF (SWIPE / BLINK / HEATMAP / WORST-FIRST) -->
+    <div id="stage-diff" class="stage">
+      <div id="diff-empty" class="empty-canvas">
+        <div class="empty-title">Visual Diff Inspector (visdiff)</div>
+        <div class="empty-sub">Run at least 2 models (or 1 model in Edit mode) to inspect pixel-aligned Swipe, Blink, 1×–20× Heatmap, and Worst-First divergence.</div>
+      </div>
+      <div id="diff-wrap" class="diff-wrap hidden">
+        <div class="diff-bar">
+          <div class="head-icons">
+            <select id="diff-left" class="mini-select" title="Left / Baseline image"></select>
+            <span class="mono-sub">vs</span>
+            <select id="diff-right" class="mini-select" title="Right / Candidate image"></select>
+            <select id="diff-prompt" class="mini-select" title="Prompt (ranked Worst-First)"></select>
+          </div>
+          <div class="head-icons">
+            <div class="seg" id="diff-mode">
+              <button class="seg-item active" data-dmode="swipe">Swipe</button>
+              <button class="seg-item" data-dmode="blink">Blink</button>
+              <button class="seg-item" data-dmode="heatmap">Heatmap</button>
+              <button class="seg-item" data-dmode="split">Grid</button>
+            </div>
+            <label id="diff-gain-wrap" class="tiny-check hidden">
+              <span class="mono-sub">Gain</span>
+              <input id="diff-gain" type="range" min="1" max="20" value="4" style="width:74px">
+              <span id="diff-gain-val" class="mono-sub">4×</span>
+            </label>
+          </div>
+        </div>
+        <div id="diff-stats" class="diff-stats"></div>
+        <div id="diff-canvas-box" class="diff-canvas-box"></div>
+        <div id="diff-controls-foot" class="diff-foot">
+          <input id="diff-slider" type="range" min="0" max="100" value="50" class="scrubber">
+          <span id="diff-hint" class="mono-sub">Drag slider or press Space in Blink mode</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 3: BLIND A/B ARENA -->
     <div id="stage-arena" class="stage">
       <div id="arena-empty" class="empty-canvas">
         <div class="empty-title">Blind A/B Arena</div>
@@ -304,6 +342,16 @@
         <div class="sec-label"><span>Selection</span><span id="insp-sel-tag" class="mono-sub">none</span></div>
         <div id="insp-selection" class="insp-detail">
           <div class="insp-empty">Click any output in the canvas to inspect rubric scores, rationale, and metadata.</div>
+        </div>
+      </div>
+
+      <div class="insp-section" id="insp-verify-sec">
+        <div class="sec-label"><span>Checklist Gate (imgverify)</span><button id="btn-run-verify" class="quiet-link">Verify</button></div>
+        <textarea id="verify-checks" class="verify-input" rows="3" placeholder="1 yes/no check per line…">Matches the prompt subject accurately
+Any requested text is spelled cleanly
+No obvious visual artifacts or distortions</textarea>
+        <div id="verify-output" class="insp-detail">
+          <div class="insp-empty">Select an image and click Verify for yes/no pass rate + retry/done hint.</div>
         </div>
       </div>
 

@@ -37,6 +37,7 @@
 
 - **Parallel multi-model workbench** — Fire one prompt or YAML suite across OpenAI, Google, BFL, Ideogram, Recraft, fal.ai, Replicate, ComfyUI, and local Diffusers with live SSE streaming, latency, and cost tracking.
 - **Image, Editing & Synced Video** — Side-by-side text-to-image, source-to-edit comparison, and frame-synced multi-model video playback (`Fast` / `Med` / `HQ` speed tiers).
+- **Visual Diff & Checklist Gates (`visdiff` + `imgverify`)** — Inspect Swipe sliders, Blink toggles, 1×–20× pixel heatmaps, Worst-First divergence, VLM yes/no checklists, and `--fail-below` CI regression gates.
 - **Blind A/B Arena & Shareable Cards** — Vote blindly with local Elo ratings, share zero-key permalink sessions, and export PNG/Markdown scorecards.
 - **MCP Server + Agent Skill** — Plug `diffeval mcp` into Claude Code, Cursor, Codex, or Antigravity so agents generate across models, run VLM QA, and pick the best asset automatically.
 - **Honest research core** — Minimal core dependencies (`pyyaml`, `pillow`, `numpy`), bit-exact `cmmd` and `geneval2` parity, and explicit `skipped` reporting instead of silent failures.
@@ -94,6 +95,7 @@ claude mcp add diffeval -- uvx diffeval mcp
 | :--- | :--- |
 | `generate_and_pick` | Run a prompt across 2–4+ models in parallel, score with `vlm_judge`, return the winning `image_path` + `card.png`. |
 | `visual_eval` | Grade any local image, icon, or UI screenshot against a prompt or design brief. |
+| `verify_image` | Run a strict yes/no VLM checklist (`imgverify`) returning `pass_rate`, evidence, `fix_hint`, and `done`/`retry`/`stop`. |
 | `compare_models` | Benchmark a bundled prompt pack or custom prompts across models in parallel. |
 | `list_models` | List backends, presets, estimated $/img, configured BYO keys, metrics, and suites. |
 

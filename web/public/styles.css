@@ -305,6 +305,48 @@ kbd {
 .insp-links a { color: var(--fg-3); text-decoration: none; }
 .insp-links a:hover { color: var(--fg); }
 
+/* DIFF INSPECTOR (VISDIFF) & CHECKLIST VERIFIER (IMGVERIFY) */
+.diff-wrap { flex: 1; overflow-y: auto; padding: 16px 22px; display: flex; flex-direction: column; gap: 12px; }
+.diff-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.diff-stats {
+  display: flex; gap: 14px; flex-wrap: wrap; padding: 7px 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--bg-1);
+  font-family: var(--mono); font-size: 11px; color: var(--fg-2); font-variant-numeric: tabular-nums;
+}
+.diff-canvas-box {
+  flex: 1; min-height: 360px; border: 1px solid var(--line); border-radius: 8px;
+  background: #080809; display: grid; place-items: center; padding: 14px; overflow: hidden;
+}
+.diff-swipe {
+  position: relative; width: min(560px, 100%); aspect-ratio: 1 / 1;
+  overflow: hidden; border-radius: 6px; border: 1px solid var(--line-hi); cursor: ew-resize; user-select: none;
+}
+.diff-swipe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.diff-swipe .diff-top-wrap { position: absolute; inset: 0; overflow: hidden; }
+.diff-swipe .diff-line { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--fg); pointer-events: none; }
+.diff-tag-l, .diff-tag-r {
+  position: absolute; top: 8px; padding: 2px 7px; border-radius: 4px;
+  background: rgba(12, 12, 13, 0.78); border: 1px solid var(--line-hi);
+  font-family: var(--mono); font-size: 10px; color: var(--fg); pointer-events: none;
+}
+.diff-tag-l { left: 8px; } .diff-tag-r { right: 8px; }
+.diff-blink { position: relative; width: min(560px, 100%); aspect-ratio: 1 / 1; cursor: pointer; border-radius: 6px; overflow: hidden; border: 1px solid var(--line-hi); }
+.diff-blink img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.diff-heat-canvas { max-width: min(560px, 100%); max-height: 560px; border-radius: 6px; border: 1px solid var(--line-hi); display: block; }
+.diff-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 960px; }
+.diff-split figure { margin: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--bg-0); }
+.diff-split img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block; }
+.diff-split figcaption { padding: 5px 8px; font-family: var(--mono); font-size: 10.5px; color: var(--fg-2); border-top: 1px solid var(--line); }
+.diff-foot { display: flex; align-items: center; gap: 12px; }
+.verify-input {
+  width: 100%; background: var(--bg-1); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 7px 8px; font-family: var(--sans); font-size: 11.5px; line-height: 1.4; resize: vertical; outline: none;
+}
+.verify-input:focus { border-color: var(--line-hi); }
+.verify-row { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; color: var(--fg-2); }
+.verify-ok { color: var(--ok); font-family: var(--mono); }
+.verify-fail { color: var(--err); font-family: var(--mono); }
+
 /* ARENA & CARD STAGES */
 .arena-wrap, .card-wrap { flex: 1; overflow-y: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
 .arena-top { display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }

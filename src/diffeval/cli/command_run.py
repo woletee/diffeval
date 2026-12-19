@@ -1,4 +1,4 @@
-"""Resolve a suite, run it, and print output paths."""
+"""Resolve a suite, run it, check CI gates, and print output paths."""
 
 import sys
 
@@ -8,18 +8,17 @@ from diffeval.cli.print_paths import print_paths
 from diffeval.runner.options import RunOptions
 from diffeval.runner.run import run_evaluation
 from diffeval.tasks.resolve import resolve
+from diffeval.verifiers.gate import check_thresholds, parse_thresholds
 
 
 def command_run(args, stream=None) -> int:
     out = stream or sys.stdout
     try:
-        suite = resolve(args.suite)
-        name = backend_name(args)
+        rules, suite, name = parse_thresholds(getattr(args, "fail_below", None)), resolve(args.suite), backend_name(args)
         folder = output_dir(args.output, suite.name, name)
-        options = RunOptions(suite, name, backend_config(args), folder, args.seeds, args.metrics, args.width, args.height)
-        body = run_evaluation(options)
+        body = run_evaluation(RunOptions(suite, name, backend_config(args), folder, args.seeds, args.metrics, args.width, args.height))
     except Exception as exc:
-        print(exc, file=out)
-        return 2
+        return print(exc, file=out) or 2
     print_paths(folder, out, body)
-    return 2 if args.strict and any(row["status"] != "ok" for row in body["aggregate"].values()) else 0
+    fails = check_thresholds(body["aggregate"], rules)
+    return (print("\n".join(fails), file=out) or 2) if fails else (2 if args.strict and any(r["status"] != "ok" for r in body["aggregate"].values()) else 0)
