@@ -6,11 +6,10 @@
   <img alt="diffeval" src="https://diffeval.vercel.app/assets/logo-light.svg" width="210">
 </picture>
 
-<h3>The open-source visual eval workbench for Image, Editing &amp; Video AI.</h3>
+<h3>Open-source evaluation workbench for image, editing, and video models.</h3>
 
 <p>
-  Run prompts across GPT Image, Gemini, FLUX, Veo, Kling &amp; local models in parallel.<br>
-  Score honestly, vote blind, and give your coding agent eyes via MCP.
+  Run prompts in parallel across OpenAI, Google, FLUX, Veo, Kling, ComfyUI, and Diffusers — with pixel diffing, VLM rubric &amp; checklist gates, A/B Elo rankings, and an MCP server.
 </p>
 
 <p>
@@ -35,13 +34,13 @@
 
 ---
 
-- **Parallel multi-model workbench** — Fire one prompt or YAML suite across OpenAI, Google, BFL, Ideogram, Recraft, fal.ai, Replicate, ComfyUI, and local Diffusers with live SSE streaming, latency, and cost tracking.
-- **Image, Editing & Synced Video** — Side-by-side text-to-image, source-to-edit comparison, and frame-synced multi-model video playback (`Fast` / `Med` / `HQ` speed tiers).
-- **Visual Diff & Checklist Gates (`visdiff` + `imgverify`)** — Inspect Swipe sliders, Blink toggles, 1×–20× pixel heatmaps, Worst-First divergence, VLM yes/no checklists, and `--fail-below` CI regression gates.
-- **Blind A/B Arena & Shareable Cards** — Vote blindly with local Elo ratings, share zero-key permalink sessions, and export PNG/Markdown scorecards.
-- **MCP Server + Agent Skill** — Plug `diffeval mcp` into Claude Code, Cursor, Codex, or Antigravity so agents generate across models, run VLM QA, and pick the best asset automatically.
-- **Honest research core** — Minimal core dependencies (`pyyaml`, `pillow`, `numpy`), bit-exact `cmmd` and `geneval2` parity, and explicit `skipped` reporting instead of silent failures.
-- **BYO keys, zero markup** — Keys stay strictly in your browser `localStorage` or local `~/.diffeval/keys.json`.
+- **Parallel runs across APIs and local weights** — OpenAI, Google, BFL, Ideogram, Recraft, fal.ai, Replicate, ComfyUI, and local Diffusers with live streaming, per-image latency, and USD cost tracking.
+- **Image, editing, and synced video** — Side-by-side text-to-image, source-to-edit comparison, and frame-synced multi-model video playback (`Fast` / `Med` / `HQ` tiers).
+- **Pixel diffing & checklist gates (`visdiff` + `imgverify`)** — Swipe slider, Blink toggle, 1×–20× RGB diff heatmaps, Worst-First sorting, VLM yes/no checklists, and `--fail-below` CI exit gates.
+- **A/B Arena & exportable cards** — Randomized A/B comparison with local Elo ratings, shareable session URLs, and PNG/Markdown scorecard export.
+- **MCP server (`diffeval mcp`)** — Pure stdio JSON-RPC server + Agent Skill for Claude Code, Cursor, Codex, and Antigravity (`generate_and_pick`, `verify_image`, `visual_eval`, `compare_models`).
+- **Research parity & lightweight core** — Three base dependencies (`pyyaml`, `pillow`, `numpy`), bit-exact `cmmd` and `geneval2` parity, and explicit `skipped` reporting.
+- **BYO keys** — API keys stay in browser `localStorage` or local `~/.diffeval/keys.json` with zero markup.
 
 ## Quickstart
 
