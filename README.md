@@ -22,6 +22,8 @@
   &nbsp;·&nbsp;
   <a href="https://huggingface.co/spaces/Liyew/diffeval-leaderboard">Leaderboard</a>
   &nbsp;·&nbsp;
+  <a href="docs/PLUGINS.md">Plugins</a>
+  &nbsp;·&nbsp;
   <a href="docs/BENCHMARKS.md">Benchmarks</a>
 </p>
 
@@ -47,13 +49,17 @@
 **Local studio (1 command):**
 
 ```bash
-uvx --from git+https://github.com/woletee/diffeval.git diffeval ui
+# Instant zero-API-key showcase (pre-loaded 3x3 grid, VLM scores & Blind Arena)
+uvx diffeval ui --demo
+
+# Launch local studio with your own API keys, ComfyUI, or Diffusers
+uvx diffeval ui
 ```
 
 **Parallel CLI compare + PNG card:**
 
 ```bash
-pip install git+https://github.com/woletee/diffeval.git
+pip install diffeval
 
 # Compare GPT Image 2.6, Nano Banana 3, FLUX.2 Pro & Ideogram on typography
 diffeval compare --suite typography \
@@ -70,7 +76,7 @@ Give Claude Code, Cursor, Codex, and Antigravity multi-model asset generation an
 
 ```bash
 # Claude Code
-claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.git diffeval mcp
+claude mcp add diffeval -- uvx diffeval mcp
 ```
 
 ```json
@@ -78,7 +84,7 @@ claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.gi
   "mcpServers": {
     "diffeval": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/woletee/diffeval.git", "diffeval", "mcp"]
+      "args": ["diffeval", "mcp"]
     }
   }
 }

@@ -4,4 +4,4 @@ import diffeval
 
 
 def test_version():
-    assert diffeval.__version__ == "0.1.2"
+    assert diffeval.__version__ == "0.2.0"

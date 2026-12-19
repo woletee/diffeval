@@ -1,6 +1,6 @@
-"""Evaluation harness for image and video diffusion models."""
+"""Open-source visual eval workbench for Image, Editing & Video AI."""
 
-__version__ = "0.1.2"
+__version__ = "0.2.0"
 
 from diffeval.plugins import load as load_plugins
 

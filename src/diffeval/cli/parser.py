@@ -17,5 +17,5 @@ def build_parser() -> argparse.ArgumentParser:
     add_compare_flags(commands.add_parser("compare"))
     add_ui_flags(commands.add_parser("ui"))
     commands.add_parser("mcp")
-    commands.add_parser("list").add_argument("kind", choices=("tasks", "metrics", "backends"))
+    commands.add_parser("list").add_argument("kind", choices=("tasks", "metrics", "backends", "viewers", "verifiers"))
     return parser

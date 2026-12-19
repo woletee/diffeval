@@ -309,7 +309,7 @@
 
       <div class="insp-section">
         <div class="sec-label"><span>MCP Server</span><button id="btn-copy-mcp" class="quiet-link">Copy</button></div>
-        <div class="mcp-snippet"><code id="mcp-cmd">claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.git diffeval mcp</code></div>
+        <div class="mcp-snippet"><code id="mcp-cmd">claude mcp add diffeval -- uvx diffeval mcp</code></div>
         <div class="insp-links">
           <a href="https://github.com/woletee/diffeval" target="_blank" rel="noopener">GitHub</a>
           <a href="https://github.com/woletee/diffeval/blob/main/docs/MCP.md" target="_blank" rel="noopener">MCP Docs</a>
@@ -357,10 +357,13 @@
       <button class="quiet-link" data-close="mcp-modal">Esc</button>
     </div>
     <pre class="md-pre"># Add to Claude Code
-claude mcp add diffeval -- uvx --from git+https://github.com/woletee/diffeval.git diffeval mcp
+claude mcp add diffeval -- uvx diffeval mcp
+
+# Instant zero-key local demo (3x3 grid + VLM scores + Blind Arena)
+uvx diffeval ui --demo
 
 # Local studio (Diffusers LoRAs, ComfyUI, CMMD, GenEval 2)
-uvx --from git+https://github.com/woletee/diffeval.git diffeval ui
+uvx diffeval ui
 
 # Parallel CLI benchmark + shareable card
 diffeval compare --suite typography --models openai:gpt-image-2.6-flare,bfl:flux-2-pro --card</pre>

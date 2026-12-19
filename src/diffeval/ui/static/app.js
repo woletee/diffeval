@@ -581,6 +581,8 @@
     renderMetricsPills();
     loadSuiteIntoComposer("core");
     await refreshSessions();
+    const initSid = new URLSearchParams(location.search).get("session");
+    if (initSid && S.sessions.some((s) => s.id === initSid)) await openSession(initSid, false);
 
     document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => setView(t.dataset.view)));
     $("btn-new-run").onclick = () => { $("workspace-title").textContent = "New Parallel Run"; setView("composer"); };
